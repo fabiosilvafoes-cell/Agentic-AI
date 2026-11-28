@@ -1,0 +1,38 @@
+{
+  "topology": "hierarchical",
+  "scenario": "base",
+  "seconds": 689.5,
+  "token_usage": {
+    "total_tokens": 163389,
+    "prompt_tokens": 144172,
+    "cached_prompt_tokens": 45056,
+    "completion_tokens": 19217,
+    "reasoning_tokens": 0,
+    "cache_creation_tokens": 0,
+    "successful_requests": 60
+  },
+  "task_outputs": [
+    {
+      "demand_intercept_a": 140.0,
+      "demand_slope_b": 0.05,
+      "entrant_marginal_cost": 35.0,
+      "incumbent_marginal_cost": 45.0,
+      "municipal_fleet_cap": 1400,
+      "discount_threshold": 750,
+      "key_regulatory_notes": [
+        "City Ordinance 2026-14 caps total shared vehicles at 1,400 units across both firms.",
+        "Mandatory 15% fare discount applies to any operator deploying more than 750 vehicles."
+      ]
+    },
+    {
+      "recommended_fleet_q1": 766.67,
+      "expected_incumbent_q2": 566.67,
+      "projected_market_price": 73.33,
+      "projected_monthly_profit": 29388.89,
+      "regulatory_cap_violated": false,
+      "rationale": "Cournot-Nash equilibrium for the asymmetric duopoly (P = 140 - 0.05*(q1+q2), c1=35, c2=45) yields VeloGrid q1*=766.67 and MetroMove q2*=566.67, total fleet 1333.33, equilibrium price 73.33 EUR, and VeloGrid monthly profit 29,388.89 EUR. The combined fleet (1333.33) is below the municipal cap of 1,400, so no cap violation. Note: VeloGrid's 766.67 vehicles exceed the 750-vehicle discount threshold, triggering the mandatory 15% fare discount under City Ordinance 2026-14, which would reduce effective revenue and should be factored into downstream pricing analysis."
+    },
+    "# Risk Audit: QuantitativeStrategy vs. City Ordinance 2026-14\n\n**Prepared by:** Crew Manager (with Regulatory Compliance & Competitive Risk Auditor)\n**Scope:** Audit the recommended Cournot-Nash strategy (q1 = 766.67, q2 = 566.67) against City Ordinance 2026-14 using `regulatory_and_retaliation_simulator`, comparing the unconstrained Nash fleet against the threshold-aware fleet (q1 = 750).\n\n---\n\n## 1. Regulatory Framework (City Ordinance 2026-14)\n\n| Rule | Parameter | Value |\n|---|---|---|\n| Municipal fleet cap | q1 + q2 ≤ fleet_cap | 1,400 units |\n| Mandatory 15% fare discount | triggered if q1 > discount_threshold | 750 units (strict inequality) |\n| Demand | P = a − b·(q1+q2) | a = 140, b = 0.05 |\n| Marginal costs | c1 (VeloGrid), c2 (MetroMove) | 35, 45 |\n\nThe Compliance Auditor confirmed the discount clause uses a **strict inequality** (\"more than 750\"), so q1 = 750 is legal and discount-free, while q1 = 751 triggers the 15% fare cut.\n\n---\n\n## 2. Simulator Results (exact numbers)\n\n### Run A — Unconstrained Cournot-Nash (q1 = 766.67, q2 = 566.67)\n```\neffective_q1: 766.67\ncap_binding: False\nsocial_discount_triggered: True\neffective_price_eur: 62.33\nadjusted_monthly_profit_eur: 20,955.43\n```\n- Combined fleet 1,333.34 < 1,400 → **cap not binding**.\n- q1 = 766.67 > 750 → **15% discount triggered**; price falls from 73.33 to 62.33.\n- Adjusted profit: **€20,955.43** (vs. the pre-audit projection of €29,388.89 — a loss of €8,433.46, i.e., −28.7%).\n\n### Run B — Threshold-aware fleet (q1 = 750, q2 = 566.67)\n```\neffective_q1: 750.0\ncap_binding: False\nsocial_discount_triggered: False\neffective_price_eur: 74.17\nadjusted_monthly_profit_eur: 29,374.88\n```\n- Combined fleet 1,316.67 < 1,400 → **cap not binding**.\n- q1 = 750 is **not** > 750 → **no discount**; price rises to 74.17.\n- Adjusted profit: **€29,374.88**.\n\n### Run C — Boundary check (q1 = 751, q2 = 566.67)\n```\neffective_q1: 751.0\ncap_binding: False\nsocial_discount_triggered: True\neffective_price_eur: 63.00\nadjusted_monthly_profit_eur: 21,027.27\n```\n- Confirms the **cliff-edge penalty**: adding just 1 vehicle beyond 750 costs ≈ **€8,347.61** in monthly profit (29,374.88 → 21,027.27).\n\n### Run D — Sensitivity: MetroMove best-response to q1 = 750 (q2 = 583.33)\n```\neffective_q1: 750.0\ncap_binding:",
+    "# Board Entry Advisory Memo — VeloGrid Market Entry\n\n**To:** Board of Directors, VeloGrid\n**From:** Crew Manager\n**Re:** Entry Decision — Cournot Duopoly vs. MetroMove (City Ordinance 2026-14)\n**Date:** [Current]\n\n---\n\n## Decision: **CONDITIONAL GO**\n\nEntry is financially attractive, but **only if** VeloGrid caps its fleet at **750 units** to avoid the mandatory 15% fare discount.\n\n---\n\n## Optimal Fleet Target: **750 units**\n\nThe unconstrained Cournot-Nash equilibrium (q1 = 766.67) is **not** the correct operating point. City Ordinance 2026-14 imposes a strict-inequality 15% fare discount on any operator deploying **more than 750** vehicles. The simulator confirms a **cliff-edge penalty**:\n\n| Scenario | q1 | q2 | Price (€) | Monthly Profit (€) |\n|---|---|---|---|---|\n| Unconstrained Nash | 766.67 | 566.67 | 62.33 (discounted) | 20,955.43 |\n| **Threshold-aware (recommended)** | **750** | 566.67 | **74.17** | **29,374.88** |\n| Boundary check (q1 = 751) | 751 | 566.67 | 63.00 (discounted) | 21,027.27 |\n\nDeploying just **one vehicle beyond 750** destroys ≈ **€8,348/month** in profit (−28.4%). At q1 = 750, VeloGrid captures essentially the full Nash profit (€29,374.88 vs. €29,388.89 pre-audit) **without** triggering the discount. Combined fleet (1,316.67) remains below the 1,400 municipal cap.\n\n---\n\n## Key Risks\n\n1. **Regulatory cliff-edge (HIGH):** The 750-unit threshold is a hard binary. Any operational drift, fleet expansion, or miscount above 750 triggers an immediate 15% fare cut. Recommend a **hard internal cap at 745** as a safety buffer.\n2. **Incumbent best-response (MEDIUM):** If MetroMove re-optimizes to q1 = 750, its best response rises to q2 = 583.33, compressing VeloGrid's margin. Ongoing monitoring of MetroMove's fleet is required.\n3. **Cap headroom (LOW):** Combined fleet (1,316.67) leaves only ~83 units of headroom under the 1,400 cap. Coordinated expansion by either firm could bind the cap.\n4. **Demand/cost assumption risk (MEDIUM):** Profit projections assume P = 140 − 0.05(q1+q2), c1 = 35, c2 = 45. Material shifts in demand intercept, slope, or cost structure would alter the optimal fleet.\n\n---\n\n## Conditions for GO\n\n- Fleet deployment **strictly ≤ 750 units** (recommend 745 buffer).\n- Real-time fleet-count monitoring with automated alert at 748.\n- Quarterly re-run of the Cournot model against updated demand/cost data.\n- Legal sign-off confirming the strict-inequality interpretation of Ordinance 2026-14.\n\n**Bottom line:** Enter at 750 units. Do not exceed 750. The economics are strong (≈€29.4K/month) only on the correct side of the regulatory threshold.\n\n---\n*Word count: ~390*"
+  ]
+}
