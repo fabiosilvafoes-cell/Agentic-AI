@@ -1,0 +1,146 @@
+[
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1219,
+    "waited_s": 0.0,
+    "seconds": 0.2,
+    "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1449,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1192,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1468,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1192,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1575,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1192,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1572,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1192,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1268,
+    "waited_s": 0.0,
+    "seconds": 1.5,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit rule outperformed by 13 EUR and PAER 0.02; 12 residents switched to MetroMove despite zero non-riders.\",\n  \"lesson\": \"Align fleet allocation strictly with profit rule to maximize efficiency and prevent minor customer leakage to competitors.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1106,
+      "completion": 85,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1520,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 20,\n  \"rationale\": \"Option 3 meets the 0.90 PAER threshold proactively, avoiding reactive corrections. It yields 30,260 EUR profit, slightly lower than Option 1 but safer for customer retention and compliance.\",\n  \"expected_risk\": \"Slight profit reduction compared to neutral shift; potential minor demand leakage if competitors react aggressively.\"\n}",
+    "tokens": {
+      "prompt": 1486,
+      "completion": 106,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1304,
+    "waited_s": 1.8,
+    "seconds": 0.9,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit rule would have yielded same customer retention and higher profit; proactive shift caused unnecessary loss.\",\n  \"lesson\": \"Do not over-comply if profit rule meets PAER threshold; prioritize profit when customer metrics are identical.\",\n  \"adjust_next\": \"less_priority\"\n}",
+    "tokens": {
+      "prompt": 1131,
+      "completion": 73,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1570,
+    "waited_s": 0.0,
+    "seconds": 1.3,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes expected profit at 30,444 EUR while maintaining a PAER of 0.92, safely above the 0.90 protection threshold. This aligns with the lesson to prioritize profit when customer metrics are stable.\",\n  \"expected_risk\": \"MetroMove may increase fleet to capture demand, potentially reducing VeloGrid's market share in central zones.\"\n}",
+    "tokens": {
+      "prompt": 1523,
+      "completion": 115,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1302,
+    "waited_s": 55.4,
+    "seconds": 0.9,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"MetroMove increased fleet to 573, causing the small profit deviation; customer metrics remained stable with no riders lost.\",\n  \"lesson\": \"Maintain current fleet and priority settings as performance is stable and compliant with protection thresholds.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1097,
+      "completion": 75,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1726,
+    "waited_s": 1.8,
+    "seconds": 0.7,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,281 EUR with PAER 0.95, safely above the 0.90 guardrail. Maintaining the 750 fleet and 0% shift aligns with the last intention and stable performance.\",\n  \"expected_risk\": \"MetroMove fleet expansion could slightly erode market share, but current metrics show stable retention and no significant customer loss.\"\n}",
+    "tokens": {
+      "prompt": 1652,
+      "completion": 122,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1213,
+    "waited_s": 0.0,
+    "seconds": 0.5,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"No deviation; profit rule produced identical results, so choice did not cause outcome.\",\n  \"lesson\": \"Maintain current fleet and priority settings as performance is stable and compliant.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1037,
+      "completion": 63,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1701,
+    "waited_s": 59.0,
+    "seconds": 0.8,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,282 EUR with PAER 0.94, safely above the 0.90 protection threshold. Stable demand and MetroMove's unchanged fleet support maintaining the current optimal configuration.\",\n  \"expected_risk\": \"MetroMove could increase fleet, slightly reducing demand and profit, but current metrics remain stable.\"\n}",
+    "tokens": {
+      "prompt": 1626,
+      "completion": 109,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1281,
+    "waited_s": 0.0,
+    "seconds": 0.5,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"MetroMove fleet movement to 574 scooters caused the 9 EUR gap, not a planning error.\",\n  \"lesson\": \"Maintain current fleet and priority settings as the counterfactual confirms the profit rule yields identical outcomes.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1104,
+      "completion": 76,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

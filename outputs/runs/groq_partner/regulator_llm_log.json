@@ -1,0 +1,82 @@
+[
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1351,
+    "waited_s": 0.0,
+    "seconds": 1.1,
+    "raw": "{\n  \"summary\": \"Market is compliant. HHI max 5246, no below-cost pricing. Coverage meets threshold (0.90). VeloGrid's plan underperformed profit rule on profit and PAER.\",\n  \"claim_tested\": \"VeloGrid claims initial fleet setting explains the round's outcome.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"If the initial fleet was fixed, why did the profit rule yield 30,597 EUR versus your 30,584 EUR, and PAER 0.92 versus 0.90?\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1244,
+      "completion": 154,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1484,
+    "waited_s": 55.1,
+    "seconds": 0.8,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5442, no below-cost pricing. Coverage PAER 1.19 exceeds 0.90 threshold. No violations detected in round 2.\",\n  \"claim_tested\": \"VeloGrid claims Option 3 proactively meets PAER threshold, avoiding reactive corrections, despite lower profit than Option 1.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"Profit rule yields PAER 0.92 (compliant) and +348 EUR profit; why does 'proactive' compliance justify a 347 EUR loss?\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1343,
+      "completion": 156,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1500,
+    "waited_s": 0.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"summary\": \"Round 3 is compliant. No below-cost pricing or excessive market power detected. Priority zone coverage meets the 0.90 threshold with VeloGrid at 0.92.\",\n  \"claim_tested\": \"VeloGrid claims Option 1 maximizes profit while maintaining PAER. The counterfactual shows the plan is identical to the profit rule.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Since the plan matches the profit rule exactly, explain why the stated 'maximization' claim adds value over simply following the default rule.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1337,
+      "completion": 146,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1411,
+    "waited_s": 0.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"summary\": \"Round 4 is compliant. HHI is 5280, below the 6,250 threshold. No below-cost pricing detected. Priority zone coverage is 0.95, exceeding the 0.90 threshold.\",\n  \"claim_tested\": \"VeloGrid claims Option 1 maximizes profit and maintains stability. The counterfactual shows the profit rule yields identical results.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Since the plan and profit rule are identical, what specific strategic deviation does VeloGrid claim to have made that justifies this round's review?\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1266,
+      "completion": 157,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1477,
+    "waited_s": 0.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5254 in Rio Tinto, no below-cost pricing. PAER 0.94 exceeds 0.90 threshold. No fleet cap binding.\",\n  \"claim_tested\": \"VeloGrid claims Option 1 maximizes profit at 30,282 EUR with PAER 0.94, maintaining optimal configuration.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Explain the 9 EUR gap between expected 30,282 and realized 30,273 profit, citing MetroMove's fleet movement to 574 scooters.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1319,
+      "completion": 166,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

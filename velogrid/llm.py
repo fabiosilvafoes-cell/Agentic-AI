@@ -128,6 +128,17 @@ class MockLLM:
                 "recommendation": "restore_priority_coverage" if weak and weak.group(1) == "WARNING"
                                   else "no_action",
                 "escalate_to_partner": False})
+        if "EXECUTIVE BRIEF REQUEST" in user:           # Phase 6.2 Managing Partner
+            num = lambda k: float(re.search(k + r"\)?: (-?[\d.]+)", user).group(1))
+            fired = "rule fired: YES" in user
+            return json.dumps({
+                "decision": "approve_with_correction" if fired else "approve",
+                "primary_sdgs": ["SDG 10", "SDG 11"],
+                "sdg_justification": "Priority zones must keep fair access to scooters; the cost is small.",
+                "paer_value": num(r"\(paer_value"), "paer_after": num(r"\(paer_after"),
+                "equity_cost_eur": num(r"\(equity_cost_eur"),
+                "response_to_regulator": "Coverage has been restored to the threshold.",
+                "message_to_strategist": "Choose an option whose PAER is at least the threshold."})
         if "REFLECT" in user:
             bad = "bad rides" in user and re.search(r"bad rides (\d+)", user)
             many = bad and int(bad.group(1)) > 30

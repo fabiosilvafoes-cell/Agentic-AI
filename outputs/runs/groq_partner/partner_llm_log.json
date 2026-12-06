@@ -1,0 +1,18 @@
+[
+  {
+    "schema": "ExecutiveBrief",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1166,
+    "waited_s": 0.0,
+    "seconds": 2.7,
+    "raw": "{\n  \"decision\": \"approve_with_correction\",\n  \"primary_sdgs\": [\n    \"SDG 10\",\n    \"SDG 11\"\n  ],\n  \"sdg_justification\": \"Correction ensures PAER meets the 0.90 threshold, fulfilling SDG 10 and 11.2 equity commitments. The equity cost is negative, meaning profit increased by 2,891.49 EUR, making the correction financially beneficial.\",\n  \"paer_value\": 0.348,\n  \"paer_after\": 0.9,\n  \"equity_cost_eur\": -2891.49,\n  \"response_to_regulator\": \"No regulator review was issued; the plan is approved with automatic equity corrections applied.\",\n  \"message_to_strategist\": \"Increase priority_shift_pct to 15% next month to proactively meet PAER thresholds and avoid reactive corrections.\"\n}",
+    "tokens": {
+      "prompt": 1256,
+      "completion": 210,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

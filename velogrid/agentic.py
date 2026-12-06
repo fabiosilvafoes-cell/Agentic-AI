@@ -219,7 +219,9 @@ class VeloGridAgentic(Firm):
         user = (f"ROUND {m.steps} of {m.total_rounds}\nOBSERVE: {self.observe()}\n"
                 f"{self.recall()}\n"
                 f"OPTIONS (computed by tools, assuming MetroMove keeps its last fleet):\n"
-                f"{self.option_menu()}\nChoose your strategy for this round.")
+                f"{self.option_menu()}"
+                f"{m.partner.note_for_strategist() if getattr(m, 'partner', None) else ''}"
+                f"\nChoose your strategy for this round.")
         self.decision = self.ask(SYSTEM_PLAN, user, FleetDecision, max_tokens=200,
                                  expected="A FleetDecision JSON object (total_fleet, priority_shift_pct, "
                                           "rationale, expected_risk).")

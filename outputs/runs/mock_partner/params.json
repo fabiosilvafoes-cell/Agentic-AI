@@ -1,0 +1,14 @@
+{
+  "network": "small_world",
+  "seed": 42,
+  "velogrid": "VeloGridAgentic",
+  "agent_info": "v2",
+  "llm_backend": "crewai",
+  "cut_fraction": 0.5,
+  "shock_round": null,
+  "paer_threshold": 0.9,
+  "cap_rule": "proportional",
+  "regulator": true,
+  "partner": true,
+  "rounds": 5
+}

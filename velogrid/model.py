@@ -7,7 +7,9 @@ ONE ROUND (tick) = one month:
   1. FIRMS DECIDE  - both firms choose scooters per zone at the same time, each seeing
                      only the rival's fleet of the previous round
   2. GUARDRAIL     - optional: if VeloGrid's PAER < threshold, scooters are moved to
-                     priority zones (equity_rebalance) and the profit cost is recorded
+                     priority zones (equity_rebalance) and the profit cost is recorded.
+                     Phase 6.2: with `partner=True` the Managing Partner applies this
+                     rule and writes an executive brief (LLM) when it fires
   3. MARKET        - city rules (cap, 15% discount), prices and profits per zone
   4. COMMUTERS     - everyone rides (wait, price), then reacts to friends
   5. DEMAND UPDATE - a_v,t+1 = a_v x share of residents still riding
@@ -50,7 +52,8 @@ class CityModel(Model):
                  shock_round: int | None = None, paer_threshold: float | None = None,
                  cap_rule: str = "proportional", velogrid_kwargs: dict | None = None,
                  total_rounds: int = 10, regulator: bool = False,
-                 regulator_kwargs: dict | None = None):
+                 regulator_kwargs: dict | None = None, partner: bool = False,
+                 partner_kwargs: dict | None = None):
         super().__init__(rng=seed)
         self.base_zones = ZONES
         self.total_rounds = total_rounds
@@ -61,7 +64,7 @@ class CityModel(Model):
                            if velogrid_cls.__name__ == "VeloGridAgentic" else None,
                            cut_fraction=cut_fraction, shock_round=shock_round,
                            paer_threshold=paer_threshold, cap_rule=cap_rule,
-                           regulator=regulator)
+                           regulator=regulator, partner=partner)
         self.transit = build_networks()[network]
         self.residents = residents_by_zone()
         self.active_share = {z: 1.0 for z in ZONES}
@@ -105,6 +108,12 @@ class CityModel(Model):
         if regulator:
             from velogrid.regulator_agent import RegulatorAgent
             self.regulator = RegulatorAgent(self, **(regulator_kwargs or {}))
+
+        # Phase 6.2: Managing Partner applies the protection rule (replaces the plain guardrail)
+        self.partner = None
+        if partner:
+            from velogrid.partner import ManagingPartner
+            self.partner = ManagingPartner(self, **(partner_kwargs or {}))
 
     # ---- what agents can see ------------------------------------------------
     def zones_now(self) -> dict:
@@ -151,7 +160,9 @@ class CityModel(Model):
 
         # 2. equity guardrail (Managing Partner rule; the LLM version comes in Phase 6)
         self.guardrail = {"triggered": False, "paer_before": None, "equity_cost_eur": 0.0}
-        if self.paer_threshold is not None:
+        if self.partner is not None:                  # Phase 6.2: Managing Partner
+            self.partner.check_and_correct(self.steps)
+        elif self.paer_threshold is not None:
             r = equity_rebalance(self.velogrid.fleet, self.metromove.fleet,
                                  threshold=self.paer_threshold, residents=self.residents)
             if r["triggered"]:
@@ -174,6 +185,13 @@ class CityModel(Model):
 
         # 6. record
         self._record(df, summary)
+        if self.partner is not None:
+            g = self.partner.last_brief
+            b = g.get("brief") or {}
+            self.city_history[-1].update({
+                "mp_paer_plan": g["paer_before"], "mp_paer_after": g["paer_after"],
+                "mp_scooters_moved": g["scooters_moved"], "mp_llm_called": g["llm_called"],
+                "mp_number_errors": len(b.get("number_errors", []))})
 
         # 7. MEMORY: VeloGrid stores what actually happened
         last = self.city_history[-1]
