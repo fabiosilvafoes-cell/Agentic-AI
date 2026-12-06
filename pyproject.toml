@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "crewai>=1.15.45",
+    "networkx>=3.7",
     "python-dotenv>=1.2.4",
 ]
 
