@@ -216,7 +216,7 @@ class VeloGridAgentic(Firm):
                 f"{self.recall()}\n"
                 f"OPTIONS (computed by tools, assuming MetroMove keeps its last fleet):\n"
                 f"{self.option_menu()}\nChoose your strategy for this round.")
-        self.decision = self.ask(SYSTEM_PLAN, user, FleetDecision,
+        self.decision = self.ask(SYSTEM_PLAN, user, FleetDecision, max_tokens=200,
                                  expected="A FleetDecision JSON object (total_fleet, priority_shift_pct, "
                                           "rationale, expected_risk).")
         rival = m.last_fleets["MetroMove"]
@@ -253,7 +253,7 @@ class VeloGridAgentic(Firm):
             user += (f"\nCUSTOMERS in priority zones: {lost} of {residents} residents are not riding "
                      f"after this round; {switched} switched operator this round.")
             system = SYSTEM_REFLECT_V2
-        ref = self.ask(system, user, Reflection, max_tokens=250,
+        ref = self.ask(system, user, Reflection, max_tokens=150,
                        expected="A Reflection JSON object (assessment, cause, lesson, adjust_next).")
         if ref is None:
             self.memory.add_lesson(round_, "(reflection failed)")

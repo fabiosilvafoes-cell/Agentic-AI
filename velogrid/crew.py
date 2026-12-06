@@ -36,6 +36,9 @@ from crewai.llms.base_llm import BaseLLM                    # noqa: E402
 from crewai.utilities.converter import Converter, ConverterError  # noqa: E402
 from pydantic import BaseModel, ValidationError             # noqa: E402
 
+import logging                                              # noqa: E402
+logging.getLogger("crewai.llms.base_llm").setLevel(logging.ERROR)   # token-estimate warnings
+
 from velogrid.llm import LIMITER, MockLLM, extract_json     # noqa: E402
 
 CREW_OVERHEAD_TOKENS = 350    # CrewAI adds role/goal/backstory + format instructions
@@ -127,7 +130,7 @@ def crew_json(agent: Agent, system: str, user: str, schema: type[BaseModel],
     note = ""
     for attempt in range(1, retries + 2):
         description = f"{system}\n\n{user}{note}"
-        in_tokens = len(description) // 4 + CREW_OVERHEAD_TOKENS
+        in_tokens = int((len(description) // 4 + CREW_OVERHEAD_TOKENS) * 1.4)  # real/est ~1.35 (Groq log)
         mock = isinstance(agent.llm, CrewMockLLM)
         waited = 0.0 if mock else LIMITER.wait(in_tokens, max_tokens)
         entry = {"schema": schema.__name__, "backend": "crewai", "attempt": attempt,
