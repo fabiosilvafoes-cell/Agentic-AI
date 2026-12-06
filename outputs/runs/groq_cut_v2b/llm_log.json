@@ -1,0 +1,91 @@
+[
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 242,
+    "waited_s": 0.0,
+    "valid": false,
+    "error": "Failed to connect to OpenAI API: Connection error."
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 2,
+    "input_tokens_est": 242,
+    "waited_s": 0.0,
+    "seconds": 3.4,
+    "raw": "{\n\"assessment\": \"mixed\",\n\"cause\": \"58 residents switched to MetroMove, reducing future demand despite meeting profit targets.\",\n\"lesson\": \"Increase priority shift to retain residents and prevent switching to MetroMove.\",\n\"adjust_next\": \"more_priority\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 600,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\"total_fleet\": 750, \"priority_shift_pct\": 20, \"rationale\": \"Increase priority shift to 20% to retain residents in equity zones, countering MetroMove competition and stabilizing future demand.\", \"expected_risk\": \"Higher PAER (0.51) may increase bad rides, but demand retention is critical for long-term profit.\"}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 279,
+    "waited_s": 16.7,
+    "seconds": 0.3,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"High priority shift retained all 128 residents, preventing MetroMove switching and stabilizing future demand.\",\n\"lesson\": \"Maintain high priority shift to lock in equity zone riders and prevent competitor poaching.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 705,
+    "waited_s": 43.6,
+    "seconds": 0.4,
+    "raw": "{\"total_fleet\": 750, \"priority_shift_pct\": 20, \"rationale\": \"Maintains high priority shift to lock in equity riders, preventing MetroMove poaching. Balances profit with demand stability, avoiding discount triggers.\", \"expected_risk\": \"Slightly higher bad rides in priority zones due to increased density.\"}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 285,
+    "waited_s": 0.0,
+    "seconds": 0.8,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"Zero customer loss despite MetroMove fleet growth; profit dip due to operational inefficiency, not demand shift.\",\n\"lesson\": \"Maintain high priority shift to prevent poaching; focus on reducing bad rides to improve efficiency and profit margins.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 817,
+    "waited_s": 59.8,
+    "seconds": 0.6,
+    "raw": "{\n\"total_fleet\": 750,\n\"priority_shift_pct\": 20,\n\"rationale\": \"Maintain high priority shift to lock in equity zone riders and prevent MetroMove poaching, ensuring stable demand and profit margins.\",\n\"expected_risk\": \"Slight profit dip due to operational inefficiency, but demand stability outweighs marginal cost differences.\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 280,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"High priority shift secured 100% rider retention, preventing MetroMove poaching despite slight profit variance.\",\n\"lesson\": \"Maintain high priority shift to lock in equity zone riders and prevent MetroMove poaching, ensuring stable demand.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 831,
+    "waited_s": 60.1,
+    "seconds": 0.4,
+    "raw": "{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Maximizes expected profit (30,393 EUR) with lowest PAER (0.94) and minimal bad rides. Avoids discount threshold and maintains competitive presence against MetroMove.\", \"expected_risk\": \"Slight demand erosion in priority zones if MetroMove aggressively targets equity riders next season.\"}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 288,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"Profit near target; 13 residents switched to MetroMove due to competitive fleet parity, slightly reducing future demand.\",\n\"lesson\": \"Maintain fleet size to protect market share; monitor MetroMove growth to prevent further customer attrition.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  }
+]

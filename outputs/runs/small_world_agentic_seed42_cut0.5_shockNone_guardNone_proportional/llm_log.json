@@ -2,7 +2,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 146,
+    "input_tokens_est": 242,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"bad\", \"cause\": \"Many riders in priority zones had long waits.\", \"lesson\": \"Under-serving priority zones loses riders and future demand.\", \"adjust_next\": \"more_priority\"}",
@@ -11,7 +11,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 561,
+    "input_tokens_est": 587,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 20, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -20,7 +20,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
@@ -29,7 +29,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 638,
+    "input_tokens_est": 661,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -38,7 +38,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
@@ -47,7 +47,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 714,
+    "input_tokens_est": 737,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -56,7 +56,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
@@ -65,7 +65,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 710,
+    "input_tokens_est": 733,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -74,7 +74,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
@@ -83,7 +83,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 710,
+    "input_tokens_est": 733,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -92,7 +92,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
@@ -101,7 +101,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 710,
+    "input_tokens_est": 733,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -110,7 +110,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
@@ -119,7 +119,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 710,
+    "input_tokens_est": 733,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -128,7 +128,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
@@ -137,7 +137,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 710,
+    "input_tokens_est": 733,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -146,7 +146,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",
@@ -155,7 +155,7 @@
   {
     "schema": "FleetDecision",
     "attempt": 1,
-    "input_tokens_est": 710,
+    "input_tokens_est": 733,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "```json\n{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Stay at 750 to avoid the discount; follow last lesson.\", \"expected_risk\": \"MetroMove may react.\"}\n```",
@@ -164,7 +164,7 @@
   {
     "schema": "Reflection",
     "attempt": 1,
-    "input_tokens_est": 164,
+    "input_tokens_est": 260,
     "waited_s": 0.0,
     "seconds": 0.0,
     "raw": "{\"assessment\": \"good\", \"cause\": \"Plan close to expectations; service stable.\", \"lesson\": \"Keeping 750 scooters spread by demand works.\", \"adjust_next\": \"keep\"}",

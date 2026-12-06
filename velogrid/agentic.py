@@ -16,15 +16,28 @@ Every round:
   UPDATE   - the lesson and the intention for next round are stored in memory and
              shown in the next PLAN prompt
 
+Two information versions (kept to compare them in the report):
+  v1 - option menu shows only expected profit, PAER and discount; reflection prompt
+       lists the outcome numbers.
+  v2 - option menu ALSO shows a service-risk column (expected bad rides in priority
+       zones, computed by a tool); the reflection prompt states how many priority-zone
+       residents were lost, asks to judge profit AND customers, and lists the only
+       actions VeloGrid controls (fleet size and priority shift - not prices).
+  v2 was introduced after the v1 test with Groq: the LLM judged a round "good" while
+  30% of priority-zone residents had stopped riding, invented causes, and proposed
+  changing prices (AI log F10-F12).
+
 Golden rule: the LLM never computes numbers. It picks parameters and explains why;
 every quantity, profit and PAER comes from Python. If the LLM fails or answers in an
 invalid format, VeloGrid falls back to the profit rule for that round (logged).
 """
+import math
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from velogrid.config import C1, CENTRAL_ZONES, DISCOUNT_THRESHOLD, PRIORITY_ZONES
+from velogrid.config import (C1, CENTRAL_ZONES, DISCOUNT_THRESHOLD, MAX_WAIT_MIN, PRIORITY_ZONES,
+                             SPILLOVER, SPILLOVER_NEAR_MIN, WAIT_BASE_MIN, WAIT_NOISE, ZONES)
 from velogrid.firms import Firm
 from velogrid.llm import MockLLM, ask_json, get_llm
 from velogrid.regulator import paer
@@ -84,14 +97,22 @@ Compare what you expected with what happened and draw ONE lesson for next month.
 Answer with ONLY one JSON object:
 {"assessment": "good|mixed|bad", "cause": "max 25 words", "lesson": "max 30 words", "adjust_next": "more_priority|less_priority|keep|reduce_fleet|increase_fleet"}"""
 
+SYSTEM_REFLECT_V2 = """You are the Strategist of VeloGrid reviewing last month's decision.
+Judge the round on BOTH profit and customers: residents who stop riding or switch to MetroMove lower next month's demand and profit.
+Explain the cause using only the facts given (your fleet, MetroMove's fleet, demand, riders). The only things you control are total_fleet and priority_shift_pct (you do NOT set prices).
+Draw ONE lesson for next month.
+Answer with ONLY one JSON object:
+{"assessment": "good|mixed|bad", "cause": "max 25 words", "lesson": "max 30 words", "adjust_next": "more_priority|less_priority|keep|reduce_fleet|increase_fleet"}"""
+
 OPTION_MENU = [(750, 0), (750, -30), (750, 20), (750, 40), (700, 0), (800, 0)]
 
 
 class VeloGridAgentic(Firm):
     """VeloGrid run by an LLM through the agentic loop."""
 
-    def __init__(self, model, fleet: dict, llm=None):
+    def __init__(self, model, fleet: dict, llm=None, info: str = "v2"):
         super().__init__(model, "VeloGrid", C1, fleet)
+        self.info = info                   # "v1" or "v2" (see module docstring)
         self.llm = llm or get_llm()
         self.llm_log: list[dict] = []      # every LLM attempt (for the AI log / multi-run)
         self.fallbacks = 0
@@ -123,14 +144,51 @@ class VeloGridAgentic(Firm):
                 f"LAST INTENTION: {self.intention}")
 
     # ---- tools for PLAN -------------------------------------------------------
+    def expected_bad_rides(self, plan: dict) -> tuple[float, float]:
+        """
+        SERVICE-RISK TOOL (v2): expected number of VeloGrid rides with a wait above
+        MAX_WAIT_MIN if this plan is used, in priority zones and in total.
+        Uses the same wait formula as the commuters (riders / reachable scooters, with
+        spillover from linked zones) and the probability that the lognormal daily noise
+        pushes the wait above the limit. Riders = CURRENT VeloGrid riders per zone: people
+        who stopped riding do not ride this round (they can only rejoin at its end).
+        (A first version also counted non-riders and overestimated the risk about 20x;
+        found by replaying the Groq run - AI log F14.)
+        """
+        m = self.model
+        bad_prio = bad_total = 0.0
+        for z in ZONES:
+            people = m.by_zone[z]
+            riders = sum(c.operator == "VeloGrid" for c in people)
+            if riders == 0:
+                continue
+            reach = plan[z] + SPILLOVER * sum(plan[n] * min(1.0, SPILLOVER_NEAR_MIN / d["travel_min"])
+                                              for n, d in m.transit[z].items())
+            if reach <= 0:
+                p_bad = 1.0
+            else:
+                wait = WAIT_BASE_MIN * riders / reach
+                z_score = math.log(MAX_WAIT_MIN / wait) / WAIT_NOISE
+                p_bad = 0.5 * math.erfc(z_score / math.sqrt(2))     # P(noisy wait > limit)
+            bad_total += riders * p_bad
+            if z in PRIORITY_ZONES:
+                bad_prio += riders * p_bad
+        return bad_prio, bad_total
+
     def option_menu(self) -> str:
         m, rival = self.model, self.model.last_fleets["MetroMove"]
-        rows = ["id | total asked | scooters used | priority shift | expected profit EUR | PAER | discount"]
+        v2 = self.info == "v2"
+        rows = ["id | total asked | scooters used | priority shift | expected profit EUR | PAER | discount"
+                + (" | expected bad rides: priority zones / all" if v2 else "")]
         for i, (total, shift) in enumerate(OPTION_MENU, 1):
             plan = plan_fleet(total, shift, rival, m.zones_now(), self.cost)
             _, s = m._market(plan, rival)
-            rows.append(f"{i} | {total} | {sum(plan.values()):.0f} | {shift:+d}% | {s['profit1']:,.0f} | "
-                        f"{paer(plan, m.residents):.2f} | {'yes' if s['discount1'] else 'no'}")
+            row = (f"{i} | {total} | {sum(plan.values()):.0f} | {shift:+d}% | {s['profit1']:,.0f} | "
+                   f"{paer(plan, m.residents):.2f} | {'yes' if s['discount1'] else 'no'}")
+            if v2:
+                bp, bt = self.expected_bad_rides(plan)
+                row += f" | {bp:.0f} / {bt:.0f}"
+            rows.append(row)
         return "\n".join(rows)
 
     # ---- PLAN + ACT (called by the model when firms decide) -------------------
@@ -165,7 +223,17 @@ class VeloGridAgentic(Firm):
                 f"discount {'yes' if r.discount else 'no'}; "
                 f"guardrail {'TRIGGERED (equity cost ' + str(r.equity_cost_eur) + ' EUR)' if r.guardrail_triggered else 'no'}; "
                 f"MetroMove fleet {r.rival_fleet_total:.0f}{'' if prev is None else f' (was {prev:.0f})'}.")
-        ref = ask_json(self.llm, SYSTEM_REFLECT, user, Reflection, max_tokens=250, log=self.llm_log)
+        system = SYSTEM_REFLECT
+        if self.info == "v2":
+            z = [row for row in self.model.zone_history if row["round"] == round_]
+            prio = [row for row in z if row["priority"]]
+            residents = sum(row["residents"] for row in prio)
+            lost = sum(row["not_riding"] for row in prio)
+            switched = sum(row["switched"] for row in prio)
+            user += (f"\nCUSTOMERS in priority zones: {lost} of {residents} residents are not riding "
+                     f"after this round; {switched} switched operator this round.")
+            system = SYSTEM_REFLECT_V2
+        ref = ask_json(self.llm, system, user, Reflection, max_tokens=250, log=self.llm_log)
         if ref is None:
             self.memory.add_lesson(round_, "(reflection failed)")
             return

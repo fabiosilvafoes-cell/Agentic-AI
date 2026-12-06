@@ -1,0 +1,83 @@
+[
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 242,
+    "waited_s": 0.0,
+    "seconds": 1.5,
+    "raw": "{\n\"assessment\": \"bad\",\n\"cause\": \"High bad rides and MetroMove competition caused 58 switches and 39 non-riders, reducing future demand.\",\n\"lesson\": \"Increase priority shift to reduce bad rides and retain residents against MetroMove.\",\n\"adjust_next\": \"more_priority\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 607,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\"total_fleet\": 750, \"priority_shift_pct\": 40, \"rationale\": \"Maximize priority zone presence to retain residents and reduce bad rides, countering MetroMove despite slightly lower immediate profit.\", \"expected_risk\": \"Higher PAER may reduce overall efficiency if central demand remains strong.\"}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 281,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"High priority presence retained all residents, beating MetroMove's reduced fleet and exceeding profit expectations.\",\n\"lesson\": \"Maintain high priority shift to lock in customer retention and outperform competitors with smaller fleets.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 715,
+    "waited_s": 60.4,
+    "seconds": 1.4,
+    "raw": "{\n\"total_fleet\": 750,\n\"priority_shift_pct\": 0,\n\"rationale\": \"Option 1 maximizes expected profit at 32,634 EUR with minimal bad rides. High PAER ensures retention. Avoids discount threshold.\",\n\"expected_risk\": \"MetroMove may increase fleet to compete, reducing margins.\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 278,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"MetroMove fleet growth increased competition, slightly reducing profit despite high retention and zero customer loss.\",\n\"lesson\": \"Monitor competitor fleet expansion closely; maintain high PAER to protect demand base against growing rival capacity.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 827,
+    "waited_s": 59.0,
+    "seconds": 0.5,
+    "raw": "{\n\"total_fleet\": 750,\n\"priority_shift_pct\": 0,\n\"rationale\": \"Maintain 750 fleet with neutral shift to maximize profit (30,607 EUR) while avoiding discount triggers and maintaining high PAER against MetroMove's 569 fleet.\",\n\"expected_risk\": \"MetroMove may expand further, but current demand is stable and profit is maximized at this level.\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 286,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"Fleet 750 vs MetroMove 572 secured high PAER; minor profit dip due to 5 resident switches to competitor.\",\n\"lesson\": \"Maintain fleet advantage to prevent customer churn; monitor competitor growth closely to protect priority zone ridership.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 838,
+    "waited_s": 60.2,
+    "seconds": 0.4,
+    "raw": "{\n\"total_fleet\": 750,\n\"priority_shift_pct\": 0,\n\"rationale\": \"Maximizes expected profit at 30,459 EUR. Maintains fleet size to match MetroMove's stable capacity and avoids discount penalties.\",\n\"expected_risk\": \"Minimal risk; stable demand and low bad rides expected.\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 279,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"Profit near target; 3 residents switched to MetroMove due to stable fleet parity, slightly reducing future demand.\",\n\"lesson\": \"Maintain fleet size to match MetroMove but monitor resident churn; small losses indicate competitive pressure from equal capacity.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  }
+]

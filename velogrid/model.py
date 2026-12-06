@@ -49,6 +49,8 @@ class CityModel(Model):
         self.base_zones = ZONES
         self.total_rounds = total_rounds
         self.params = dict(network=network, seed=seed, velogrid=velogrid_cls.__name__,
+                           agent_info=(velogrid_kwargs or {}).get("info", "v2")
+                           if velogrid_cls.__name__ == "VeloGridAgentic" else None,
                            cut_fraction=cut_fraction, shock_round=shock_round,
                            paer_threshold=paer_threshold, cap_rule=cap_rule)
         self.transit = build_networks()[network]
