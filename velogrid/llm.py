@@ -114,6 +114,20 @@ class MockLLM:
 
     def call(self, messages) -> str:
         user = messages[-1]["content"] if isinstance(messages, list) else str(messages)
+        if "CITY AUDIT" in user:                       # Phase 6.1 regulator review
+            weak = re.search(r"coverage: (WARNING|OK)", user)
+            same = re.search(r"riders in priority zones: plan ([\d.]+)% vs profit rule ([\d.]+)%", user)
+            supported = "unclear" if not same else ("no" if same.group(1) == same.group(2) else "yes")
+            return json.dumps({
+                "summary": "No market-power or below-cost findings; coverage "
+                           + ("below the threshold." if weak and weak.group(1) == "WARNING" else "adequate."),
+                "claim_tested": "The Strategist's rationale for this round.",
+                "claim_supported": supported,
+                "challenge": "The profit rule kept the same riders, so the shift did not cause the retention."
+                             if supported == "no" else "No contradiction with the counterfactual.",
+                "recommendation": "restore_priority_coverage" if weak and weak.group(1) == "WARNING"
+                                  else "no_action",
+                "escalate_to_partner": False})
         if "REFLECT" in user:
             bad = "bad rides" in user and re.search(r"bad rides (\d+)", user)
             many = bad and int(bad.group(1)) > 30

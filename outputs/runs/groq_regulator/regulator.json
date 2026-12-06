@@ -1,0 +1,172 @@
+[
+  {
+    "round": 1,
+    "hhi_max": 5338,
+    "hhi_max_zone": "Boavista",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.348,
+    "paer_market": 0.517,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 27692.2,
+      "riding_priority_%": 69.5,
+      "bad_rides": 90,
+      "lost_priority": 39,
+      "switched_priority": 58
+    },
+    "counterfactual": {
+      "profit_velogrid": 30597.05,
+      "paer_velogrid": 0.924,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 12,
+      "bad_rides": 13
+    },
+    "verdict": "warning",
+    "summary": "No market power or below-cost pricing violations. However, priority zone coverage is critically low at 0.35, far below the 0.90 threshold, leaving residents without access.",
+    "claim_tested": "VeloGrid claims the low coverage is due to the initial fleet size set before the season began.",
+    "claim_supported": "no",
+    "challenge": "The counterfactual shows the profit rule achieves 0.92 coverage with the same fleet; why did you choose a plan yielding 0.35 coverage and 39 unmet riders?",
+    "recommendation": "restore_priority_coverage",
+    "escalate_to_partner": true,
+    "review_failed": false
+  },
+  {
+    "round": 2,
+    "hhi_max": 5149,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.608,
+    "paer_market": 0.641,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 26698.45,
+      "riding_priority_%": 100.0,
+      "bad_rides": 15,
+      "lost_priority": 0,
+      "switched_priority": 0
+    },
+    "counterfactual": {
+      "profit_velogrid": 26845.79,
+      "paer_velogrid": 0.41,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 0,
+      "bad_rides": 3
+    },
+    "verdict": "warning",
+    "summary": "No market power or below-cost pricing violations. However, priority zone coverage (0.61) is critically below the 0.90 threshold, triggering a regulatory warning.",
+    "claim_tested": "VeloGrid claims shifting 40% to priority zones maximizes PAER to prevent permanent demand loss and secure retention.",
+    "claim_supported": "yes",
+    "challenge": "Explain why 15 bad rides occurred in priority zones despite 100% rider coverage, and justify the 148 EUR profit loss against the 0.20 PAER gain.",
+    "recommendation": "restore_priority_coverage",
+    "escalate_to_partner": true,
+    "review_failed": false
+  },
+  {
+    "round": 3,
+    "hhi_max": 5437,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 1.219,
+    "paer_market": 1.051,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30005.9,
+      "riding_priority_%": 100.0,
+      "bad_rides": 9,
+      "lost_priority": 0,
+      "switched_priority": 0
+    },
+    "counterfactual": {
+      "profit_velogrid": 30567.87,
+      "paer_velogrid": 0.946,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 0,
+      "bad_rides": 3
+    },
+    "verdict": "compliant",
+    "summary": "Market power is compliant with HHI below thresholds. No below-cost pricing detected. Coverage exceeds the 0.90 threshold in all priority zones.",
+    "claim_tested": "VeloGrid claims Option 3 prevents regulatory risk via PAER 1.22, outperforming the lower-PAER baseline.",
+    "claim_supported": "yes",
+    "challenge": "Explain why the 562 EUR profit reduction was necessary given the profit rule also met the 0.90 PAER threshold.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 4,
+    "hhi_max": 5532,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 1.16,
+    "paer_market": 0.967,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30154.55,
+      "riding_priority_%": 100.0,
+      "bad_rides": 2,
+      "lost_priority": 0,
+      "switched_priority": 0
+    },
+    "counterfactual": {
+      "profit_velogrid": 30360.95,
+      "paer_velogrid": 0.904,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 17,
+      "bad_rides": 14
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. HHI 5532 below threshold. No below-cost pricing. Coverage OK with PAER 1.16. No violations detected in round 4.",
+    "claim_tested": "VeloGrid claims +20% shift boosts PAER to 1.16, preventing churn and regulatory risk while keeping profit near peak.",
+    "claim_supported": "no",
+    "challenge": "Counterfactual shows profit rule yields 30,361 EUR vs plan 30,155 EUR, contradicting the claim that the shift keeps profit near peak.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 5,
+    "hhi_max": 5371,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.949,
+    "paer_market": 0.84,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30258.59,
+      "riding_priority_%": 99.2,
+      "bad_rides": 15,
+      "lost_priority": 1,
+      "switched_priority": 14
+    },
+    "counterfactual": {
+      "profit_velogrid": 30258.59,
+      "paer_velogrid": 0.949,
+      "riding_priority_%": 99.2,
+      "lost_priority": 1,
+      "switched_priority": 14,
+      "bad_rides": 15
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. No below-cost pricing or excessive market power. Priority zone coverage meets threshold with PAER 0.95.",
+    "claim_tested": "VeloGrid claims Option 1 maximizes profit and minimizes bad rides compared to other options.",
+    "claim_supported": "no",
+    "challenge": "Counterfactual shows profit rule yields identical profit (30,259) and bad rides (15), invalidating the claim that Option 1 outperforms the profit rule.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  }
+]

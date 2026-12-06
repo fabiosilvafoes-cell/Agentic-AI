@@ -95,18 +95,22 @@ class LocalConverter(Converter):
         return self.to_pydantic(current_attempt)
 
 
-def make_strategist(llm) -> Agent:
-    """The VeloGrid Strategist agent (one per run)."""
+def make_agent(llm, role: str, goal: str, backstory: str) -> Agent:
+    """A CrewAI agent with no free tools (tool results are given in the task)."""
     if not isinstance(llm, (CrewMockLLM, TextModeLLM)):    # real LLM -> plain text calls
         llm = TextModeLLM(llm)
-    return Agent(
-        role="VeloGrid Strategist",
+    return Agent(role=role, goal=goal, backstory=backstory, llm=llm, tools=[],
+                 allow_delegation=False, max_iter=1, verbose=False)
+
+
+def make_strategist(llm) -> Agent:
+    """The VeloGrid Strategist agent (one per run)."""
+    return make_agent(
+        llm, role="VeloGrid Strategist",
         goal="Maximise VeloGrid's profit over the whole season without losing customers",
         backstory=("You run fleet strategy for VeloGrid, an e-scooter operator in Porto. "
                    "You never do arithmetic: every number you use comes from the tool "
-                   "tables in the task. You answer only with the requested JSON."),
-        llm=llm, tools=[], allow_delegation=False, max_iter=1, verbose=False,
-    )
+                   "tables in the task. You answer only with the requested JSON."))
 
 
 def _usage(agent) -> dict:

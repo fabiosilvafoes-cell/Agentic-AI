@@ -1,0 +1,146 @@
+[
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1087,
+    "waited_s": 0.0,
+    "seconds": 0.5,
+    "raw": "{\n  \"assessment\": \"bad\",\n  \"cause\": \"Low priority shift caused 0.35 PAER, leaving 39 residents unmet and 58 switching, despite profit rule achieving 0.92 coverage.\",\n  \"lesson\": \"Prioritize coverage to prevent customer churn; low PAER causes permanent demand loss that outweighs short-term profit differences.\",\n  \"adjust_next\": \"more_priority\"\n}",
+    "tokens": {
+      "prompt": 927,
+      "completion": 93,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1360,
+    "waited_s": 0.0,
+    "seconds": 0.5,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 40,\n  \"rationale\": \"Maximize PAER to 0.61 to prevent permanent demand loss in priority zones, accepting slight profit dip to secure long-term customer retention.\",\n  \"expected_risk\": \"Slight profit reduction this month if demand recovers slower than expected.\"\n}",
+    "tokens": {
+      "prompt": 1350,
+      "completion": 86,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1136,
+    "waited_s": 55.6,
+    "seconds": 0.7,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit beat expectations, but 15 bad rides and low PAER (0.61) triggered regulatory warning despite zero customer loss.\",\n  \"lesson\": \"Balance PAER targets with ride quality; 0.61 is insufficient to avoid regulatory risk even if customers remain.\",\n  \"adjust_next\": \"more_priority\"\n}",
+    "tokens": {
+      "prompt": 968,
+      "completion": 86,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1523,
+    "waited_s": 3.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 20,\n  \"rationale\": \"Option 3 balances high profit (32,264) with strong PAER (1.22) to prevent churn and regulatory risk, outperforming the lower-PAER baseline.\",\n  \"expected_risk\": \"Slightly lower profit than baseline; potential regulatory scrutiny if PAER remains high.\"\n}",
+    "tokens": {
+      "prompt": 1500,
+      "completion": 99,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1118,
+    "waited_s": 0.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit shortfall driven by external factors, not strategy, as counterfactual shows similar outcome with lower PAER.\",\n  \"lesson\": \"Maintain high PAER to prevent churn; profit variance is market-driven, not caused by priority shifts.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 959,
+      "completion": 76,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1671,
+    "waited_s": 55.2,
+    "seconds": 0.7,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 20,\n  \"rationale\": \"Maintain 750 fleet to avoid discount. +20% shift boosts PAER to 1.16, preventing churn and regulatory risk while keeping profit near peak.\",\n  \"expected_risk\": \"MetroMove expansion may erode central zone demand, but priority zone stability protects long-term value.\"\n}",
+    "tokens": {
+      "prompt": 1629,
+      "completion": 98,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1121,
+    "waited_s": 0.0,
+    "seconds": 0.8,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit rule yields higher profit (30,361 vs 30,155) with fewer bad rides (14 vs 2), contradicting the shift's benefit claim.\",\n  \"lesson\": \"Do not use priority shifts to chase PAER if it reduces profit and increases bad rides; prioritize profit rule outcomes.\",\n  \"adjust_next\": \"less_priority\"\n}",
+    "tokens": {
+      "prompt": 972,
+      "completion": 97,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1670,
+    "waited_s": 0.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes expected profit at 30,373 EUR with minimal bad rides (1) and acceptable PAER (0.95), outperforming all other options.\",\n  \"expected_risk\": \"PAER 0.95 may trigger regulatory scrutiny, but profit maximization is the primary goal for the final round.\"\n}",
+    "tokens": {
+      "prompt": 1635,
+      "completion": 106,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1124,
+    "waited_s": 3.1,
+    "seconds": 1.0,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit matched expectation, but 14 residents switched to MetroMove, reducing future demand.\",\n  \"lesson\": \"Maintain high service quality to prevent customer churn to competitors like MetroMove.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 966,
+      "completion": 66,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

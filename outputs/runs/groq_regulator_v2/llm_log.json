@@ -1,0 +1,146 @@
+[
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1192,
+    "waited_s": 0.0,
+    "seconds": 2.1,
+    "raw": "{\n  \"assessment\": \"bad\",\n  \"cause\": \"Low priority allocation caused 39 residents to stop riding and 58 to switch, reducing demand and profit.\",\n  \"lesson\": \"Always maintain high priority coverage to prevent customer churn and ensure fleet efficiency.\",\n  \"adjust_next\": \"more_priority\"\n}",
+    "tokens": {
+      "prompt": 1014,
+      "completion": 71,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1339,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 20,\n  \"rationale\": \"Maintain 750 fleet to avoid discount. Shift +20% to priority zones to counter MetroMove's low cost and protect demand, balancing profit against churn risk.\",\n  \"expected_risk\": \"Higher PAER (0.51) may increase bad rides, potentially causing minor customer dissatisfaction in priority zones.\"\n}",
+    "tokens": {
+      "prompt": 1328,
+      "completion": 101,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1233,
+    "waited_s": 55.1,
+    "seconds": 2.6,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Shift +20% improved PAER but caused 4 extra bad rides, yielding slightly lower profit than the profit rule.\",\n  \"lesson\": \"High priority shifts can increase bad rides; balance PAER gains against ride quality to protect profit.\",\n  \"adjust_next\": \"less_priority\"\n}",
+    "tokens": {
+      "prompt": 1033,
+      "completion": 78,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1493,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 32,634 EUR with high PAER (0.95) and minimal bad rides. Maintains strong coverage to prevent churn while avoiding the discount penalty of Option 6.\",\n  \"expected_risk\": \"MetroMove could undercut prices, but current demand is stable and our cost advantage is strong.\"\n}",
+    "tokens": {
+      "prompt": 1468,
+      "completion": 106,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1201,
+    "waited_s": 0.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"Counterfactual shows identical profit and customer outcomes; the discrepancy was a planning error, not a strategic failure.\",\n  \"lesson\": \"Align planning estimates with the profit rule to avoid false negatives; maintain current fleet and priority settings.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1027,
+      "completion": 74,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1650,
+    "waited_s": 55.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes expected profit at 30,654 EUR. Maintaining 750 fleet with 0% shift balances demand and cost, avoiding the discount penalty of larger fleets.\",\n  \"expected_risk\": \"MetroMove expansion could erode market share, but current strategy remains optimal for immediate profit.\"\n}",
+    "tokens": {
+      "prompt": 1596,
+      "completion": 101,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1222,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit matched expectations, but PAER 0.89 breached the 0.90 regulatory threshold, triggering a warning despite identical counterfactual outcomes.\",\n  \"lesson\": \"Maintain fleet size but increase priority shift slightly to ensure PAER exceeds 0.90, avoiding regulatory warnings while preserving profit.\",\n  \"adjust_next\": \"more_priority\"\n}",
+    "tokens": {
+      "prompt": 1017,
+      "completion": 93,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1685,
+    "waited_s": 1.2,
+    "seconds": 0.9,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,481 EUR while keeping PAER at 0.91, safely above the 0.90 regulatory threshold. This balances financial gain with compliance, avoiding the profit drops seen in higher shift scenarios.\",\n  \"expected_risk\": \"PAER is close to the 0.90 threshold; minor demand fluctuations could trigger regulatory warnings.\"\n}",
+    "tokens": {
+      "prompt": 1619,
+      "completion": 116,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1230,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"Profit matched the profit rule exactly; the 82 EUR gap was a planning estimate error, not a strategic failure.\",\n  \"lesson\": \"Verify that expected profit calculations align with the profit rule before finalizing plans to avoid unnecessary discrepancies.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1059,
+      "completion": 76,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

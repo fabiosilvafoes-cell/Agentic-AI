@@ -1,0 +1,82 @@
+[
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1169,
+    "waited_s": 0.0,
+    "seconds": 3.7,
+    "raw": "{\n  \"summary\": \"No market power or below-cost pricing violations. However, priority zone coverage is critically low at 0.35, far below the 0.90 threshold, leaving residents without access.\",\n  \"claim_tested\": \"VeloGrid claims the low coverage is due to the initial fleet size set before the season began.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"The counterfactual shows the profit rule achieves 0.92 coverage with the same fleet; why did you choose a plan yielding 0.35 coverage and 39 unmet riders?\",\n  \"recommendation\": \"restore_priority_coverage\",\n  \"escalate_to_partner\": true\n}",
+    "tokens": {
+      "prompt": 1089,
+      "completion": 153,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1306,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"summary\": \"No market power or below-cost pricing violations. However, priority zone coverage (0.61) is critically below the 0.90 threshold, triggering a regulatory warning.\",\n  \"claim_tested\": \"VeloGrid claims shifting 40% to priority zones maximizes PAER to prevent permanent demand loss and secure retention.\",\n  \"claim_supported\": \"yes\",\n  \"challenge\": \"Explain why 15 bad rides occurred in priority zones despite 100% rider coverage, and justify the 148 EUR profit loss against the 0.20 PAER gain.\",\n  \"recommendation\": \"restore_priority_coverage\",\n  \"escalate_to_partner\": true\n}",
+    "tokens": {
+      "prompt": 1187,
+      "completion": 156,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1295,
+    "waited_s": 0.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"summary\": \"Market power is compliant with HHI below thresholds. No below-cost pricing detected. Coverage exceeds the 0.90 threshold in all priority zones.\",\n  \"claim_tested\": \"VeloGrid claims Option 3 prevents regulatory risk via PAER 1.22, outperforming the lower-PAER baseline.\",\n  \"claim_supported\": \"yes\",\n  \"challenge\": \"Explain why the 562 EUR profit reduction was necessary given the profit rule also met the 0.90 PAER threshold.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1192,
+      "completion": 140,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1290,
+    "waited_s": 3.0,
+    "seconds": 0.7,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5532 below threshold. No below-cost pricing. Coverage OK with PAER 1.16. No violations detected in round 4.\",\n  \"claim_tested\": \"VeloGrid claims +20% shift boosts PAER to 1.16, preventing churn and regulatory risk while keeping profit near peak.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"Counterfactual shows profit rule yields 30,361 EUR vs plan 30,155 EUR, contradicting the claim that the shift keeps profit near peak.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1178,
+      "completion": 157,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1299,
+    "waited_s": 55.1,
+    "seconds": 0.7,
+    "raw": "{\n  \"summary\": \"Market compliant. No below-cost pricing or excessive market power. Priority zone coverage meets threshold with PAER 0.95.\",\n  \"claim_tested\": \"VeloGrid claims Option 1 maximizes profit and minimizes bad rides compared to other options.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"Counterfactual shows profit rule yields identical profit (30,259) and bad rides (15), invalidating the claim that Option 1 outperforms the profit rule.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1201,
+      "completion": 137,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

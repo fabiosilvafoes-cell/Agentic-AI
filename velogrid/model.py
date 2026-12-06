@@ -13,7 +13,12 @@ ONE ROUND (tick) = one month:
   5. DEMAND UPDATE - a_v,t+1 = a_v x share of residents still riding
   6. RECORD        - one row per zone + one row for the city
   7. MEMORY        - VeloGrid stores its plan (step 1) and the outcome (step 7)
+  7b. REGULATOR    - optional (Phase 6.1): audits the round with deterministic tools
+                     (HHI, predatory pricing, coverage/PAER) and a COUNTERFACTUAL
+                     (same round replayed with the profit rule); an LLM critic writes
+                     the review and tests the Strategist's claim
   8. REFLECT       - agentic VeloGrid only: the LLM reviews the round and updates
+                     (with a regulator, it also reads the regulator's review)
 
 The transit network matters through SPILLOVER: a rider can also use scooters parked
 in zones linked to theirs; nearby links (<= 10 min) count fully, longer ones less.
@@ -44,7 +49,8 @@ class CityModel(Model):
                  velogrid_cls=VeloGridRules, cut_fraction: float = 0.0,
                  shock_round: int | None = None, paer_threshold: float | None = None,
                  cap_rule: str = "proportional", velogrid_kwargs: dict | None = None,
-                 total_rounds: int = 10):
+                 total_rounds: int = 10, regulator: bool = False,
+                 regulator_kwargs: dict | None = None):
         super().__init__(rng=seed)
         self.base_zones = ZONES
         self.total_rounds = total_rounds
@@ -54,7 +60,8 @@ class CityModel(Model):
                            llm_backend=(velogrid_kwargs or {}).get("backend", "crewai")
                            if velogrid_cls.__name__ == "VeloGridAgentic" else None,
                            cut_fraction=cut_fraction, shock_round=shock_round,
-                           paer_threshold=paer_threshold, cap_rule=cap_rule)
+                           paer_threshold=paer_threshold, cap_rule=cap_rule,
+                           regulator=regulator)
         self.transit = build_networks()[network]
         self.residents = residents_by_zone()
         self.active_share = {z: 1.0 for z in ZONES}
@@ -92,6 +99,12 @@ class CityModel(Model):
 
         self.zone_history: list[dict] = []
         self.city_history: list[dict] = []
+
+        # Phase 6.1: independent regulator (deterministic audit + LLM critic)
+        self.regulator = None
+        if regulator:
+            from velogrid.regulator_agent import RegulatorAgent
+            self.regulator = RegulatorAgent(self, **(regulator_kwargs or {}))
 
     # ---- what agents can see ------------------------------------------------
     def zones_now(self) -> dict:
@@ -147,6 +160,39 @@ class CityModel(Model):
                 self.guardrail = {"triggered": True, "paer_before": r["paer_before"],
                                   "equity_cost_eur": round(before - self._profit1(r["new_plan"]), 2)}
 
+        # 2b. COUNTERFACTUAL for the regulator: the same round with the profit rule
+        #     (played on a saved state, then the state is restored, so the real round
+        #     is exactly the same with or without the regulator)
+        self.counterfactual = None
+        if self.regulator is not None:
+            rule_plan = best_allocation(self.last_fleets[METROMOVE], 750,
+                                        zones=self.zones_now(), c=self.velogrid.cost)
+            self.counterfactual = self.play_counterfactual(rule_plan)
+
+        # 3-5. market, commuters, demand for next round
+        df, summary = self._play()
+
+        # 6. record
+        self._record(df, summary)
+
+        # 7. MEMORY: VeloGrid stores what actually happened
+        last = self.city_history[-1]
+        self.velogrid.memory.add_outcome(
+            self.steps, realised_profit=last["profit_velogrid"], paer=last["paer_velogrid"],
+            riding_priority_pct=last["riding_priority_%"], bad_rides=last["bad_rides"],
+            discount=last["discount_velogrid"], guardrail_triggered=last["guardrail_triggered"],
+            equity_cost_eur=last["equity_cost_eur"], rival_fleet_total=last["fleet_metromove"])
+
+        # 7b. REGULATOR: audit + critic (its review is read by the reflection below)
+        if self.regulator is not None:
+            self.regulator.review(self.steps, df)
+
+        # 8. REFLECT + UPDATE (only the agentic LLM version does this)
+        if hasattr(self.velogrid, "reflect_and_update"):
+            self.velogrid.reflect_and_update(self.steps)
+
+    def _play(self):
+        """Steps 3-5 of a round: market, commuters, demand for next round."""
         # 3. market after the city rules
         df, summary = self._market(self.velogrid.fleet, self.metromove.fleet)
         self.on_street = {VELOGRID: df["q1"].to_dict(), METROMOVE: df["q2"].to_dict()}
@@ -162,21 +208,47 @@ class CityModel(Model):
         # 5. demand for next round
         for z, people in self.by_zone.items():
             self.active_share[z] = sum(c.operator is not None for c in people) / len(people)
+        return df, summary
 
-        # 6. record
-        self._record(df, summary)
+    # ---- counterfactual: "what would the profit rule have done this round?" ------
+    COMMUTER_STATE = ("operator", "rode_with", "bad", "wait", "price_paid", "last_action", "reason")
 
-        # 7. MEMORY: VeloGrid stores what actually happened
-        last = self.city_history[-1]
-        self.velogrid.memory.add_outcome(
-            self.steps, realised_profit=last["profit_velogrid"], paer=last["paer_velogrid"],
-            riding_priority_pct=last["riding_priority_%"], bad_rides=last["bad_rides"],
-            discount=last["discount_velogrid"], guardrail_triggered=last["guardrail_triggered"],
-            equity_cost_eur=last["equity_cost_eur"], rival_fleet_total=last["fleet_metromove"])
+    def _save_state(self) -> dict:
+        return {"random": self.random.getstate(), "rng": self.rng.bit_generator.state,
+                "commuters": [{k: getattr(c, k, None) for k in self.COMMUTER_STATE}
+                              for c in self.commuters],
+                "active_share": dict(self.active_share),
+                "fleet": dict(self.velogrid.fleet),
+                "profits": (self.velogrid.profit, self.metromove.profit),
+                "street": {k: getattr(self, k, None) for k in ("on_street", "prices", "riders")}}
 
-        # 8. REFLECT + UPDATE (only the agentic LLM version does this)
-        if hasattr(self.velogrid, "reflect_and_update"):
-            self.velogrid.reflect_and_update(self.steps)
+    def _restore_state(self, s: dict) -> None:
+        self.random.setstate(s["random"])
+        self.rng.bit_generator.state = s["rng"]
+        for c, st in zip(self.commuters, s["commuters"]):
+            for k, v in st.items():
+                setattr(c, k, v)
+        self.active_share = s["active_share"]
+        self.velogrid.fleet = s["fleet"]
+        self.velogrid.profit, self.metromove.profit = s["profits"]
+        for k, v in s["street"].items():
+            setattr(self, k, v)
+
+    def play_counterfactual(self, velogrid_plan: dict) -> dict:
+        """Play this round with `velogrid_plan` (same rival, same random draws), measure
+        the outcome, then restore everything. Deterministic tool used by the regulator."""
+        saved = self._save_state()
+        self.velogrid.fleet = dict(velogrid_plan)
+        df, summary = self._play()
+        prio = [c for z in PRIORITY_ZONES for c in self.by_zone[z]]
+        out = {"profit_velogrid": round(summary["profit1"], 2),
+               "paer_velogrid": round(paer(df["q1"].to_dict(), self.residents), 3),
+               "riding_priority_%": round(100 * sum(c.operator is not None for c in prio) / len(prio), 1),
+               "lost_priority": sum(c.operator is None for c in prio),
+               "switched_priority": sum(c.last_action == "switch" for c in prio),
+               "bad_rides": sum(c.bad for c in self.commuters)}
+        self._restore_state(saved)
+        return out
 
     def _market(self, q1: dict, q2: dict):
         df, summary = regulated_outcome(q1, q2, zones=self.zones_now(),

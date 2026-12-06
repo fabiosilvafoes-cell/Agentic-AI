@@ -10,6 +10,7 @@ Examples (from the project root):
   uv run python -m velogrid.run --velogrid agentic              (real LLM from .env)
   uv run python -m velogrid.run --velogrid agentic --llm mock   (offline test)
   uv run python -m velogrid.run --velogrid agentic --backend direct   (5.2 path, no CrewAI)
+  uv run python -m velogrid.run --velogrid agentic --regulator --cut 0.5 --rounds 5   (6.1)
 
 Each run is saved in outputs/runs/<run name>/:
   city.csv    one row per round  (fleets, profits, PAER, riders, guardrail...)
@@ -49,12 +50,24 @@ def run_simulation(network: str = "small_world", rounds: int = ROUNDS, seed: int
     if save:
         vg = model.params["velogrid"].replace("VeloGrid", "").lower()
         name = name or (f"{network}_{vg}_seed{seed}_cut{cut_fraction}"
-                        f"_shock{shock_round}_guard{paer_threshold}_{cap_rule}")
+                        f"_shock{shock_round}_guard{paer_threshold}_{cap_rule}"
+                        + ("_reg" if model.regulator is not None else ""))
         folder = Path(out_dir) / name
         folder.mkdir(parents=True, exist_ok=True)
         city.to_csv(folder / "city.csv", index=False)
         zones.to_csv(folder / "zones.csv", index=False)
         model.velogrid.memory.to_json(folder / "memory.json")
+        if model.regulator is not None:
+            reg = model.regulator
+            (folder / "regulator.json").write_text(json.dumps(reg.reports, indent=2, ensure_ascii=False,
+                                                              default=str), encoding="utf-8")
+            (folder / "regulator_llm_log.json").write_text(json.dumps(reg.llm_log, indent=2,
+                                                                      ensure_ascii=False), encoding="utf-8")
+            ok = sum(e.get("valid", False) for e in reg.llm_log)
+            print(f"Regulator: {len(reg.llm_log)} LLM calls, {ok} valid; verdicts "
+                  f"{[r['verdict'] for r in reg.reports]}; escalations "
+                  f"{sum(r['escalate_to_partner'] for r in reg.reports)}; "
+                  f"LLM overridden {reg.overrides}x")
         if hasattr(model.velogrid, "llm_log"):
             log = model.velogrid.llm_log
             (folder / "llm_log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False),
@@ -89,17 +102,26 @@ def main() -> None:
     p.add_argument("--backend", choices=["crewai", "direct"], default="crewai",
                    help="agentic only: crewai = Agent/Task/Crew with Pydantic output (5.3); "
                         "direct = plain llm.call (5.2)")
+    p.add_argument("--regulator", action="store_true",
+                   help="Phase 6.1: add the Regulator (audit + counterfactual + LLM critic)")
     p.add_argument("--name", default=None, help="folder name for the results")
     a = p.parse_args()
+    llm_kw = {"llm": MockLLM()} if a.llm == "mock" else {}
 
     city, _ = run_simulation(a.network, a.rounds, a.seed, a.cut, a.shock_round,
                              a.guardrail, a.cap_rule, a.name,
                              velogrid_cls=VELOGRID_TYPES[a.velogrid],
                              velogrid_kwargs=None if a.velogrid != "agentic" else
-                             {"info": a.agent_info, "backend": a.backend, **({"llm": MockLLM()} if a.llm == "mock" else {})})
+                             {"info": a.agent_info, "backend": a.backend, **llm_kw},
+                             regulator=a.regulator,
+                             regulator_kwargs={"backend": a.backend, **llm_kw,
+                                               **({"threshold": a.guardrail} if a.guardrail else {})})
     cols = ["round", "fleet_velogrid", "fleet_metromove", "profit_velogrid",
             "profit_metromove", "paer_velogrid", "paer_market", "riding_%",
             "riding_priority_%", "consumer_surplus", "guardrail_triggered", "cap_binding"]
+    if a.regulator:
+        cols += ["reg_verdict", "reg_escalate", "reg_claim_supported", "cf_profit_velogrid",
+                 "cf_riding_priority_%"]
     print(city[cols].to_string(index=False))
 
 

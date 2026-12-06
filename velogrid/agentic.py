@@ -108,6 +108,10 @@ Draw ONE lesson for next month.
 Answer with ONLY one JSON object:
 {"assessment": "good|mixed|bad", "cause": "max 25 words", "lesson": "max 30 words", "adjust_next": "more_priority|less_priority|keep|reduce_fleet|increase_fleet"}"""
 
+REFLECT_WITH_REGULATOR = ("An independent REGULATOR has reviewed your round. Answer its challenge: if the "
+                          "COUNTERFACTUAL shows the profit rule would have produced the same outcome, your "
+                          "choice did not cause it - do not claim it did.")
+
 OPTION_MENU = [(750, 0), (750, -30), (750, 20), (750, 40), (700, 0), (800, 0)]
 
 
@@ -253,6 +257,10 @@ class VeloGridAgentic(Firm):
             user += (f"\nCUSTOMERS in priority zones: {lost} of {residents} residents are not riding "
                      f"after this round; {switched} switched operator this round.")
             system = SYSTEM_REFLECT_V2
+        reg = getattr(self.model, "regulator", None)
+        if reg is not None:                                   # Phase 6.1: independent critic
+            user += reg.note_for_strategist()
+            system = system.replace("Draw ONE lesson", REFLECT_WITH_REGULATOR + "\nDraw ONE lesson")
         ref = self.ask(system, user, Reflection, max_tokens=150,
                        expected="A Reflection JSON object (assessment, cause, lesson, adjust_next).")
         if ref is None:

@@ -1,0 +1,172 @@
+[
+  {
+    "round": 1,
+    "hhi_max": 5338,
+    "hhi_max_zone": "Boavista",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.348,
+    "paer_market": 0.517,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 27692.2,
+      "riding_priority_%": 69.5,
+      "bad_rides": 90,
+      "lost_priority": 39,
+      "switched_priority": 58
+    },
+    "counterfactual": {
+      "profit_velogrid": 30597.05,
+      "paer_velogrid": 0.924,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 12,
+      "bad_rides": 13
+    },
+    "verdict": "warning",
+    "summary": "No market power or below-cost pricing violations. However, priority zone coverage is critically low at 0.35, far below the 0.90 threshold, leaving 39 residents without service.",
+    "claim_tested": "VeloGrid claims the low coverage is due to the initial fleet size set before the season started.",
+    "claim_supported": "no",
+    "challenge": "If the initial fleet was the constraint, why did the profit rule achieve 0.92 coverage with the same fleet, while your plan only reached 0.35?",
+    "recommendation": "restore_priority_coverage",
+    "escalate_to_partner": true,
+    "review_failed": false
+  },
+  {
+    "round": 2,
+    "hhi_max": 5172,
+    "hhi_max_zone": "Campanha",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.506,
+    "paer_market": 0.581,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 26834.5,
+      "riding_priority_%": 100.0,
+      "bad_rides": 7,
+      "lost_priority": 0,
+      "switched_priority": 0
+    },
+    "counterfactual": {
+      "profit_velogrid": 26845.79,
+      "paer_velogrid": 0.41,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 0,
+      "bad_rides": 3
+    },
+    "verdict": "warning",
+    "summary": "Market power is acceptable with no below-cost pricing. However, priority zone coverage (PAER 0.51) is critically below the 0.90 threshold, triggering a regulatory warning.",
+    "claim_tested": "VeloGrid claims the +20% shift protects demand and balances profit against churn risk in priority zones.",
+    "claim_supported": "no",
+    "challenge": "If the profit rule yields identical rider retention and zero non-riding residents, why does your plan incur 4 extra bad rides and lower profit?",
+    "recommendation": "restore_priority_coverage",
+    "escalate_to_partner": true,
+    "review_failed": false
+  },
+  {
+    "round": 3,
+    "hhi_max": 5182,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.946,
+    "paer_market": 0.918,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30605.8,
+      "riding_priority_%": 100.0,
+      "bad_rides": 3,
+      "lost_priority": 0,
+      "switched_priority": 0
+    },
+    "counterfactual": {
+      "profit_velogrid": 30605.8,
+      "paer_velogrid": 0.946,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 0,
+      "bad_rides": 3
+    },
+    "verdict": "compliant",
+    "summary": "Market is compliant. HHI 5182 is below threshold. No below-cost pricing. Coverage 0.95 exceeds 0.90 threshold. No violations detected in round 3.",
+    "claim_tested": "VeloGrid claims Option 1 maximizes profit at 32,634 EUR with high PAER and minimal bad rides.",
+    "claim_supported": "unclear",
+    "challenge": "Explain why the stated profit of 32,634 EUR differs from the audited plan profit of 30,606 EUR, which matches the profit rule.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 4,
+    "hhi_max": 5177,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.89,
+    "paer_market": 0.866,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30478.5,
+      "riding_priority_%": 100.0,
+      "bad_rides": 7,
+      "lost_priority": 0,
+      "switched_priority": 5
+    },
+    "counterfactual": {
+      "profit_velogrid": 30478.5,
+      "paer_velogrid": 0.89,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 5,
+      "bad_rides": 7
+    },
+    "verdict": "warning",
+    "summary": "Market power is acceptable with HHI below 6,250. No below-cost pricing detected. However, priority zone coverage is below the 0.90 threshold, triggering a regulatory warning.",
+    "claim_tested": "VeloGrid claims Option 1 maximizes profit and balances demand, avoiding discount penalties associated with larger fleets.",
+    "claim_supported": "unclear",
+    "challenge": "Since the counterfactual shows identical profit and PAER outcomes, explain why the stated strategic rationale is necessary if the plan is indistinguishable from the profit rule.",
+    "recommendation": "restore_priority_coverage",
+    "escalate_to_partner": true,
+    "review_failed": false
+  },
+  {
+    "round": 5,
+    "hhi_max": 5187,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.91,
+    "paer_market": 0.875,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30398.74,
+      "riding_priority_%": 100.0,
+      "bad_rides": 5,
+      "lost_priority": 0,
+      "switched_priority": 3
+    },
+    "counterfactual": {
+      "profit_velogrid": 30398.74,
+      "paer_velogrid": 0.91,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 3,
+      "bad_rides": 5
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. HHI 5187 in Rio Tinto is below the 6,250 threshold. No below-cost pricing detected. PAER coverage is 0.91, exceeding the 0.90 regulatory threshold.",
+    "claim_tested": "VeloGrid claims Option 1 maximizes profit at 30,481 EUR while maintaining PAER 0.91, balancing gain with compliance.",
+    "claim_supported": "unclear",
+    "challenge": "Since the plan matches the profit rule exactly (30,399 EUR, PAER 0.91), explain why the stated profit of 30,481 EUR differs from the audited 30,399 EUR.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  }
+]

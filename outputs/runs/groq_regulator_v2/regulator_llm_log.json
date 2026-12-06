@@ -1,0 +1,82 @@
+[
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1274,
+    "waited_s": 0.0,
+    "seconds": 2.3,
+    "raw": "{\n  \"summary\": \"No market power or below-cost pricing violations. However, priority zone coverage is critically low at 0.35, far below the 0.90 threshold, leaving 39 residents without service.\",\n  \"claim_tested\": \"VeloGrid claims the low coverage is due to the initial fleet size set before the season started.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"If the initial fleet was the constraint, why did the profit rule achieve 0.92 coverage with the same fleet, while your plan only reached 0.35?\",\n  \"recommendation\": \"restore_priority_coverage\",\n  \"escalate_to_partner\": true\n}",
+    "tokens": {
+      "prompt": 1177,
+      "completion": 151,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1377,
+    "waited_s": 0.0,
+    "seconds": 0.9,
+    "raw": "{\n  \"summary\": \"Market power is acceptable with no below-cost pricing. However, priority zone coverage (PAER 0.51) is critically below the 0.90 threshold, triggering a regulatory warning.\",\n  \"claim_tested\": \"VeloGrid claims the +20% shift protects demand and balances profit against churn risk in priority zones.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"If the profit rule yields identical rider retention and zero non-riding residents, why does your plan incur 4 extra bad rides and lower profit?\",\n  \"recommendation\": \"restore_priority_coverage\",\n  \"escalate_to_partner\": true\n}",
+    "tokens": {
+      "prompt": 1236,
+      "completion": 144,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1401,
+    "waited_s": 1.1,
+    "seconds": 0.9,
+    "raw": "{\n  \"summary\": \"Market is compliant. HHI 5182 is below threshold. No below-cost pricing. Coverage 0.95 exceeds 0.90 threshold. No violations detected in round 3.\",\n  \"claim_tested\": \"VeloGrid claims Option 1 maximizes profit at 32,634 EUR with high PAER and minimal bad rides.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Explain why the stated profit of 32,634 EUR differs from the audited plan profit of 30,606 EUR, which matches the profit rule.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1258,
+      "completion": 161,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1407,
+    "waited_s": 1.9,
+    "seconds": 0.8,
+    "raw": "{\n  \"summary\": \"Market power is acceptable with HHI below 6,250. No below-cost pricing detected. However, priority zone coverage is below the 0.90 threshold, triggering a regulatory warning.\",\n  \"claim_tested\": \"VeloGrid claims Option 1 maximizes profit and balances demand, avoiding discount penalties associated with larger fleets.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Since the counterfactual shows identical profit and PAER outcomes, explain why the stated strategic rationale is necessary if the plan is indistinguishable from the profit rule.\",\n  \"recommendation\": \"restore_priority_coverage\",\n  \"escalate_to_partner\": true\n}",
+    "tokens": {
+      "prompt": 1248,
+      "completion": 150,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1442,
+    "waited_s": 54.8,
+    "seconds": 2.1,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5187 in Rio Tinto is below the 6,250 threshold. No below-cost pricing detected. PAER coverage is 0.91, exceeding the 0.90 regulatory threshold.\",\n  \"claim_tested\": \"VeloGrid claims Option 1 maximizes profit at 30,481 EUR while maintaining PAER 0.91, balancing gain with compliance.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Since the plan matches the profit rule exactly (30,399 EUR, PAER 0.91), explain why the stated profit of 30,481 EUR differs from the audited 30,399 EUR.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1279,
+      "completion": 191,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]
