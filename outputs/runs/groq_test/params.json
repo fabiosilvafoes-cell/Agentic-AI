@@ -1,0 +1,10 @@
+{
+  "network": "small_world",
+  "seed": 42,
+  "velogrid": "VeloGridAgentic",
+  "cut_fraction": 0.0,
+  "shock_round": null,
+  "paer_threshold": null,
+  "cap_rule": "proportional",
+  "rounds": 3
+}

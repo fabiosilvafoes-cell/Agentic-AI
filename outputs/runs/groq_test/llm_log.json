@@ -1,0 +1,47 @@
+[
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 146,
+    "waited_s": 0.0,
+    "seconds": 1.7,
+    "raw": "{\"assessment\": \"good\", \"cause\": \"Perfect profit match and high PAER indicate accurate demand modeling and effective zone prioritization.\", \"lesson\": \"Maintain current fleet size and priority zone focus; monitor bad rides to ensure service quality doesn't degrade.\", \"adjust_next\": \"keep\"}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 588,
+    "waited_s": 0.0,
+    "seconds": 0.5,
+    "raw": "{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Maintain proven fleet size and neutral shift to maximize profit, avoiding discount triggers and preserving high PAER.\", \"expected_risk\": \"MetroMove may increase fleet, reducing market share and profit.\"}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 180,
+    "waited_s": 0.0,
+    "seconds": 0.4,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"Minor profit variance due to 5 bad rides; fleet stability maintained without triggering discounts or guardrails.\",\n\"lesson\": \"Accept small profit deviations from bad rides; focus on maintaining high PAER and avoiding discount triggers for long-term stability.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 706,
+    "waited_s": 60.1,
+    "seconds": 0.4,
+    "raw": "{\n\"total_fleet\": 750,\n\"priority_shift_pct\": 0,\n\"rationale\": \"Maintain stable fleet to maximize profit. Option 1 offers highest expected return without triggering discounts or guardrails, ensuring consistent performance in final round.\",\n\"expected_risk\": \"Minor variance from bad rides; no structural risk.\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 194,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"Minor variance due to one bad ride, but stable fleet maintained high priority zone coverage without triggering discounts.\",\n\"lesson\": \"Stable fleet sizing effectively maximizes priority zone utilization; minor bad rides are acceptable noise if guardrails remain untriggered.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  }
+]

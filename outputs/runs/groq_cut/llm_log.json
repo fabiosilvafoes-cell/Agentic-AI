@@ -1,0 +1,83 @@
+[
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 146,
+    "waited_s": 0.0,
+    "seconds": 1.3,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"Exact profit match indicates accurate demand modeling and effective fleet sizing for initial conditions.\",\n\"lesson\": \"Maintain current fleet size and priority zone focus as baseline performance is optimal for this demand level.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 586,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Maintain baseline fleet and split. Demand drop in priority zones reduces profit; shifting resources away from them yields lower returns. Stability is key.\", \"expected_risk\": \"MetroMove might increase fleet, triggering cap reduction or price war.\"}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 189,
+    "waited_s": 0.0,
+    "seconds": 0.2,
+    "raw": "{\"assessment\": \"good\", \"cause\": \"Demand resilience in priority zones exceeded expectations, driving profit above baseline despite no strategic shift.\", \"lesson\": \"Maintain high priority zone allocation; demand stability supports higher returns than predicted, validating the stability-first approach.\", \"adjust_next\": \"keep\"}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 707,
+    "waited_s": 60.4,
+    "seconds": 0.4,
+    "raw": "{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Option 1 maximizes expected profit at 32,634 EUR with balanced PAER. Maintains stability given MetroMove's reduced fleet and stable demand.\", \"expected_risk\": \"High PAER may cause minor demand erosion if service quality dips.\"}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 185,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\n\"assessment\": \"mixed\",\n\"cause\": \"MetroMove fleet growth outpaced expectations, intensifying competition and reducing realized profit below the 32,634 EUR target.\",\n\"lesson\": \"Monitor competitor fleet expansion closely; adjust pricing or zone allocation dynamically to counter increased supply pressure from MetroMove.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 828,
+    "waited_s": 60.3,
+    "seconds": 0.4,
+    "raw": "{\"total_fleet\": 750, \"priority_shift_pct\": 0, \"rationale\": \"Maintain baseline fleet and neutral shift to maximize profit stability against MetroMove's expansion, avoiding discount triggers and excessive equity risk.\", \"expected_risk\": \"MetroMove further expansion may erode market share and reduce realized profit below expectations.\"}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 189,
+    "waited_s": 0.0,
+    "seconds": 0.7,
+    "raw": "{\n\"assessment\": \"good\",\n\"cause\": \"Minor profit variance due to operational friction; MetroMove expansion negligible, validating stability strategy.\",\n\"lesson\": \"Accept small profit deviations when avoiding discount triggers; focus on maintaining high PAER and priority zone coverage.\",\n\"adjust_next\": \"keep\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "attempt": 1,
+    "input_tokens_est": 834,
+    "waited_s": 59.9,
+    "seconds": 0.4,
+    "raw": "{\n\"total_fleet\": 750,\n\"priority_shift_pct\": 0,\n\"rationale\": \"Maintain stable 750 fleet with neutral shift to maximize expected profit (30,504 EUR) while avoiding discount triggers and competitor pressure.\",\n\"expected_risk\": \"MetroMove expansion or demand shifts could reduce margins, but current option offers highest stability.\"\n}",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "attempt": 1,
+    "input_tokens_est": 186,
+    "waited_s": 0.0,
+    "seconds": 0.3,
+    "raw": "{\"assessment\": \"good\", \"cause\": \"Profit deviation was minimal (-0.3%) despite stable fleet, indicating accurate forecasting and effective zone prioritization.\", \"lesson\": \"Maintain current fleet size and priority strategy; slight profit variance is within acceptable operational noise.\", \"adjust_next\": \"keep\"}",
+    "valid": true
+  }
+]

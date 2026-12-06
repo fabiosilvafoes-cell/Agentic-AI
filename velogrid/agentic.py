@@ -1,0 +1,173 @@
+"""
+Phase 5.2 - Agentic VeloGrid: Observe -> Recall -> Plan -> Act -> Reflect -> Update.
+
+Every round:
+  OBSERVE  - read the current state: round, rival fleet and its change, demand in
+             priority vs central zones, riders, last profit, city rules in force
+  RECALL   - read its own memory: the last 3 rounds (plan vs outcome) and lessons
+  PLAN     - the LLM chooses a STRATEGY (two parameters), helped by a menu of options
+             whose profit and PAER were computed by the Python tools:
+               total_fleet        : 0-800 scooters (above 750 -> 15% discount)
+               priority_shift_pct : -50..+50, more or fewer scooters in the 3 priority
+                                    zones than the profit-optimal split
+  ACT      - the tools turn the strategy into scooters per zone (plan_fleet)
+  ...the market and the commuters play the round...
+  REFLECT  - the LLM compares what it expected with what happened and writes a lesson
+  UPDATE   - the lesson and the intention for next round are stored in memory and
+             shown in the next PLAN prompt
+
+Golden rule: the LLM never computes numbers. It picks parameters and explains why;
+every quantity, profit and PAER comes from Python. If the LLM fails or answers in an
+invalid format, VeloGrid falls back to the profit rule for that round (logged).
+"""
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from velogrid.config import C1, CENTRAL_ZONES, DISCOUNT_THRESHOLD, PRIORITY_ZONES
+from velogrid.firms import Firm
+from velogrid.llm import MockLLM, ask_json, get_llm
+from velogrid.regulator import paer
+from velogrid.rules import best_allocation
+
+
+# ---------------------------------------------------------------------------
+# Typed contracts for the LLM answers
+# ---------------------------------------------------------------------------
+class FleetDecision(BaseModel):
+    total_fleet: int = Field(..., ge=0, le=800, description="total scooters next round")
+    priority_shift_pct: int = Field(..., ge=-50, le=50,
+                                    description="% more (+) or fewer (-) scooters in priority zones")
+    rationale: str = Field(..., max_length=400)
+    expected_risk: str = Field("", max_length=200)
+
+
+class Reflection(BaseModel):
+    assessment: Literal["good", "mixed", "bad"]
+    cause: str = Field(..., max_length=300)
+    lesson: str = Field(..., max_length=300)
+    adjust_next: Literal["more_priority", "less_priority", "keep", "reduce_fleet", "increase_fleet"]
+
+
+# ---------------------------------------------------------------------------
+# ACT tool: strategy parameters -> scooters per zone
+# ---------------------------------------------------------------------------
+def plan_fleet(total: float, shift_pct: float, rival: dict, zones: dict, c: float = C1) -> dict:
+    """
+    1. profit-optimal split of `total` scooters given the rival's fleet (Lagrange tool);
+    2. multiply the priority zones by (1 + shift%) and take the difference from / give it
+       to the other zones in proportion, so the total stays the same.
+    """
+    base = best_allocation(rival, total, zones=zones, c=c)
+    target = sum(base.values())
+    plan = {z: q * (1 + shift_pct / 100) if z in PRIORITY_ZONES else q for z, q in base.items()}
+    others = [z for z in plan if z not in PRIORITY_ZONES]
+    diff = sum(plan.values()) - target
+    other_sum = sum(plan[z] for z in others)
+    for z in others:
+        plan[z] = max(0.0, plan[z] - diff * plan[z] / other_sum)
+    return plan
+
+
+SYSTEM_PLAN = """You are the Strategist of VeloGrid, an e-scooter operator competing with MetroMove in 10 zones of Porto. Each round (one month) you set two numbers:
+- total_fleet: total VeloGrid scooters (0-800);
+- priority_shift_pct (-50 to +50): how many more (+) or fewer (-) scooters to put in the three equity-priority zones (Campanha, Aldoar, Rio Tinto) compared with the profit-optimal split. Python tools turn your choice into scooters per zone.
+City rules: above 750 scooters you must give a 15% discount in every zone; both firms together are capped (cap shown below; if exceeded, both fleets are cut proportionally).
+Commuters who wait too long or pay too much switch operator or stop riding, which lowers next month's demand in their zone; friends spread complaints.
+Goal: maximise VeloGrid's total profit over the whole season.
+Never do arithmetic: use the option table computed by the tools ("scooters used" can be lower than "total asked" when demand is too low to use them all profitably).
+Answer with ONLY one JSON object:
+{"total_fleet": int, "priority_shift_pct": int, "rationale": "max 40 words", "expected_risk": "max 20 words"}"""
+
+SYSTEM_REFLECT = """You are the Strategist of VeloGrid reviewing last month's decision.
+Compare what you expected with what happened and draw ONE lesson for next month.
+Answer with ONLY one JSON object:
+{"assessment": "good|mixed|bad", "cause": "max 25 words", "lesson": "max 30 words", "adjust_next": "more_priority|less_priority|keep|reduce_fleet|increase_fleet"}"""
+
+OPTION_MENU = [(750, 0), (750, -30), (750, 20), (750, 40), (700, 0), (800, 0)]
+
+
+class VeloGridAgentic(Firm):
+    """VeloGrid run by an LLM through the agentic loop."""
+
+    def __init__(self, model, fleet: dict, llm=None):
+        super().__init__(model, "VeloGrid", C1, fleet)
+        self.llm = llm or get_llm()
+        self.llm_log: list[dict] = []      # every LLM attempt (for the AI log / multi-run)
+        self.fallbacks = 0
+        self.intention = "keep"            # UPDATE output, read by the next PLAN
+        self.decision: FleetDecision | None = None
+
+    # ---- OBSERVE ------------------------------------------------------------
+    def observe(self) -> str:
+        m = self.model
+        zones = m.zones_now()
+        demand_idx = lambda group: 100 * sum(zones[z][1] for z in group) / sum(
+            a for z, (_, a, _, _, _) in m.base_zones.items() if z in group)
+        last = m.city_history[-1]
+        prev_rival = m.city_history[-2]["fleet_metromove"] if len(m.city_history) > 1 else None
+        rival_now = sum(m.last_fleets["MetroMove"].values())
+        change = "" if prev_rival is None else f" (was {prev_rival:.0f})"
+        return (f"MetroMove fleet last round: {rival_now:.0f}{change}. "
+                f"Demand index (100 = normal): priority zones {demand_idx(PRIORITY_ZONES):.0f}, "
+                f"central zones {demand_idx(CENTRAL_ZONES):.0f}. "
+                f"Residents riding: {last['riding_%']:.0f}% (priority zones {last['riding_priority_%']:.0f}%). "
+                f"Your last profit: {last['profit_velogrid']:,.0f} EUR. "
+                f"City cap now: {m.cap} scooters (both firms). "
+                f"MetroMove marginal cost: {m.metromove.cost:.0f} EUR (yours: {self.cost:.0f}).")
+
+    # ---- RECALL -------------------------------------------------------------
+    def recall(self) -> str:
+        return (f"RECALL (your last rounds):\n{self.memory.recall(3)}\n"
+                f"LESSONS:\n{self.memory.lessons(3)}\n"
+                f"LAST INTENTION: {self.intention}")
+
+    # ---- tools for PLAN -------------------------------------------------------
+    def option_menu(self) -> str:
+        m, rival = self.model, self.model.last_fleets["MetroMove"]
+        rows = ["id | total asked | scooters used | priority shift | expected profit EUR | PAER | discount"]
+        for i, (total, shift) in enumerate(OPTION_MENU, 1):
+            plan = plan_fleet(total, shift, rival, m.zones_now(), self.cost)
+            _, s = m._market(plan, rival)
+            rows.append(f"{i} | {total} | {sum(plan.values()):.0f} | {shift:+d}% | {s['profit1']:,.0f} | "
+                        f"{paer(plan, m.residents):.2f} | {'yes' if s['discount1'] else 'no'}")
+        return "\n".join(rows)
+
+    # ---- PLAN + ACT (called by the model when firms decide) -------------------
+    def decide(self) -> None:
+        m = self.model
+        user = (f"ROUND {m.steps} of {m.total_rounds}\nOBSERVE: {self.observe()}\n"
+                f"{self.recall()}\n"
+                f"OPTIONS (computed by tools, assuming MetroMove keeps its last fleet):\n"
+                f"{self.option_menu()}\nChoose your strategy for this round.")
+        self.decision = ask_json(self.llm, SYSTEM_PLAN, user, FleetDecision, log=self.llm_log)
+        rival = m.last_fleets["MetroMove"]
+        if self.decision is None:                      # safety net
+            self.fallbacks += 1
+            self.fleet = best_allocation(rival, DISCOUNT_THRESHOLD, zones=m.zones_now(), c=self.cost)
+            self.rationale = "FALLBACK: LLM answer invalid, profit rule used."
+            return
+        d = self.decision
+        self.fleet = plan_fleet(d.total_fleet, d.priority_shift_pct, rival, m.zones_now(), self.cost)
+        self.rationale = f"[total {d.total_fleet}, shift {d.priority_shift_pct:+d}%] {d.rationale}"
+
+    # ---- REFLECT + UPDATE (called by the model after the round) ----------------
+    def reflect_and_update(self, round_: int) -> None:
+        r = self.memory.get(round_)
+        prev = self.model.city_history[-2]["fleet_metromove"] if len(self.model.city_history) > 1 else None
+        err = r.profit_error_pct
+        user = (f"REFLECT on round {round_}.\n"
+                f"PLAN: fleet {r.fleet_total:.0f}; {r.rationale or 'initial fleet'}; "
+                f"expected profit {r.expected_profit:,.0f} EUR.\n"
+                f"OUTCOME: realised profit {r.realised_profit:,.0f} EUR"
+                f"{'' if err is None else f' ({err:+.1f}% vs expected)'}; PAER {r.paer:.2f}; "
+                f"riding in priority zones {r.riding_priority_pct:.0f}%; bad rides {r.bad_rides}; "
+                f"discount {'yes' if r.discount else 'no'}; "
+                f"guardrail {'TRIGGERED (equity cost ' + str(r.equity_cost_eur) + ' EUR)' if r.guardrail_triggered else 'no'}; "
+                f"MetroMove fleet {r.rival_fleet_total:.0f}{'' if prev is None else f' (was {prev:.0f})'}.")
+        ref = ask_json(self.llm, SYSTEM_REFLECT, user, Reflection, max_tokens=250, log=self.llm_log)
+        if ref is None:
+            self.memory.add_lesson(round_, "(reflection failed)")
+            return
+        self.memory.add_lesson(round_, f"[{ref.assessment}] {ref.lesson} Cause: {ref.cause}")
+        self.intention = ref.adjust_next                       # UPDATE

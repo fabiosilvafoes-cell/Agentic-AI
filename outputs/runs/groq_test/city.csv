@@ -1,0 +1,4 @@
+network,seed,velogrid,cut_fraction,shock_round,paer_threshold,cap_rule,round,shock_active,fleet_velogrid,fleet_metromove,profit_velogrid,profit_metromove,discount_velogrid,discount_metromove,cap_binding,consumer_surplus,paer_velogrid,paer_market,guardrail_triggered,equity_cost_eur,zones_dominated,predatory_flags,riding_%,riding_priority_%,bad_rides,switched,dropped
+small_world,42,VeloGridAgentic,0.0,,,proportional,1,False,750.0,566.67,30597.05,17750.01,False,False,False,45784.23,0.924,0.868,False,0.0,0,0,100.0,100.0,9,9,0
+small_world,42,VeloGridAgentic,0.0,,,proportional,2,False,750.0,570.83,30440.9,17752.62,False,False,False,46061.17,0.924,0.869,False,0.0,0,0,100.0,100.0,5,5,0
+small_world,42,VeloGridAgentic,0.0,,,proportional,3,False,750.0,572.92,30362.81,17753.27,False,False,False,46194.51,0.924,0.87,False,0.0,0,0,100.0,100.0,1,1,0

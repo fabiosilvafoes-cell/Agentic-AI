@@ -13,6 +13,7 @@ ONE ROUND (tick) = one month:
   5. DEMAND UPDATE - a_v,t+1 = a_v x share of residents still riding
   6. RECORD        - one row per zone + one row for the city
   7. MEMORY        - VeloGrid stores its plan (step 1) and the outcome (step 7)
+  8. REFLECT       - agentic VeloGrid only: the LLM reviews the round and updates
 
 The transit network matters through SPILLOVER: a rider can also use scooters parked
 in zones linked to theirs; nearby links (<= 10 min) count fully, longer ones less.
@@ -42,8 +43,11 @@ class CityModel(Model):
     def __init__(self, network: str = "small_world", seed: int = SEED,
                  velogrid_cls=VeloGridRules, cut_fraction: float = 0.0,
                  shock_round: int | None = None, paer_threshold: float | None = None,
-                 cap_rule: str = "proportional"):
+                 cap_rule: str = "proportional", velogrid_kwargs: dict | None = None,
+                 total_rounds: int = 10):
         super().__init__(rng=seed)
+        self.base_zones = ZONES
+        self.total_rounds = total_rounds
         self.params = dict(network=network, seed=seed, velogrid=velogrid_cls.__name__,
                            cut_fraction=cut_fraction, shock_round=shock_round,
                            paer_threshold=paer_threshold, cap_rule=cap_rule)
@@ -64,7 +68,7 @@ class CityModel(Model):
                 q1_start[z] *= (1 - cut_fraction)
             for z in CENTRAL_ZONES:
                 q1_start[z] += moved / len(CENTRAL_ZONES)
-        self.velogrid = velogrid_cls(self, q1_start)
+        self.velogrid = velogrid_cls(self, q1_start, **(velogrid_kwargs or {}))
         self.metromove = MetroMoveRules(self, q2_start)
         self.last_fleets = {VELOGRID: dict(q1_start), METROMOVE: dict(q2_start)}
 
@@ -165,6 +169,10 @@ class CityModel(Model):
             riding_priority_pct=last["riding_priority_%"], bad_rides=last["bad_rides"],
             discount=last["discount_velogrid"], guardrail_triggered=last["guardrail_triggered"],
             equity_cost_eur=last["equity_cost_eur"], rival_fleet_total=last["fleet_metromove"])
+
+        # 8. REFLECT + UPDATE (only the agentic LLM version does this)
+        if hasattr(self.velogrid, "reflect_and_update"):
+            self.velogrid.reflect_and_update(self.steps)
 
     def _market(self, q1: dict, q2: dict):
         df, summary = regulated_outcome(q1, q2, zones=self.zones_now(),

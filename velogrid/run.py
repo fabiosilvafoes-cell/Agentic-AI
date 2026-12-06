@@ -7,11 +7,14 @@ Examples (from the project root):
   uv run python -m velogrid.run --cut 0.5 --guardrail 0.90
   uv run python -m velogrid.run --shock-round 6 --cap-rule entrant_only
   uv run python -m velogrid.run --velogrid static --cut 0.5
+  uv run python -m velogrid.run --velogrid agentic              (real LLM from .env)
+  uv run python -m velogrid.run --velogrid agentic --llm mock   (offline test)
 
 Each run is saved in outputs/runs/<run name>/:
   city.csv    one row per round  (fleets, profits, PAER, riders, guardrail...)
   zones.csv   one row per round and zone (demand, scooters, price, waits, churn...)
   memory.json VeloGrid's memory: plan, expected vs realised profit, outcomes, lessons
+  llm_log.json (agentic only) every LLM call: raw answer, valid or not, time, retries
   params.json the settings used, so every result can be reproduced
 """
 import argparse
@@ -19,10 +22,12 @@ import json
 from pathlib import Path
 
 from velogrid.config import ROUNDS, SEED
+from velogrid.agentic import VeloGridAgentic
 from velogrid.firms import VeloGridRules, VeloGridStatic
+from velogrid.llm import MockLLM
 from velogrid.model import CityModel
 
-VELOGRID_TYPES = {"rules": VeloGridRules, "static": VeloGridStatic}
+VELOGRID_TYPES = {"rules": VeloGridRules, "static": VeloGridStatic, "agentic": VeloGridAgentic}
 
 
 def run_simulation(network: str = "small_world", rounds: int = ROUNDS, seed: int = SEED,
@@ -33,9 +38,11 @@ def run_simulation(network: str = "small_world", rounds: int = ROUNDS, seed: int
     """Run one simulation; return (city, zones) tables and save them if asked."""
     model = CityModel(network=network, seed=seed, cut_fraction=cut_fraction,
                       shock_round=shock_round, paer_threshold=paer_threshold,
-                      cap_rule=cap_rule, **model_kwargs)
-    for _ in range(rounds):
+                      cap_rule=cap_rule, total_rounds=rounds, **model_kwargs)
+    for r in range(rounds):
         model.step()
+        if hasattr(model.velogrid, "llm_log"):
+            print(f"  round {r + 1}/{rounds} done: {model.velogrid.rationale[:90]}", flush=True)
     city, zones = model.results()
 
     if save:
@@ -47,6 +54,13 @@ def run_simulation(network: str = "small_world", rounds: int = ROUNDS, seed: int
         city.to_csv(folder / "city.csv", index=False)
         zones.to_csv(folder / "zones.csv", index=False)
         model.velogrid.memory.to_json(folder / "memory.json")
+        if hasattr(model.velogrid, "llm_log"):
+            log = model.velogrid.llm_log
+            (folder / "llm_log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False),
+                                                 encoding="utf-8")
+            ok = sum(e.get("valid", False) for e in log)
+            print(f"LLM: {len(log)} calls, {ok} valid JSON ({100 * ok / max(1, len(log)):.0f}%), "
+                  f"{model.velogrid.fallbacks} fallbacks to the profit rule")
         (folder / "params.json").write_text(json.dumps({**model.params, "rounds": rounds},
                                                        indent=2))
         print(f"Saved {folder}/  (city.csv, zones.csv, memory.json, params.json)")
@@ -67,12 +81,16 @@ def main() -> None:
     p.add_argument("--cap-rule", choices=["proportional", "entrant_only"], default="proportional")
     p.add_argument("--velogrid", choices=list(VELOGRID_TYPES), default="rules",
                    help="rules = profit rule each round; static = keeps its first fleet")
+    p.add_argument("--llm", choices=["groq", "mock"], default="groq",
+                   help="agentic only: real LLM from .env, or an offline mock for testing")
     p.add_argument("--name", default=None, help="folder name for the results")
     a = p.parse_args()
 
     city, _ = run_simulation(a.network, a.rounds, a.seed, a.cut, a.shock_round,
                              a.guardrail, a.cap_rule, a.name,
-                             velogrid_cls=VELOGRID_TYPES[a.velogrid])
+                             velogrid_cls=VELOGRID_TYPES[a.velogrid],
+                             velogrid_kwargs={"llm": MockLLM()} if (a.velogrid == "agentic"
+                                                                    and a.llm == "mock") else None)
     cols = ["round", "fleet_velogrid", "fleet_metromove", "profit_velogrid",
             "profit_metromove", "paer_velogrid", "paer_market", "riding_%",
             "riding_priority_%", "consumer_surplus", "guardrail_triggered", "cap_binding"]
