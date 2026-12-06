@@ -33,3 +33,10 @@ SCOOTER_SPEED_KMH = 15  # turns distance into travel time
 SMALL_WORLD_K = 3       # nearest neighbours per zone
 SMALL_WORLD_P = 0.1     # rewiring probability
 SEED = 42               # same random choices on every run
+
+# Commuters (Phase 4) - residents per zone are proportional to demand
+N_COMMUTERS = 500
+
+# Regulator (Phase 3.3)
+HHI_DOMINANCE = 6250        # HHI above this = one firm has more than 75% of a zone
+HUB_BETWEENNESS = 0.15      # zones at/above this betweenness count as "transfer hubs"
