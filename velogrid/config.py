@@ -51,3 +51,10 @@ TOLERANCE_RANGE = (0.2, 0.5)   # share of complaining friends a commuter tolerat
 PRICE_TOL_RANGE = (1.05, 1.45)           # max price = equilibrium price x this factor
 PRICE_TOL_RANGE_PRIORITY = (1.00, 1.35)  # lower willingness to pay in priority zones
 REJOIN_SHARE = 0.5             # drop-outs return if at least half of riding friends are happy
+
+# Simulation (Phase 4.3)
+ROUNDS = 10                 # assignment requires T >= 10
+SPILLOVER = 0.1             # riders can also use scooters from linked zones...
+SPILLOVER_NEAR_MIN = 10     # ...fully if the link takes <= 10 min, less if longer
+SHOCK_C2 = 22.0             # shock: MetroMove's subsidised marginal cost
+SHOCK_CAP = 1150            # shock: tighter city fleet cap

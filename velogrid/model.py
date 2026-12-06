@@ -1,17 +1,22 @@
 """
 Phase 4 - The city simulation (Mesa).
 
-VERSION 4.2: commuters + companies that decide every round with simple rules.
-Order of one round:
-  1. FIRMS DECIDE  - MetroMove and VeloGrid choose scooters per zone, using last
-                     round's rival fleet and the current zone demand a_v,t
-  2. MARKET        - prices and profits per zone after the city rules (cap, discount)
-  3. COMMUTERS     - everyone rides (experience), then reacts to friends (decide)
-  4. DEMAND UPDATE - a_v,t+1 = a_v x (share of residents who still ride)
-  5. RECORD        - one row per zone and one row for the city
+ONE ROUND (tick) = one month:
+  0. SHOCK         - optional: from `shock_round` on, MetroMove's cost drops to 22 EUR
+                     and the city cap tightens to 1,150
+  1. FIRMS DECIDE  - both firms choose scooters per zone at the same time, each seeing
+                     only the rival's fleet of the previous round
+  2. GUARDRAIL     - optional: if VeloGrid's PAER < threshold, scooters are moved to
+                     priority zones (equity_rebalance) and the profit cost is recorded
+  3. MARKET        - city rules (cap, 15% discount), prices and profits per zone
+  4. COMMUTERS     - everyone rides (wait, price), then reacts to friends
+  5. DEMAND UPDATE - a_v,t+1 = a_v x share of residents still riding
+  6. RECORD        - one row per zone + one row for the city
 
-The full round loop with data collection and experiment settings is finished in 4.3.
-Run from the project root:  uv run python -m velogrid.model
+The transit network matters through SPILLOVER: a rider can also use scooters parked
+in zones linked to theirs; nearby links (<= 10 min) count fully, longer ones less.
+In the radial network a peripheral zone has only Trindade, far away, as neighbour;
+in the small-world mesh it has several closer ones.
 """
 import math
 
@@ -20,29 +25,49 @@ from mesa import Model
 
 from velogrid.commuters import (METROMOVE, OPERATORS, VELOGRID, Commuter,
                                 build_social_network)
-from velogrid.config import (PRICE_TOL_RANGE, PRICE_TOL_RANGE_PRIORITY, SEED,
-                             TOLERANCE_RANGE, WAIT_BASE_MIN, ZONES)
+from velogrid.config import (B_ZONE, C2, CENTRAL_ZONES, FLEET_CAP, PRICE_TOL_RANGE,
+                             PRICE_TOL_RANGE_PRIORITY, PRIORITY_ZONES, SEED, SHOCK_C2,
+                             SHOCK_CAP, SPILLOVER, SPILLOVER_NEAR_MIN, TOLERANCE_RANGE,
+                             WAIT_BASE_MIN, ZONES)
 from velogrid.firms import MetroMoveRules, VeloGridRules
 from velogrid.market import city_equilibrium
-from velogrid.regulator import paer, residents_by_zone
+from velogrid.network import build_networks
+from velogrid.regulator import (equity_rebalance, hhi_by_zone, paer,
+                                predatory_pricing, residents_by_zone)
 from velogrid.rules import best_allocation, regulated_outcome
 
 
 class CityModel(Model):
-    def __init__(self, seed: int = SEED, velogrid_cls=VeloGridRules,
-                 q1_start: dict | None = None):
+    def __init__(self, network: str = "small_world", seed: int = SEED,
+                 velogrid_cls=VeloGridRules, cut_fraction: float = 0.0,
+                 shock_round: int | None = None, paer_threshold: float | None = None,
+                 cap_rule: str = "proportional"):
         super().__init__(rng=seed)
+        self.params = dict(network=network, seed=seed, velogrid=velogrid_cls.__name__,
+                           cut_fraction=cut_fraction, shock_round=shock_round,
+                           paer_threshold=paer_threshold, cap_rule=cap_rule)
+        self.transit = build_networks()[network]
         self.residents = residents_by_zone()
-        self.active_share = {z: 1.0 for z in ZONES}   # share of residents riding
+        self.active_share = {z: 1.0 for z in ZONES}
+        self.cap, self.cap_rule = FLEET_CAP, cap_rule
+        self.shock_round, self.paer_threshold = shock_round, paer_threshold
 
-        # Starting fleets: MetroMove at its equilibrium, VeloGrid at its best 750 split
+        # Starting fleets: MetroMove at equilibrium, VeloGrid at its best 750 split,
+        # optionally with a share of priority-zone scooters moved to the centre
         eq = city_equilibrium().set_index("zone")
         q2_start = eq["q2"].to_dict()
-        q1_start = q1_start or best_allocation(q2_start, 750)
+        q1_start = best_allocation(q2_start, 750)
+        if cut_fraction > 0:
+            moved = sum(q1_start[z] * cut_fraction for z in PRIORITY_ZONES)
+            for z in PRIORITY_ZONES:
+                q1_start[z] *= (1 - cut_fraction)
+            for z in CENTRAL_ZONES:
+                q1_start[z] += moved / len(CENTRAL_ZONES)
         self.velogrid = velogrid_cls(self, q1_start)
         self.metromove = MetroMoveRules(self, q2_start)
+        self.last_fleets = {VELOGRID: dict(q1_start), METROMOVE: dict(q2_start)}
 
-        # Commuters and their friendship network
+        # Commuters and friendship network
         eq_price = eq["price"].to_dict()
         for zone, n in self.residents.items():
             low, high = PRICE_TOL_RANGE_PRIORITY if ZONES[zone][2] else PRICE_TOL_RANGE
@@ -50,11 +75,11 @@ class CityModel(Model):
                 Commuter(self, zone, tolerance=self.random.uniform(*TOLERANCE_RANGE),
                          max_price=eq_price[zone] * self.random.uniform(low, high))
         self.commuters = list(self.agents_by_type[Commuter])
+        self.by_zone = {z: [c for c in self.commuters if c.zone == z] for z in ZONES}
         self.social_network = build_social_network(self.commuters, seed=seed)
         for c in self.commuters:
-            q1, q2 = self.fleet(c.zone, VELOGRID), self.fleet(c.zone, METROMOVE)
-            if q1 + q2 > 0:
-                c.operator = VELOGRID if self.random.random() < q1 / (q1 + q2) else METROMOVE
+            q1, q2 = q1_start[c.zone], q2_start[c.zone]
+            c.operator = VELOGRID if self.random.random() < q1 / (q1 + q2) else METROMOVE
 
         self.zone_history: list[dict] = []
         self.city_history: list[dict] = []
@@ -65,112 +90,133 @@ class CityModel(Model):
         return {z: (t, a * self.active_share[z], p, lat, lon)
                 for z, (t, a, p, lat, lon) in ZONES.items()}
 
-    def firm(self, op: str):
-        return self.velogrid if op == VELOGRID else self.metromove
-
     def fleet(self, zone: str, op: str) -> float:
-        return self.firm(op).fleet.get(zone, 0.0)
+        """Scooters actually on the street (after the cap) for `op` in `zone`."""
+        return self.on_street[op].get(zone, 0.0)
+
+    def reachable_fleet(self, zone: str, op: str) -> float:
+        """Own zone's scooters + a share of scooters in linked zones (spillover)."""
+        extra = sum(self.fleet(n, op) * min(1.0, SPILLOVER_NEAR_MIN / d["travel_min"])
+                    for n, d in self.transit[zone].items())
+        return self.fleet(zone, op) + SPILLOVER * extra
 
     def service(self, zone: str, op: str) -> tuple[float, float]:
         """(expected wait in minutes, price paid) for a rider of `op` in `zone`."""
-        fleet = self.fleet(zone, op)
-        if fleet <= 0:
+        reach = self.reachable_fleet(zone, op)
+        if reach <= 0:
             return math.inf, self.prices[op][zone]
         riders = max(1, self.riders[op][zone])
-        return WAIT_BASE_MIN * riders / fleet, self.prices[op][zone]
+        return WAIT_BASE_MIN * riders / reach, self.prices[op][zone]
 
     # ---- one round ----------------------------------------------------------
     def step(self) -> None:
-        # 1. firms decide (both use last round's information)
+        # 0. shock
+        if self.shock_round and self.steps == self.shock_round:
+            self.metromove.cost, self.cap = SHOCK_C2, SHOCK_CAP
+
+        # 1. firms decide at the same time (from round 2 on)
         if self.steps > 1:
             self.last_fleets = {VELOGRID: dict(self.velogrid.fleet),
                                 METROMOVE: dict(self.metromove.fleet)}
             self.metromove.decide()
             self.velogrid.decide()
 
-        # 2. market: prices and profits after the city rules
-        df, summary = regulated_outcome(self.velogrid.fleet, self.metromove.fleet,
-                                        zones=self.zones_now())
-        df = df.set_index("zone")
+        # 2. equity guardrail (Managing Partner rule; the LLM version comes in Phase 6)
+        self.guardrail = {"triggered": False, "paer_before": None, "equity_cost_eur": 0.0}
+        if self.paer_threshold is not None:
+            r = equity_rebalance(self.velogrid.fleet, self.metromove.fleet,
+                                 threshold=self.paer_threshold, residents=self.residents)
+            if r["triggered"]:
+                before = self._profit1(self.velogrid.fleet)
+                self.velogrid.fleet = r["new_plan"]
+                self.guardrail = {"triggered": True, "paer_before": r["paer_before"],
+                                  "equity_cost_eur": round(before - self._profit1(r["new_plan"]), 2)}
+
+        # 3. market after the city rules
+        df, summary = self._market(self.velogrid.fleet, self.metromove.fleet)
+        self.on_street = {VELOGRID: df["q1"].to_dict(), METROMOVE: df["q2"].to_dict()}
         self.prices = {VELOGRID: df["price1"].to_dict(), METROMOVE: df["price2"].to_dict()}
         self.velogrid.profit, self.metromove.profit = summary["profit1"], summary["profit2"]
-        self.riders = {op: {z: 0 for z in ZONES} for op in OPERATORS}
-        for c in self.commuters:
-            if c.operator:
-                self.riders[c.operator][c.zone] += 1
+        self.riders = {op: {z: sum(c.operator == op for c in self.by_zone[z]) for z in ZONES}
+                       for op in OPERATORS}
 
-        # 3. commuters ride, then react to their friends
+        # 4. commuters ride, then react to their friends
         self.agents_by_type[Commuter].shuffle_do("experience")
         self.agents_by_type[Commuter].shuffle_do("decide")
 
-        # 4. demand for next round follows how many residents still ride
-        for z in ZONES:
-            people = [c for c in self.commuters if c.zone == z]
+        # 5. demand for next round
+        for z, people in self.by_zone.items():
             self.active_share[z] = sum(c.operator is not None for c in people) / len(people)
 
-        # 5. record
+        # 6. record
         self._record(df, summary)
 
+    def _market(self, q1: dict, q2: dict):
+        df, summary = regulated_outcome(q1, q2, zones=self.zones_now(),
+                                        c2=self.metromove.cost, cap=self.cap,
+                                        cap_rule=self.cap_rule)
+        return df.set_index("zone"), summary
+
+    def _profit1(self, q1: dict) -> float:
+        return self._market(q1, self.metromove.fleet)[1]["profit1"]
+
+    # ---- data collection ------------------------------------------------------
     def _record(self, df: pd.DataFrame, summary: dict) -> None:
+        zones_now = self.zones_now()
+        q1, q2 = self.on_street[VELOGRID], self.on_street[METROMOVE]
+        hhi = hhi_by_zone(q1, q2).set_index("zone")
+        pred = predatory_pricing(df.reset_index(), self.transit,
+                                 c2=self.metromove.cost).set_index("zone")
+        cs_total = 0.0
         for z in ZONES:
-            people = [c for c in self.commuters if c.zone == z]
+            people = self.by_zone[z]
+            total_q = q1[z] + q2[z]
+            cs = 0.5 * B_ZONE * total_q ** 2           # consumer surplus, linear demand
+            cs_total += cs
+            waits = [c.wait for c in people if c.wait is not None and math.isfinite(c.wait)]
             self.zone_history.append({
-                "round": self.steps, "zone": z, "priority": ZONES[z][2],
-                "demand_a": round(self.zones_now()[z][1], 2),
-                "q1": round(self.velogrid.fleet[z], 2), "q2": round(self.metromove.fleet[z], 2),
-                "price": df.loc[z, "market_price"],
+                **self.params, "round": self.steps, "zone": z, "priority": ZONES[z][2],
+                "demand_a": round(zones_now[z][1], 2),
+                "q1": round(q1[z], 2), "q2": round(q2[z], 2),
+                "market_price": df.loc[z, "market_price"],
+                "profit1": df.loc[z, "profit1"], "profit2": df.loc[z, "profit2"],
+                "consumer_surplus": round(cs, 2),
+                "hhi": hhi.loc[z, "hhi"], "dominance": hhi.loc[z, "dominance"],
+                "predatory": bool(pred.loc[z, "predatory1"] or pred.loc[z, "predatory2"]),
+                "residents": len(people),
                 "riders_velogrid": sum(c.operator == VELOGRID for c in people),
                 "riders_metromove": sum(c.operator == METROMOVE for c in people),
                 "not_riding": sum(c.operator is None for c in people),
+                "avg_wait_min": round(sum(waits) / len(waits), 1) if waits else None,
                 "bad_rides": sum(c.bad for c in people),
                 "switched": sum(c.last_action == "switch" for c in people),
                 "dropped": sum(c.last_action == "drop" for c in people),
                 "rejoined": sum(c.last_action == "rejoin" for c in people),
             })
-        market = {z: self.velogrid.fleet[z] + self.metromove.fleet[z] for z in ZONES}
+        market_fleet = {z: q1[z] + q2[z] for z in ZONES}
         self.city_history.append({
-            "round": self.steps,
+            **self.params, "round": self.steps,
+            "shock_active": self.metromove.cost != C2,
             "fleet_velogrid": summary["fleet1"], "fleet_metromove": summary["fleet2"],
             "profit_velogrid": summary["profit1"], "profit_metromove": summary["profit2"],
-            "discount_velogrid": summary["discount1"], "cap_binding": summary["cap_binding"],
-            "paer_velogrid": round(paer(self.velogrid.fleet, self.residents), 3),
-            "paer_market": round(paer(market, self.residents), 3),
-            "riding_%": round(100 * sum(c.operator is not None for c in self.commuters) / len(self.commuters), 1),
+            "discount_velogrid": summary["discount1"], "discount_metromove": summary["discount2"],
+            "cap_binding": summary["cap_binding"],
+            "consumer_surplus": round(cs_total, 2),
+            "paer_velogrid": round(paer(q1, self.residents), 3),
+            "paer_market": round(paer(market_fleet, self.residents), 3),
+            "guardrail_triggered": self.guardrail["triggered"],
+            "equity_cost_eur": self.guardrail["equity_cost_eur"],
+            "zones_dominated": int(hhi["dominance"].sum()),
+            "predatory_flags": int((pred["predatory1"] | pred["predatory2"]).sum()),
+            "riding_%": round(100 * sum(c.operator is not None for c in self.commuters)
+                              / len(self.commuters), 1),
+            "riding_priority_%": round(100 * sum(c.operator is not None for z in PRIORITY_ZONES
+                                                 for c in self.by_zone[z])
+                                       / sum(len(self.by_zone[z]) for z in PRIORITY_ZONES), 1),
             "bad_rides": sum(c.bad for c in self.commuters),
             "switched": sum(c.last_action == "switch" for c in self.commuters),
+            "dropped": sum(c.last_action == "drop" for c in self.commuters),
         })
 
     def results(self) -> tuple[pd.DataFrame, pd.DataFrame]:
         return pd.DataFrame(self.city_history), pd.DataFrame(self.zone_history)
-
-
-# ---------------------------------------------------------------------------
-# Test: does the market stay stable? does a periphery cut create a vicious circle?
-# ---------------------------------------------------------------------------
-if __name__ == "__main__":
-    from velogrid.config import PRIORITY_ZONES
-
-    pd.set_option("display.width", 170)
-    eq = city_equilibrium().set_index("zone")
-    q1_best = best_allocation(eq["q2"].to_dict(), 750)
-
-    # Scenario B starts from a periphery cut (half the fleet moved from priority zones
-    # to the centre); after round 1 VeloGrid follows its normal profit rule.
-    q1_cut = dict(q1_best)
-    moved = sum(q1_cut[z] / 2 for z in PRIORITY_ZONES)
-    for z in PRIORITY_ZONES:
-        q1_cut[z] /= 2
-    for z in ["Trindade", "Aliados", "Boavista"]:
-        q1_cut[z] += moved / 3
-
-    for name, start in [("A. Start from the balanced plan", None),
-                        ("B. Start from a periphery cut, then profit rule", q1_cut)]:
-        model = CityModel(q1_start=start)
-        for _ in range(15):
-            model.step()
-        city, zones = model.results()
-        print(f"\n=== {name} ===")
-        print(city.to_string(index=False))
-        last = zones[zones["round"] == zones["round"].max()].set_index("zone")
-        print("\nRound 15 by zone:")
-        print(last[["priority", "demand_a", "q1", "q2", "not_riding"]].to_string())
