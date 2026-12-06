@@ -40,3 +40,14 @@ N_COMMUTERS = 500
 # Regulator (Phase 3.3)
 HHI_DOMINANCE = 6250        # HHI above this = one firm has more than 75% of a zone
 HUB_BETWEENNESS = 0.15      # zones at/above this betweenness count as "transfer hubs"
+
+# Commuter behaviour (Phase 4.1)
+SOCIAL_K = 6                   # friends per commuter (Watts-Strogatz)
+SOCIAL_P = 0.1                 # share of friendships rewired to random people
+WAIT_BASE_MIN = 14             # wait (min) when there is 1 scooter per rider of that operator
+MAX_WAIT_MIN = 10              # a wait longer than this is a bad experience
+WAIT_NOISE = 0.3               # day-to-day variation of the wait (lognormal sigma)
+TOLERANCE_RANGE = (0.2, 0.5)   # share of complaining friends a commuter tolerates
+PRICE_TOL_RANGE = (1.05, 1.45)           # max price = equilibrium price x this factor
+PRICE_TOL_RANGE_PRIORITY = (1.00, 1.35)  # lower willingness to pay in priority zones
+REJOIN_SHARE = 0.5             # drop-outs return if at least half of riding friends are happy
