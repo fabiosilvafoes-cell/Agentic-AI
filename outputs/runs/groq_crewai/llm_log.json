@@ -1,0 +1,146 @@
+[
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 592,
+    "waited_s": 0.0,
+    "seconds": 39.6,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit met expectations, but 58 residents switched to MetroMove and 39 stopped riding due to 70% priority zone focus.\",\n  \"lesson\": \"High priority shift causes customer churn; balance fleet availability to retain riders and prevent demand loss next month.\",\n  \"adjust_next\": \"less_priority\"\n}",
+    "tokens": {
+      "prompt": 741,
+      "completion": 83,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 968,
+    "waited_s": 0.0,
+    "seconds": 0.5,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": -30,\n  \"rationale\": \"Reduce priority shift to -30% to retain riders in equity zones, lowering PAER to 0.28 and preventing further demand loss.\",\n  \"expected_risk\": \"Slight profit drop vs neutral shift, but essential for long-term customer retention.\"\n}",
+    "tokens": {
+      "prompt": 1340,
+      "completion": 88,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 627,
+    "waited_s": 0.0,
+    "seconds": 0.8,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"Profit exceeded expectations by 5.1% while retaining all 128 priority-zone residents and preventing operator switching.\",\n  \"lesson\": \"Maintaining the -30% priority shift successfully balanced profit growth with full customer retention in equity zones.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 785,
+      "completion": 78,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1082,
+    "waited_s": 59.6,
+    "seconds": 0.7,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit (32,634) with full retention. Neutral shift avoids Round 1 churn while leveraging MetroMove's reduced fleet.\",\n  \"expected_risk\": \"High PAER (0.95) may cause minor demand shifts if service quality dips.\"\n}",
+    "tokens": {
+      "prompt": 1480,
+      "completion": 93,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 630,
+    "waited_s": 0.0,
+    "seconds": 0.4,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit missed target by 5.9% despite full customer retention and 100% priority zone riding.\",\n  \"lesson\": \"Maintain neutral shift to prevent churn; investigate operational inefficiencies causing profit shortfall.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 787,
+      "completion": 72,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1186,
+    "waited_s": 59.8,
+    "seconds": 0.6,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,781 EUR. Neutral shift balances equity and central zones, avoiding the churn risk of high shifts and the profit loss of low shifts.\",\n  \"expected_risk\": \"High PAER of 0.86 may cause minor operational friction, but customer retention remains stable.\"\n}",
+    "tokens": {
+      "prompt": 1606,
+      "completion": 101,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 638,
+    "waited_s": 0.0,
+    "seconds": 0.4,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"Profit near target, but 5 residents switched to MetroMove despite 100% priority coverage.\",\n  \"lesson\": \"Maintain neutral shift to balance zones; monitor MetroMove growth to prevent further customer loss.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 793,
+      "completion": 72,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1173,
+    "waited_s": 60.0,
+    "seconds": 1.0,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,539 EUR with minimal bad rides. Maintaining neutral shift preserves customer retention while avoiding the discount penalty of larger fleets.\",\n  \"expected_risk\": \"MetroMove growth could erode market share if service quality drops.\"\n}",
+    "tokens": {
+      "prompt": 1596,
+      "completion": 90,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 640,
+    "waited_s": 0.0,
+    "seconds": 0.4,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"Profit near target; one resident switched to MetroMove despite 100% priority coverage.\",\n  \"lesson\": \"Neutral shift retains most riders; slight MetroMove growth suggests monitoring for further defections.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 790,
+      "completion": 69,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

@@ -9,6 +9,7 @@ Examples (from the project root):
   uv run python -m velogrid.run --velogrid static --cut 0.5
   uv run python -m velogrid.run --velogrid agentic              (real LLM from .env)
   uv run python -m velogrid.run --velogrid agentic --llm mock   (offline test)
+  uv run python -m velogrid.run --velogrid agentic --backend direct   (5.2 path, no CrewAI)
 
 Each run is saved in outputs/runs/<run name>/:
   city.csv    one row per round  (fleets, profits, PAER, riders, guardrail...)
@@ -85,6 +86,9 @@ def main() -> None:
                    help="agentic only: real LLM from .env, or an offline mock for testing")
     p.add_argument("--agent-info", choices=["v1", "v2"], default="v2",
                    help="agentic only: v1 = profit-only menu; v2 = adds service risk (default)")
+    p.add_argument("--backend", choices=["crewai", "direct"], default="crewai",
+                   help="agentic only: crewai = Agent/Task/Crew with Pydantic output (5.3); "
+                        "direct = plain llm.call (5.2)")
     p.add_argument("--name", default=None, help="folder name for the results")
     a = p.parse_args()
 
@@ -92,7 +96,7 @@ def main() -> None:
                              a.guardrail, a.cap_rule, a.name,
                              velogrid_cls=VELOGRID_TYPES[a.velogrid],
                              velogrid_kwargs=None if a.velogrid != "agentic" else
-                             {"info": a.agent_info, **({"llm": MockLLM()} if a.llm == "mock" else {})})
+                             {"info": a.agent_info, "backend": a.backend, **({"llm": MockLLM()} if a.llm == "mock" else {})})
     cols = ["round", "fleet_velogrid", "fleet_metromove", "profit_velogrid",
             "profit_metromove", "paer_velogrid", "paer_market", "riding_%",
             "riding_priority_%", "consumer_surplus", "guardrail_triggered", "cap_binding"]

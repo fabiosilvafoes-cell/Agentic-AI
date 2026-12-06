@@ -1,0 +1,6 @@
+network,seed,velogrid,agent_info,llm_backend,cut_fraction,shock_round,paer_threshold,cap_rule,round,shock_active,fleet_velogrid,fleet_metromove,profit_velogrid,profit_metromove,discount_velogrid,discount_metromove,cap_binding,consumer_surplus,paer_velogrid,paer_market,guardrail_triggered,equity_cost_eur,zones_dominated,predatory_flags,riding_%,riding_priority_%,bad_rides,switched,dropped
+small_world,42,VeloGridAgentic,v2,crewai,0.5,,,proportional,1,False,750.0,566.67,27692.2,16365.24,False,False,False,50007.19,0.348,0.517,False,0.0,0,0,92.2,69.5,90,61,39
+small_world,42,VeloGridAgentic,v2,crewai,0.5,,,proportional,2,False,657.15,516.08,26628.74,14706.74,False,False,False,40035.97,0.275,0.442,False,0.0,0,0,100.0,100.0,3,3,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,,,proportional,3,False,750.0,568.75,30700.62,17590.77,False,False,False,45630.37,0.946,0.957,False,0.0,0,0,100.0,100.0,3,3,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,,,proportional,4,False,750.0,571.88,30531.89,17633.47,False,False,False,46103.12,0.857,0.866,False,0.0,0,0,100.0,100.0,7,8,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,,,proportional,5,False,750.0,573.44,30442.01,17683.22,False,False,False,46172.12,0.893,0.879,False,0.0,0,0,100.0,100.0,3,3,0

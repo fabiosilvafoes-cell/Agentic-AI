@@ -27,6 +27,10 @@ Two information versions (kept to compare them in the report):
   30% of priority-zone residents had stopped riding, invented causes, and proposed
   changing prices (AI log F10-F12).
 
+Phase 5.3: by default both LLM steps run through CrewAI (velogrid/crew.py): the
+Strategist is a CrewAI Agent, each step is a Task with output_pydantic = FleetDecision
+or Reflection. backend="direct" keeps the 5.2 path (llm.call + own validation).
+
 Golden rule: the LLM never computes numbers. It picks parameters and explains why;
 every quantity, profit and PAER comes from Python. If the LLM fails or answers in an
 invalid format, VeloGrid falls back to the profit rule for that round (logged).
@@ -110,14 +114,28 @@ OPTION_MENU = [(750, 0), (750, -30), (750, 20), (750, 40), (700, 0), (800, 0)]
 class VeloGridAgentic(Firm):
     """VeloGrid run by an LLM through the agentic loop."""
 
-    def __init__(self, model, fleet: dict, llm=None, info: str = "v2"):
+    def __init__(self, model, fleet: dict, llm=None, info: str = "v2", backend: str = "crewai"):
         super().__init__(model, "VeloGrid", C1, fleet)
         self.info = info                   # "v1" or "v2" (see module docstring)
+        self.backend = backend             # "crewai" (5.3) or "direct" (5.2: llm.call)
         self.llm = llm or get_llm()
+        if backend == "crewai":
+            from velogrid.crew import CrewMockLLM, make_strategist
+            if isinstance(self.llm, MockLLM):
+                self.llm = CrewMockLLM()
+            self.agent = make_strategist(self.llm)
         self.llm_log: list[dict] = []      # every LLM attempt (for the AI log / multi-run)
         self.fallbacks = 0
         self.intention = "keep"            # UPDATE output, read by the next PLAN
         self.decision: FleetDecision | None = None
+
+    # ---- one LLM step, through CrewAI or directly ------------------------------
+    def ask(self, system: str, user: str, schema, expected: str, max_tokens: int = 400):
+        if self.backend == "crewai":
+            from velogrid.crew import crew_json
+            return crew_json(self.agent, system, user, schema, expected,
+                             max_tokens=max_tokens, log=self.llm_log)
+        return ask_json(self.llm, system, user, schema, max_tokens=max_tokens, log=self.llm_log)
 
     # ---- OBSERVE ------------------------------------------------------------
     def observe(self) -> str:
@@ -198,7 +216,9 @@ class VeloGridAgentic(Firm):
                 f"{self.recall()}\n"
                 f"OPTIONS (computed by tools, assuming MetroMove keeps its last fleet):\n"
                 f"{self.option_menu()}\nChoose your strategy for this round.")
-        self.decision = ask_json(self.llm, SYSTEM_PLAN, user, FleetDecision, log=self.llm_log)
+        self.decision = self.ask(SYSTEM_PLAN, user, FleetDecision,
+                                 expected="A FleetDecision JSON object (total_fleet, priority_shift_pct, "
+                                          "rationale, expected_risk).")
         rival = m.last_fleets["MetroMove"]
         if self.decision is None:                      # safety net
             self.fallbacks += 1
@@ -233,7 +253,8 @@ class VeloGridAgentic(Firm):
             user += (f"\nCUSTOMERS in priority zones: {lost} of {residents} residents are not riding "
                      f"after this round; {switched} switched operator this round.")
             system = SYSTEM_REFLECT_V2
-        ref = ask_json(self.llm, system, user, Reflection, max_tokens=250, log=self.llm_log)
+        ref = self.ask(system, user, Reflection, max_tokens=250,
+                       expected="A Reflection JSON object (assessment, cause, lesson, adjust_next).")
         if ref is None:
             self.memory.add_lesson(round_, "(reflection failed)")
             return
