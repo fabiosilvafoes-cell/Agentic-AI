@@ -12,6 +12,7 @@ ONE ROUND (tick) = one month:
   4. COMMUTERS     - everyone rides (wait, price), then reacts to friends
   5. DEMAND UPDATE - a_v,t+1 = a_v x share of residents still riding
   6. RECORD        - one row per zone + one row for the city
+  7. MEMORY        - VeloGrid stores its plan (step 1) and the outcome (step 7)
 
 The transit network matters through SPILLOVER: a rider can also use scooters parked
 in zones linked to theirs; nearby links (<= 10 min) count fully, longer ones less.
@@ -121,6 +122,12 @@ class CityModel(Model):
             self.metromove.decide()
             self.velogrid.decide()
 
+        # 1b. MEMORY: VeloGrid stores its plan and the profit it expects, assuming
+        #     MetroMove keeps last round's fleet (what VeloGrid can know when deciding)
+        expected = self._market(self.velogrid.fleet, self.last_fleets[METROMOVE])[1]["profit1"]
+        self.velogrid.memory.add_plan(self.steps, self.velogrid.fleet, expected,
+                                      self.velogrid.rationale)
+
         # 2. equity guardrail (Managing Partner rule; the LLM version comes in Phase 6)
         self.guardrail = {"triggered": False, "paer_before": None, "equity_cost_eur": 0.0}
         if self.paer_threshold is not None:
@@ -150,6 +157,14 @@ class CityModel(Model):
 
         # 6. record
         self._record(df, summary)
+
+        # 7. MEMORY: VeloGrid stores what actually happened
+        last = self.city_history[-1]
+        self.velogrid.memory.add_outcome(
+            self.steps, realised_profit=last["profit_velogrid"], paer=last["paer_velogrid"],
+            riding_priority_pct=last["riding_priority_%"], bad_rides=last["bad_rides"],
+            discount=last["discount_velogrid"], guardrail_triggered=last["guardrail_triggered"],
+            equity_cost_eur=last["equity_cost_eur"], rival_fleet_total=last["fleet_metromove"])
 
     def _market(self, q1: dict, q2: dict):
         df, summary = regulated_outcome(q1, q2, zones=self.zones_now(),

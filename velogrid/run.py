@@ -6,10 +6,12 @@ Examples (from the project root):
   uv run python -m velogrid.run --network radial --rounds 15 --seed 7
   uv run python -m velogrid.run --cut 0.5 --guardrail 0.90
   uv run python -m velogrid.run --shock-round 6 --cap-rule entrant_only
+  uv run python -m velogrid.run --velogrid static --cut 0.5
 
 Each run is saved in outputs/runs/<run name>/:
   city.csv    one row per round  (fleets, profits, PAER, riders, guardrail...)
   zones.csv   one row per round and zone (demand, scooters, price, waits, churn...)
+  memory.json VeloGrid's memory: plan, expected vs realised profit, outcomes, lessons
   params.json the settings used, so every result can be reproduced
 """
 import argparse
@@ -17,7 +19,10 @@ import json
 from pathlib import Path
 
 from velogrid.config import ROUNDS, SEED
+from velogrid.firms import VeloGridRules, VeloGridStatic
 from velogrid.model import CityModel
+
+VELOGRID_TYPES = {"rules": VeloGridRules, "static": VeloGridStatic}
 
 
 def run_simulation(network: str = "small_world", rounds: int = ROUNDS, seed: int = SEED,
@@ -34,15 +39,17 @@ def run_simulation(network: str = "small_world", rounds: int = ROUNDS, seed: int
     city, zones = model.results()
 
     if save:
-        name = name or (f"{network}_seed{seed}_cut{cut_fraction}"
+        vg = model.params["velogrid"].replace("VeloGrid", "").lower()
+        name = name or (f"{network}_{vg}_seed{seed}_cut{cut_fraction}"
                         f"_shock{shock_round}_guard{paer_threshold}_{cap_rule}")
         folder = Path(out_dir) / name
         folder.mkdir(parents=True, exist_ok=True)
         city.to_csv(folder / "city.csv", index=False)
         zones.to_csv(folder / "zones.csv", index=False)
+        model.velogrid.memory.to_json(folder / "memory.json")
         (folder / "params.json").write_text(json.dumps({**model.params, "rounds": rounds},
                                                        indent=2))
-        print(f"Saved {folder}/  (city.csv, zones.csv, params.json)")
+        print(f"Saved {folder}/  (city.csv, zones.csv, memory.json, params.json)")
     return city, zones
 
 
@@ -58,11 +65,14 @@ def main() -> None:
     p.add_argument("--guardrail", type=float, default=None,
                    help="PAER threshold for the equity guardrail (e.g. 0.90); off if omitted")
     p.add_argument("--cap-rule", choices=["proportional", "entrant_only"], default="proportional")
+    p.add_argument("--velogrid", choices=list(VELOGRID_TYPES), default="rules",
+                   help="rules = profit rule each round; static = keeps its first fleet")
     p.add_argument("--name", default=None, help="folder name for the results")
     a = p.parse_args()
 
     city, _ = run_simulation(a.network, a.rounds, a.seed, a.cut, a.shock_round,
-                             a.guardrail, a.cap_rule, a.name)
+                             a.guardrail, a.cap_rule, a.name,
+                             velogrid_cls=VELOGRID_TYPES[a.velogrid])
     cols = ["round", "fleet_velogrid", "fleet_metromove", "profit_velogrid",
             "profit_metromove", "paer_velogrid", "paer_market", "riding_%",
             "riding_priority_%", "consumer_surplus", "guardrail_triggered", "cap_binding"]
