@@ -10,12 +10,16 @@ Every edge carries two weights:
   * distance_km : straight-line distance between the zones (haversine formula)
   * travel_min  : time to ride that distance on a scooter
 
+Phase 2.3 - SNA metrics for each network, saved as CSV in outputs/.
+
 Run from the project root:  uv run python -m velogrid.network
 """
 import math
 import random
+from pathlib import Path
 
 import networkx as nx
+import pandas as pd
 
 from velogrid.config import (
     HUB, SCOOTER_SPEED_KMH, SEED, SMALL_WORLD_K, SMALL_WORLD_P, ZONES,
@@ -111,10 +115,75 @@ def build_networks() -> dict[str, nx.Graph]:
 
 
 # ---------------------------------------------------------------------------
-# Quick check when run directly
+# SNA metrics (Phase 2.3)
+# ---------------------------------------------------------------------------
+def network_metrics(G: nx.Graph) -> tuple[pd.DataFrame, dict]:
+    """
+    Returns two things:
+      * zone_df : one row per zone (who is central in this network?)
+      * summary : one dict for the whole network (how is the city connected?)
+    Distances use travel time (minutes), so a 30-minute link counts as "far".
+    """
+    betweenness = nx.betweenness_centrality(G, weight="travel_min", normalized=True)
+    closeness = nx.closeness_centrality(G, distance="travel_min")
+    minutes = dict(nx.all_pairs_dijkstra_path_length(G, weight="travel_min"))
+    clustering = nx.clustering(G)
+
+    rows = []
+    for zone, attrs in G.nodes(data=True):
+        others = [m for z, m in minutes[zone].items() if z != zone]
+        rows.append({
+            "zone": zone,
+            "zone_type": attrs["zone_type"],
+            "demand_a": attrs["demand_a"],
+            "priority": attrs["priority"],
+            "degree": G.degree(zone),                                  # number of direct links
+            "betweenness": round(betweenness[zone], 3),                # share of shortest paths through it
+            "closeness": round(closeness[zone], 4),                    # 1 / average minutes to others
+            "avg_min_to_others": round(sum(others) / len(others), 1),  # same idea, easier to read
+            "clustering": round(clustering[zone], 3),                  # are its neighbours linked to each other?
+        })
+    zone_df = pd.DataFrame(rows).sort_values("betweenness", ascending=False)
+
+    summary = {
+        "network": G.graph["name"],
+        "zones": G.number_of_nodes(),
+        "links": G.number_of_edges(),
+        "density": round(nx.density(G), 3),                            # links / possible links
+        "diameter_links": nx.diameter(G),                              # longest shortest path, in hops
+        "diameter_min": round(max(max(d.values()) for d in minutes.values()), 1),  # same, in minutes
+        "avg_path_links": round(nx.average_shortest_path_length(G), 2),
+        "avg_path_min": round(nx.average_shortest_path_length(G, weight="travel_min"), 1),
+        "avg_clustering": round(nx.average_clustering(G), 3),
+        "max_betweenness_zone": zone_df.iloc[0]["zone"],
+    }
+    return zone_df, summary
+
+
+def save_metrics(networks: dict[str, nx.Graph], out_dir: str = "outputs") -> pd.DataFrame:
+    """Write zone_metrics_<network>.csv for each network and network_metrics.csv."""
+    out = Path(out_dir)
+    out.mkdir(exist_ok=True)
+    summaries = []
+    for name, G in networks.items():
+        zone_df, summary = network_metrics(G)
+        zone_df.to_csv(out / f"zone_metrics_{name}.csv", index=False)
+        summaries.append(summary)
+    summary_df = pd.DataFrame(summaries)
+    summary_df.to_csv(out / "network_metrics.csv", index=False)
+    return summary_df
+
+
+# ---------------------------------------------------------------------------
+# Run directly: build, check, measure, save
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    for name, G in build_networks().items():
+    pd.set_option("display.width", 140)
+    networks = build_networks()
+    for name, G in networks.items():
+        zone_df, _ = network_metrics(G)
         print(f"\n=== {name}: {G.number_of_nodes()} zones, {G.number_of_edges()} links ===")
-        for u, v, data in sorted(G.edges(data=True)):
-            print(f"  {u:11} - {v:11} {data['distance_km']:5.2f} km  {data['travel_min']:5.1f} min")
+        print(zone_df.to_string(index=False))
+    print("\n=== Whole-network comparison ===")
+    print(save_metrics(networks).set_index("network").T.to_string())
+    print("\nSaved: outputs/zone_metrics_radial.csv, outputs/zone_metrics_small_world.csv, outputs/network_metrics.csv")

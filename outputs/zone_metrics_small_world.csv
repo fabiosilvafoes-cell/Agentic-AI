@@ -1,0 +1,11 @@
+zone,zone_type,demand_a,priority,degree,betweenness,closeness,avg_min_to_others,clustering
+Trindade,central,175,False,6,0.31,0.0605,16.5,0.333
+Boavista,central,160,False,6,0.213,0.0557,18.0,0.533
+Asprela,intermediate,150,False,5,0.194,0.0508,19.7,0.4
+Campanha,central,145,True,5,0.056,0.046,21.7,0.4
+Matosinhos,intermediate,140,False,5,0.028,0.0328,30.5,0.4
+Aliados,central,170,False,4,0.0,0.0573,17.5,0.5
+Bonfim,intermediate,130,False,2,0.0,0.0495,20.2,0.0
+Maia,peripheral,115,False,4,0.0,0.0267,37.4,0.333
+Aldoar,peripheral,110,True,3,0.0,0.0388,25.7,0.667
+Rio Tinto,peripheral,105,True,4,0.0,0.0367,27.3,0.167
