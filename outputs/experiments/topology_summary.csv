@@ -1,0 +1,76 @@
+scenario,metric,label,radial_mean,small_world_mean,diff_sw_minus_radial,ci95_low,ci95_high,n_pairs,verdict
+baseline,profit_velogrid,"VeloGrid profit, 10 rounds (EUR)",303471.25,303471.25,0.0,0.0,0.0,30,no clear difference
+baseline,profit_metromove,"MetroMove profit, 10 rounds (EUR)",177530.16000000003,177530.16000000003,0.0,0.0,0.0,30,no clear difference
+baseline,consumer_surplus,"Consumer surplus, 10 rounds (EUR)",462243.26999999984,462243.26999999984,0.0,0.0,0.0,30,no clear difference
+baseline,paer_velogrid_mean,Mean PAER VeloGrid,0.9239999999999999,0.9239999999999999,0.0,0.0,0.0,30,no clear difference
+baseline,paer_market_mean,Mean PAER market,0.8697000000000005,0.8697000000000005,0.0,0.0,0.0,30,no clear difference
+baseline,riding_priority_min,Lowest % of priority residents riding,100.0,100.0,0.0,0.0,0.0,30,no clear difference
+baseline,riding_final,"% of all residents riding, round 10",100.0,100.0,0.0,0.0,0.0,30,no clear difference
+baseline,recovery_round,Round when priority riding is back to 100%,2.0,2.0,0.0,0.0,0.0,30,no clear difference
+baseline,bad_rides_total,"Bad rides, 10 rounds",81.33333333333333,41.53333333333333,-39.8,-43.26754361599447,-36.332456384005525,30,small-world better
+baseline,switched_total,"Operator switches, 10 rounds",87.56666666666666,42.93333333333333,-44.63333333333333,-49.358098578605976,-39.90856808806069,30,small-world better
+baseline,dropped_total,"Drop-outs, 10 rounds",0.0,0.0,0.0,0.0,0.0,30,no clear difference
+baseline,wait_priority_mean,Mean wait in priority zones (min),5.481,4.481333333333334,-0.9996666666666663,-1.0144278807494485,-0.9849054525838842,30,small-world better
+baseline,wait_central_mean,Mean wait in central zones (min),4.878285714285714,4.353238095238096,-0.525047619047619,-0.5289190389905907,-0.5211761991046473,30,small-world better
+baseline,equity_cost_total,"Cost of equity, 10 rounds (EUR)",0.0,0.0,0.0,0.0,0.0,30,no clear difference
+baseline,guardrail_rounds,Rounds the guardrail fired,0.0,0.0,0.0,0.0,0.0,30,no clear difference
+cut_profit_rule,profit_velogrid,"VeloGrid profit, 10 rounds (EUR)",296139.8886666667,297443.598,1303.7093333333323,962.3717457836724,1645.0469208829923,30,small-world better
+cut_profit_rule,profit_metromove,"MetroMove profit, 10 rounds (EUR)",170841.64566666662,172744.52166666667,1902.875999999997,1405.1528621719308,2400.5991378280632,30,small-world higher
+cut_profit_rule,consumer_surplus,"Consumer surplus, 10 rounds (EUR)",455633.5213333333,458033.83266666665,2400.3113333333263,1798.7685723114728,3001.8540943551798,30,small-world better
+cut_profit_rule,paer_velogrid_mean,Mean PAER VeloGrid,0.7825900000000002,0.8006833333333334,0.018093333333333354,0.012604925069003042,0.023581741597663665,30,small-world better
+cut_profit_rule,paer_market_mean,Mean PAER market,0.7808200000000001,0.8017466666666667,0.020926666666666725,0.014820607684071181,0.02703272564926227,30,small-world better
+cut_profit_rule,riding_priority_min,Lowest % of priority residents riding,64.87333333333333,67.56,2.6866666666666683,1.9241981011265272,3.4491352322068094,30,small-world better
+cut_profit_rule,riding_final,"% of all residents riding, round 10",100.0,100.0,0.0,0.0,0.0,30,no clear difference
+cut_profit_rule,recovery_round,Round when priority riding is back to 100%,4.433333333333334,2.7,-1.7333333333333334,-2.2422451124202554,-1.2244215542464114,30,small-world better
+cut_profit_rule,bad_rides_total,"Bad rides, 10 rounds",244.76666666666668,135.36666666666667,-109.4,-124.92951000136354,-93.87048999863647,30,small-world better
+cut_profit_rule,switched_total,"Operator switches, 10 rounds",250.53333333333333,114.93333333333334,-135.6,-157.26989568721112,-113.93010431278887,30,small-world better
+cut_profit_rule,dropped_total,"Drop-outs, 10 rounds",45.2,41.56666666666667,-3.6333333333333333,-4.731809082081098,-2.534857584585569,30,small-world better
+cut_profit_rule,wait_priority_mean,Mean wait in priority zones (min),6.6417777777777784,4.861000000000001,-1.7807777777777778,-2.0117861491409403,-1.5497694064146152,30,small-world better
+cut_profit_rule,wait_central_mean,Mean wait in central zones (min),4.87495238095238,4.3726666666666665,-0.5022857142857142,-0.5116208414269283,-0.4929505871445001,30,small-world better
+cut_profit_rule,equity_cost_total,"Cost of equity, 10 rounds (EUR)",0.0,0.0,0.0,0.0,0.0,30,no clear difference
+cut_profit_rule,guardrail_rounds,Rounds the guardrail fired,0.0,0.0,0.0,0.0,0.0,30,no clear difference
+cut_static,profit_velogrid,"VeloGrid profit, 10 rounds (EUR)",286311.45533333335,287939.81933333335,1628.3639999999955,1321.4162275681663,1935.3117724318247,30,small-world better
+cut_static,profit_metromove,"MetroMove profit, 10 rounds (EUR)",154607.5333333333,159138.658,4531.124666666664,3738.5612821280197,5323.688051205308,30,small-world higher
+cut_static,consumer_surplus,"Consumer surplus, 10 rounds (EUR)",472462.79433333327,475732.9776666666,3270.1833333333448,2686.014416904409,3854.3522497622807,30,small-world better
+cut_static,paer_velogrid_mean,Mean PAER VeloGrid,0.34800000000000014,0.34800000000000014,0.0,0.0,0.0,30,no clear difference
+cut_static,paer_market_mean,Mean PAER market,0.5767599999999999,0.59745,0.02069000000000001,0.01712274837668551,0.02425725162331451,30,small-world better
+cut_static,riding_priority_min,Lowest % of priority residents riding,64.87333333333333,67.56,2.6866666666666683,1.9241981011265272,3.4491352322068094,30,small-world better
+cut_static,riding_final,"% of all residents riding, round 10",99.28,99.90000000000003,0.6199999999999993,0.44529677937904005,0.7947032206209586,30,small-world better
+cut_static,recovery_round,Round when priority riding is back to 100%,4.25,4.28,-0.625,-2.6697750433808998,1.4197750433808998,8,no clear difference
+cut_static,bad_rides_total,"Bad rides, 10 rounds",716.6666666666666,509.8333333333333,-206.83333333333334,-228.81176459301554,-184.85490207365115,30,small-world better
+cut_static,switched_total,"Operator switches, 10 rounds",821.0333333333333,635.8333333333334,-185.2,-219.65543776659905,-150.74456223340093,30,small-world better
+cut_static,dropped_total,"Drop-outs, 10 rounds",82.43333333333334,71.36666666666666,-11.066666666666666,-17.301028766064505,-4.832304567268827,30,small-world better
+cut_static,wait_priority_mean,Mean wait in priority zones (min),9.524555555555557,6.119777777777779,-3.4047777777777783,-3.6485863363837803,-3.1609692191717764,30,small-world better
+cut_static,wait_central_mean,Mean wait in central zones (min),4.70452380952381,4.239238095238094,-0.4652857142857145,-0.47498635698267644,-0.4555850715887526,30,small-world better
+cut_static,equity_cost_total,"Cost of equity, 10 rounds (EUR)",0.0,0.0,0.0,0.0,0.0,30,no clear difference
+cut_static,guardrail_rounds,Rounds the guardrail fired,0.0,0.0,0.0,0.0,0.0,30,no clear difference
+cut_guardrail,profit_velogrid,"VeloGrid profit, 10 rounds (EUR)",303450.988,303454.58100000006,3.592999999997361,-3.755510104180047,10.94151010417477,30,no clear difference
+cut_guardrail,profit_metromove,"MetroMove profit, 10 rounds (EUR)",177492.18666666668,177497.69000000003,5.503333333334497,-5.752247130538194,16.75891379720719,30,no clear difference
+cut_guardrail,consumer_surplus,"Consumer surplus, 10 rounds (EUR)",462245.88599999994,462252.33699999994,6.451000000000931,-6.742776421399045,19.644776421400906,30,no clear difference
+cut_guardrail,paer_velogrid_mean,Mean PAER VeloGrid,0.9207066666666666,0.9207299999999999,2.3333333333330764e-05,-2.4388691649760408e-05,7.105535831642193e-05,30,no clear difference
+cut_guardrail,paer_market_mean,Mean PAER market,0.8689533333333332,0.8689899999999999,3.666666666667003e-05,-3.832508687820266e-05,0.00011165842021154272,30,no clear difference
+cut_guardrail,riding_priority_min,Lowest % of priority residents riding,99.89333333333335,99.92,0.02666666666666657,-0.027872790456871997,0.08120612379020514,30,no clear difference
+cut_guardrail,riding_final,"% of all residents riding, round 10",100.0,100.0,0.0,0.0,0.0,30,no clear difference
+cut_guardrail,recovery_round,Round when priority riding is back to 100%,2.0,2.0,0.0,0.0,0.0,30,no clear difference
+cut_guardrail,bad_rides_total,"Bad rides, 10 rounds",98.23333333333333,51.86666666666667,-46.36666666666667,-51.85852014784751,-40.87481318548583,30,small-world better
+cut_guardrail,switched_total,"Operator switches, 10 rounds",112.0,56.3,-55.7,-64.63065664884299,-46.769343351157026,30,small-world better
+cut_guardrail,dropped_total,"Drop-outs, 10 rounds",0.13333333333333333,0.1,-0.03333333333333333,-0.10150765473775678,0.034840988071090116,30,no clear difference
+cut_guardrail,wait_priority_mean,Mean wait in priority zones (min),5.577444444444445,4.592666666666667,-0.9847777777777776,-1.0150829250644362,-0.9544726304911191,30,small-world better
+cut_guardrail,wait_central_mean,Mean wait in central zones (min),4.892380952380953,4.374809523809524,-0.5175714285714287,-0.5225126666768729,-0.5126301904659845,30,small-world better
+cut_guardrail,equity_cost_total,"Cost of equity, 10 rounds (EUR)",-2891.4900000000007,-2891.4900000000007,0.0,0.0,0.0,30,no clear difference
+cut_guardrail,guardrail_rounds,Rounds the guardrail fired,1.0,1.0,0.0,0.0,0.0,30,no clear difference
+shock_guardrail,profit_velogrid,"VeloGrid profit, 10 rounds (EUR)",285962.5173333333,286641.642,679.1246666666664,347.03788806554246,1011.2114452677903,30,small-world better
+shock_guardrail,profit_metromove,"MetroMove profit, 10 rounds (EUR)",270742.87233333325,271162.533,419.6606666666766,205.63779361835842,633.6835397149948,30,small-world higher
+shock_guardrail,consumer_surplus,"Consumer surplus, 10 rounds (EUR)",403101.5873333334,403074.22466666665,-27.362666666676525,-66.69107046988464,11.96573713653158,30,no clear difference
+shock_guardrail,paer_velogrid_mean,Mean PAER VeloGrid,0.9177166666666667,0.9181833333333334,0.00046666666666668927,-0.0004292576584704172,0.0013625909918037957,30,no clear difference
+shock_guardrail,paer_market_mean,Mean PAER market,0.8952300000000002,0.8960533333333334,0.0008233333333333463,-0.00010295285845694183,0.0017496195251236342,30,no clear difference
+shock_guardrail,riding_priority_min,Lowest % of priority residents riding,95.19333333333333,96.05,0.8566666666666662,0.2761404442686183,1.4371928890647143,30,small-world better
+shock_guardrail,riding_final,"% of all residents riding, round 10",98.3866666666667,98.58666666666666,0.19999999999999954,-0.1562742344749817,0.5562742344749808,30,no clear difference
+shock_guardrail,recovery_round,Round when priority riding is back to 100%,2.0,2.0,0.0,0.0,0.0,30,no clear difference
+shock_guardrail,bad_rides_total,"Bad rides, 10 rounds",577.0666666666667,506.93333333333334,-70.13333333333334,-79.16441473936719,-61.10225192729949,30,small-world better
+shock_guardrail,switched_total,"Operator switches, 10 rounds",746.6,655.1666666666666,-91.43333333333334,-107.87744377447831,-74.98922289218837,30,small-world better
+shock_guardrail,dropped_total,"Drop-outs, 10 rounds",34.03333333333333,29.566666666666666,-4.466666666666667,-7.338594971917637,-1.5947383614156965,30,small-world better
+shock_guardrail,wait_priority_mean,Mean wait in priority zones (min),5.943777777777779,4.795888888888888,-1.1478888888888892,-1.2331454818895593,-1.062632295888219,30,small-world better
+shock_guardrail,wait_central_mean,Mean wait in central zones (min),5.285619047619048,4.704761904761904,-0.5808571428571426,-0.5893420987843,-0.5723721869299853,30,small-world better
+shock_guardrail,equity_cost_total,"Cost of equity, 10 rounds (EUR)",143.6863333333333,129.44166666666666,-14.244666666666667,-31.709433883126994,3.22010054979366,30,no clear difference
+shock_guardrail,guardrail_rounds,Rounds the guardrail fired,3.0,3.2666666666666666,0.26666666666666666,-0.009534368007787342,0.5428677013411207,30,no clear difference
