@@ -425,3 +425,6 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 .env
+# Python / uv
+.venv/
+.pytest_cache/

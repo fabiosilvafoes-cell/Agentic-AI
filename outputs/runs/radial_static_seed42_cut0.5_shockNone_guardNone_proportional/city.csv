@@ -1,0 +1,11 @@
+network,seed,velogrid,agent_info,llm_backend,cut_fraction,shock_round,paer_threshold,cap_rule,regulator,partner,shock_c2,shock_cap,round,shock_active,fleet_velogrid,fleet_metromove,profit_velogrid,profit_metromove,discount_velogrid,discount_metromove,cap_binding,consumer_surplus,paer_velogrid,paer_market,guardrail_triggered,equity_cost_eur,zones_dominated,predatory_flags,riding_%,riding_priority_%,bad_rides,switched,dropped
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,False,750.0,566.67,27692.2,16365.24,False,False,False,50007.19,0.348,0.517,False,0.0,0,0,91.8,68.0,97,64,41
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,False,750.0,513.25,25780.47,11826.15,False,False,False,46712.53,0.348,0.459,False,0.0,0,0,100.0,100.0,8,8,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,False,750.0,544.12,29537.87,16773.1,False,False,False,47235.21,0.348,0.568,False,0.0,0,0,96.4,85.9,87,88,18
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,False,750.0,534.22,28360.85,14493.89,False,False,False,46616.23,0.348,0.559,False,0.0,0,0,99.4,97.7,41,59,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,False,750.0,550.36,29554.91,16637.75,False,False,False,47163.18,0.348,0.608,False,0.0,0,0,98.8,95.3,80,89,3
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,False,750.0,554.25,29237.99,16059.13,False,False,False,47223.69,0.348,0.623,False,0.0,0,0,99.2,96.9,66,94,1
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,False,750.0,558.97,29430.95,16560.7,False,False,False,47441.05,0.348,0.636,False,0.0,0,0,98.4,93.8,95,105,5
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,False,750.0,555.74,29077.9,15747.79,False,False,False,47241.08,0.348,0.631,False,0.0,0,0,99.8,99.2,66,107,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,False,750.0,563.95,29613.48,16952.81,False,False,False,47604.06,0.348,0.652,False,0.0,0,0,99.4,97.7,92,112,2
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,False,750.0,565.24,29413.85,16622.76,False,False,False,47662.33,0.348,0.655,False,0.0,0,0,99.6,98.4,69,112,0

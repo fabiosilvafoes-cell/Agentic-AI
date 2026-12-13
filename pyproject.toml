@@ -1,7 +1,7 @@
 [project]
 name = "agentic-ai"
 version = "0.1.0"
-description = "Add your description here"
+description = "VeloGrid vs MetroMove: agentic AI with ABM, LLMs and social networks (FEP Project 2)"
 readme = "README.md"
 authors = [
     { name = "Fábio Silva", email = "fabiosilvafoes@gmail.com" }
@@ -16,15 +16,11 @@ dependencies = [
     "python-dotenv>=1.2.4",
 ]
 
-[project.scripts]
-agentic-ai = "agentic_ai:main"
-
-[build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
-build-backend = "uv_build"
-
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
     "pytest>=9.2.0",
 ]
+
+[tool.uv]
+package = false

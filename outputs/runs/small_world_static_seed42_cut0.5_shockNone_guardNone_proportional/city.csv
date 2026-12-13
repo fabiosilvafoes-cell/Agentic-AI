@@ -1,0 +1,11 @@
+network,seed,velogrid,agent_info,llm_backend,cut_fraction,shock_round,paer_threshold,cap_rule,regulator,partner,shock_c2,shock_cap,round,shock_active,fleet_velogrid,fleet_metromove,profit_velogrid,profit_metromove,discount_velogrid,discount_metromove,cap_binding,consumer_surplus,paer_velogrid,paer_market,guardrail_triggered,equity_cost_eur,zones_dominated,predatory_flags,riding_%,riding_priority_%,bad_rides,switched,dropped
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,False,750.0,566.67,27692.2,16365.24,False,False,False,50007.19,0.348,0.517,False,0.0,0,0,92.2,69.5,90,61,39
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,False,750.0,516.08,25893.63,11964.26,False,False,False,46789.79,0.348,0.467,False,0.0,0,0,100.0,100.0,2,2,0
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,False,750.0,545.54,29519.02,16788.11,False,False,False,47281.17,0.348,0.572,False,0.0,0,0,98.2,93.0,76,88,9
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,False,750.0,547.65,28865.41,15504.69,False,False,False,47061.76,0.348,0.596,False,0.0,0,0,99.4,97.7,35,54,1
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,False,750.0,557.12,29410.66,16489.97,False,False,False,47339.57,0.348,0.629,False,0.0,0,0,98.8,95.3,51,66,5
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,False,750.0,557.62,29204.97,16086.9,False,False,False,47320.47,0.348,0.634,False,0.0,0,0,99.8,99.2,29,40,0
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,False,750.0,564.92,29556.71,16862.08,False,False,False,47612.45,0.348,0.655,False,0.0,0,0,99.8,99.2,44,66,0
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,False,750.0,568.56,29513.39,16871.49,False,False,False,47764.5,0.348,0.665,False,0.0,0,0,100.0,100.0,42,62,0
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,False,750.0,571.78,29573.62,17091.94,False,False,False,47921.21,0.348,0.673,False,0.0,0,0,99.6,98.4,45,65,2
+small_world,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,False,750.0,570.6,29385.32,16660.6,False,False,False,47839.31,0.348,0.671,False,0.0,0,0,100.0,100.0,32,46,0

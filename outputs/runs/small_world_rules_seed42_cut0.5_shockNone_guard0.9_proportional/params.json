@@ -1,0 +1,16 @@
+{
+  "network": "small_world",
+  "seed": 42,
+  "velogrid": "VeloGridRules",
+  "agent_info": null,
+  "llm_backend": null,
+  "cut_fraction": 0.5,
+  "shock_round": null,
+  "paer_threshold": 0.9,
+  "cap_rule": "proportional",
+  "regulator": false,
+  "partner": false,
+  "shock_c2": null,
+  "shock_cap": null,
+  "rounds": 10
+}

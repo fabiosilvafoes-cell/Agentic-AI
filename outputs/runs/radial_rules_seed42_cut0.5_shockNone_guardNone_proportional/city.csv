@@ -1,0 +1,11 @@
+network,seed,velogrid,agent_info,llm_backend,cut_fraction,shock_round,paer_threshold,cap_rule,regulator,partner,shock_c2,shock_cap,round,shock_active,fleet_velogrid,fleet_metromove,profit_velogrid,profit_metromove,discount_velogrid,discount_metromove,cap_binding,consumer_surplus,paer_velogrid,paer_market,guardrail_triggered,equity_cost_eur,zones_dominated,predatory_flags,riding_%,riding_priority_%,bad_rides,switched,dropped
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,1,False,750.0,566.67,27692.2,16365.24,False,False,False,50007.19,0.348,0.517,False,0.0,0,0,91.8,68.0,97,64,41
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,2,False,651.49,513.25,26712.47,14990.35,False,False,False,38695.41,0.378,0.497,False,0.0,0,0,100.0,100.0,13,16,0
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,3,False,750.0,568.75,30640.06,17656.62,False,False,False,45701.91,0.953,0.938,False,0.0,0,0,100.0,100.0,8,11,0
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,4,False,750.0,571.88,30495.72,17665.73,False,False,False,46112.09,0.877,0.865,False,0.0,0,0,100.0,100.0,14,15,0
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,5,False,750.0,573.44,30413.91,17703.66,False,False,False,46188.32,0.904,0.876,False,0.0,0,0,100.0,100.0,10,10,0
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,6,False,750.0,574.22,30361.14,17718.11,False,False,False,46260.33,0.908,0.873,False,0.0,0,0,100.0,100.0,9,9,0
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,7,False,750.0,574.61,30331.61,17729.81,False,False,False,46291.36,0.913,0.873,False,0.0,0,0,100.0,100.0,12,12,0
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,8,False,750.0,574.8,30313.99,17737.33,False,False,False,46311.18,0.917,0.872,False,0.0,0,0,100.0,100.0,6,6,0
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,9,False,750.0,574.9,30303.34,17742.49,False,False,False,46320.46,0.919,0.871,False,0.0,0,0,100.0,100.0,7,8,0
+radial,42,VeloGridRules,,,0.5,,,proportional,False,False,,,10,False,750.0,574.95,30296.75,17745.99,False,False,False,46325.64,0.921,0.871,False,0.0,0,0,100.0,100.0,7,7,0

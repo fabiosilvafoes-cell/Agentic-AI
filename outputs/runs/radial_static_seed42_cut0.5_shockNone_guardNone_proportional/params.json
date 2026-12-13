@@ -1,0 +1,16 @@
+{
+  "network": "radial",
+  "seed": 42,
+  "velogrid": "VeloGridStatic",
+  "agent_info": null,
+  "llm_backend": null,
+  "cut_fraction": 0.5,
+  "shock_round": null,
+  "paer_threshold": null,
+  "cap_rule": "proportional",
+  "regulator": false,
+  "partner": false,
+  "shock_c2": null,
+  "shock_cap": null,
+  "rounds": 10
+}

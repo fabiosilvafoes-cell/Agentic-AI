@@ -1,0 +1,101 @@
+network,seed,velogrid,agent_info,llm_backend,cut_fraction,shock_round,paer_threshold,cap_rule,regulator,partner,shock_c2,shock_cap,round,zone,priority,demand_a,q1,q2,market_price,profit1,profit2,consumer_surplus,hhi,dominance,predatory,residents,riders_velogrid,riders_metromove,not_riding,avg_wait_min,bad_rides,switched,dropped,rejoined
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Trindade,False,175.0,129.17,80.0,70.42,4574.65,2033.32,10938.02,5276,False,False,63,42,21,0,3.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Aliados,False,170.0,125.83,76.67,68.75,4246.71,1820.84,10251.56,5295,False,False,61,37,24,0,4.1,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Boavista,False,160.0,119.17,70.0,65.42,3624.65,1429.16,8946.32,5338,False,False,57,40,17,0,4.0,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Asprela,False,150.0,81.67,63.33,77.5,3470.97,2058.27,5256.25,5080,False,False,54,26,28,0,5.2,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Campanha,True,89.23,39.17,60.0,95.42,2366.32,3025.0,2458.67,5221,False,False,52,17,15,20,6.7,43,25,20,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Matosinhos,False,140.0,75.0,56.67,74.17,2937.37,1652.82,4334.25,5097,False,False,50,26,24,0,5.5,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Bonfim,False,130.0,68.33,50.0,70.83,2448.61,1291.66,3500.5,5120,False,False,46,27,19,0,5.0,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Maia,False,115.0,58.33,40.0,65.83,1798.61,833.33,2417.2,5174,False,False,41,25,16,0,5.9,2,3,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Aldoar,True,78.97,27.5,36.67,77.92,1180.14,1207.01,1029.45,5102,False,False,39,18,10,11,8.0,27,18,11,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,1,Rio Tinto,True,76.62,25.83,33.33,75.42,1044.17,1013.83,874.98,5080,False,False,37,12,15,10,8.5,23,16,10,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Trindade,False,175.0,129.17,72.71,74.06,5045.57,2113.08,10188.88,5391,False,False,63,42,21,0,3.1,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Aliados,False,170.0,125.83,69.38,72.4,4705.55,1900.62,9526.74,5418,False,False,61,37,24,0,4.1,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Boavista,False,160.0,119.17,62.71,69.06,4059.11,1508.91,8270.08,5482,False,False,57,40,17,0,3.8,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Asprela,False,150.0,81.67,63.75,77.29,3453.91,2058.53,5286.74,5076,False,False,54,27,27,0,5.2,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Campanha,True,145.0,39.17,42.32,48.49,528.18,147.52,1660.16,5007,False,False,52,37,15,0,4.6,0,0,0,20
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Matosinhos,False,140.0,75.0,57.09,73.96,2921.8,1653.08,4361.94,5092,False,False,50,26,24,0,5.0,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Bonfim,False,130.0,68.33,50.42,70.62,2434.38,1291.92,3525.39,5114,False,False,46,27,19,0,4.9,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Maia,False,115.0,58.33,40.42,65.62,1786.46,833.59,2437.89,5164,False,False,41,25,16,0,6.0,2,2,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Aldoar,True,110.0,27.5,28.45,51.0,440.02,170.71,782.6,5001,False,False,39,26,13,0,6.8,2,2,0,11
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,2,Rio Tinto,True,105.0,25.83,26.02,50.7,405.49,148.19,672.11,5000,False,False,37,22,15,0,7.5,3,3,0,10
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Trindade,False,175.0,129.17,69.06,75.89,5281.03,2133.02,9823.78,5460,False,False,63,42,21,0,3.3,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Aliados,False,170.0,125.83,65.73,74.22,4934.97,1920.57,9173.81,5492,False,False,61,37,24,0,4.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Boavista,False,160.0,119.17,59.06,70.89,4276.35,1528.85,7941.48,5569,False,False,57,39,18,0,3.8,0,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Asprela,False,150.0,81.67,63.96,77.19,3445.38,2058.6,5302.02,5074,False,False,54,28,26,0,4.9,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Campanha,True,128.27,39.17,61.37,94.73,2339.49,3052.03,2527.07,5244,False,False,52,8,38,6,8.6,39,40,6,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Matosinhos,False,140.0,75.0,57.29,73.85,2914.01,1653.15,4375.16,5090,False,False,50,26,24,0,5.1,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Bonfim,False,130.0,68.33,50.62,70.52,2427.26,1291.99,3537.28,5111,False,False,46,27,19,0,5.0,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Maia,False,115.0,58.33,40.62,65.52,1780.38,833.66,2447.78,5160,False,False,41,25,16,0,5.6,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Aldoar,True,93.08,27.5,39.85,76.33,1136.43,1248.3,1134.01,5168,False,False,39,4,29,6,8.7,24,25,6,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,3,Rio Tinto,True,87.97,25.83,36.55,73.81,1002.57,1052.93,972.82,5148,False,False,37,5,26,6,8.1,23,21,6,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Trindade,False,175.0,129.17,67.24,76.8,5398.76,2138.0,9644.22,5497,False,False,63,42,21,0,3.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Aliados,False,170.0,125.83,63.91,75.13,5049.68,1925.55,9000.32,5532,False,False,61,37,24,0,4.3,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Boavista,False,160.0,119.17,57.24,71.8,4384.96,1533.84,7780.12,5616,False,False,57,38,19,0,4.5,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Asprela,False,150.0,81.67,64.06,77.14,3441.11,2058.62,5309.31,5073,False,False,54,28,26,0,4.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Campanha,True,145.0,39.17,62.53,77.42,1661.53,2027.27,2585.72,5264,False,False,52,31,21,0,6.9,11,19,0,6
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Matosinhos,False,140.0,75.0,57.4,73.8,2910.11,1653.16,4382.44,5088,False,False,50,28,22,0,5.2,2,2,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Bonfim,False,130.0,68.33,50.73,70.47,2423.7,1292.0,3543.82,5109,False,False,46,27,19,0,4.9,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Maia,False,115.0,58.33,40.73,65.47,1777.35,833.67,2453.22,5158,False,False,41,25,16,0,5.8,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Aldoar,True,107.18,27.5,37.09,60.78,709.02,585.37,1042.97,5110,False,False,39,32,6,1,9.9,16,23,0,5
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,4,Rio Tinto,True,99.32,25.83,33.3,58.4,604.63,446.41,874.09,5080,False,False,37,23,12,2,8.6,11,14,0,4
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Trindade,False,175.0,129.17,66.33,77.25,5457.63,2139.25,9555.06,5517,False,False,63,42,21,0,3.3,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Aliados,False,170.0,125.83,63.0,75.59,5107.04,1926.8,8914.19,5554,False,False,61,37,24,0,4.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Boavista,False,160.0,119.17,56.33,72.25,4439.27,1535.08,7700.06,5641,False,False,57,38,19,0,4.3,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Asprela,False,150.0,81.67,64.11,77.11,3438.98,2058.62,5312.95,5073,False,False,54,28,26,0,5.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Campanha,True,136.63,39.17,71.47,89.68,2141.66,3193.42,3060.3,5426,False,False,52,10,39,3,6.8,30,33,3,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Matosinhos,False,140.0,75.0,57.45,73.78,2908.17,1653.17,4385.75,5088,False,False,50,28,22,0,4.7,1,2,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Bonfim,False,130.0,68.33,50.78,70.44,2421.92,1292.01,3546.8,5109,False,False,46,27,19,0,4.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Maia,False,115.0,58.33,40.78,65.44,1775.83,833.68,2455.7,5157,False,False,41,26,15,0,6.1,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Aldoar,True,107.18,27.5,42.76,72.05,1018.86,1156.65,1234.12,5236,False,False,39,1,37,1,12.3,30,33,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,5,Rio Tinto,True,99.32,25.83,37.36,67.73,845.55,849.07,998.24,5166,False,False,37,5,30,2,8.8,18,20,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Trindade,False,175.0,129.17,65.87,77.48,5487.06,2139.56,9510.15,5527,False,False,63,42,21,0,3.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Aliados,False,170.0,125.83,62.54,75.81,5135.72,1927.11,8870.81,5564,False,False,61,37,24,0,4.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Boavista,False,160.0,119.17,55.87,72.48,4466.42,1535.39,7659.75,5654,False,False,57,38,19,0,4.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Asprela,False,150.0,81.67,64.14,77.1,3437.91,2058.62,5315.14,5072,False,False,54,29,25,0,4.8,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Campanha,True,145.0,39.17,71.76,81.17,1808.34,2595.65,3076.37,5432,False,False,52,38,14,0,6.9,17,29,0,3
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Matosinhos,False,140.0,75.0,57.47,73.76,2907.19,1653.17,4387.08,5088,False,False,50,28,22,0,5.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Bonfim,False,130.0,68.33,50.81,70.43,2421.03,1292.01,3548.58,5108,False,False,46,27,19,0,5.1,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Maia,False,115.0,58.33,40.81,65.43,1775.07,833.68,2457.18,5156,False,False,41,24,17,0,5.9,2,2,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Aldoar,True,104.36,27.5,45.59,70.63,979.87,1168.71,1335.54,5306,False,False,39,36,1,2,10.8,25,36,1,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,6,Rio Tinto,True,99.32,25.83,39.38,66.72,819.38,855.23,1063.09,5216,False,False,37,29,6,2,9.9,21,26,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Trindade,False,175.0,129.17,65.64,77.59,5501.78,2139.64,9487.73,5532,False,False,63,42,21,0,3.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Aliados,False,170.0,125.83,62.31,75.93,5150.06,1927.19,8849.16,5570,False,False,61,37,24,0,4.6,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Boavista,False,160.0,119.17,55.64,72.59,4480.0,1535.47,7639.63,5660,False,False,57,38,19,0,4.7,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Asprela,False,150.0,81.67,64.15,77.09,3437.38,2058.62,5315.87,5072,False,False,54,28,26,0,5.1,0,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Campanha,True,133.85,39.17,76.09,87.37,2051.24,3224.05,3321.22,5513,False,False,52,2,46,4,8.3,37,39,4,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Matosinhos,False,140.0,75.0,57.49,73.76,2906.71,1653.17,4388.4,5087,False,False,50,28,22,0,5.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Bonfim,False,130.0,68.33,50.82,70.42,2420.59,1292.01,3549.18,5108,False,False,46,27,19,0,5.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Maia,False,115.0,58.33,40.82,65.42,1774.69,833.68,2457.68,5156,False,False,41,22,19,0,6.0,2,2,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Aldoar,True,107.18,27.5,45.6,67.81,902.21,1040.11,1335.9,5307,False,False,39,0,38,1,14.9,31,36,0,1
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,7,Rio Tinto,True,96.49,25.83,40.39,66.21,806.29,856.76,1096.27,5242,False,False,37,2,32,3,10.7,25,27,1,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Trindade,False,175.0,129.17,65.53,77.65,5509.14,2139.66,9477.02,5534,False,False,63,42,21,0,3.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Aliados,False,170.0,125.83,62.2,75.99,5157.23,1927.21,8838.82,5573,False,False,61,38,23,0,4.7,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Boavista,False,160.0,119.17,55.53,72.65,4486.79,1535.49,7630.02,5664,False,False,57,39,18,0,4.4,0,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Asprela,False,150.0,81.67,64.16,77.09,3437.11,2058.62,5316.6,5072,False,False,54,28,26,0,5.4,2,4,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Campanha,True,145.0,39.17,72.68,77.92,1681.22,2392.84,3127.61,5449,False,False,52,40,12,0,7.9,18,34,0,4
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Matosinhos,False,140.0,75.0,57.49,73.75,2906.46,1653.17,4388.4,5087,False,False,50,30,20,0,5.5,1,2,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Bonfim,False,130.0,68.33,50.83,70.42,2420.36,1292.01,3549.78,5108,False,False,46,27,19,0,4.9,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Maia,False,115.0,58.33,40.83,65.42,1774.5,833.68,2458.18,5156,False,False,41,23,18,0,6.0,3,3,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Aldoar,True,110.0,27.5,47.02,69.92,960.33,1171.73,1388.31,5343,False,False,39,39,0,0,10.9,23,38,0,1
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,8,Rio Tinto,True,102.16,25.83,39.48,63.83,744.76,743.38,1066.35,5218,False,False,37,28,8,1,9.9,18,24,0,2
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Trindade,False,175.0,129.17,65.47,77.68,5512.82,2139.66,9471.18,5536,False,False,63,42,21,0,3.1,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Aliados,False,170.0,125.83,62.14,76.01,5160.81,1927.21,8833.18,5574,False,False,61,38,23,0,4.3,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Boavista,False,160.0,119.17,55.47,72.68,4490.18,1535.49,7624.78,5665,False,False,57,38,19,0,4.1,0,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Asprela,False,150.0,81.67,64.16,77.08,3436.98,2058.62,5316.6,5072,False,False,54,28,26,0,5.0,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Campanha,True,142.21,39.17,76.55,87.14,2042.29,3225.93,3347.78,5522,False,False,52,2,49,1,9.3,33,42,1,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Matosinhos,False,140.0,75.0,57.5,73.75,2906.34,1653.17,4389.06,5087,False,False,50,29,21,0,5.2,0,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Bonfim,False,130.0,68.33,50.83,70.42,2420.25,1292.01,3549.78,5108,False,False,46,27,19,0,4.5,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Maia,False,115.0,58.33,40.83,65.42,1774.4,833.68,2458.18,5156,False,False,41,24,17,0,5.6,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Aldoar,True,110.0,27.5,49.13,71.68,1008.78,1311.06,1468.04,5398,False,False,39,0,39,0,15.4,35,39,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,9,Rio Tinto,True,99.32,25.83,41.86,68.31,860.63,975.98,1145.48,5280,False,False,37,2,33,2,10.1,23,28,1,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Trindade,False,175.0,129.17,65.45,77.69,5514.66,2139.66,9469.24,5536,False,False,63,42,21,0,3.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Aliados,False,170.0,125.83,62.11,76.03,5162.6,1927.21,8830.36,5575,False,False,61,38,23,0,4.3,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Boavista,False,160.0,119.17,55.45,72.69,4491.88,1535.5,7623.04,5666,False,False,57,39,18,0,4.2,0,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Asprela,False,150.0,81.67,64.16,77.08,3436.91,2058.62,5316.6,5072,False,False,54,28,26,0,5.2,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Campanha,True,142.21,39.17,77.09,84.08,1922.48,3012.92,3379.1,5532,False,False,52,41,10,1,8.6,27,43,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Matosinhos,False,140.0,75.0,57.5,73.75,2906.28,1653.17,4389.06,5087,False,False,50,28,22,0,5.1,1,1,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Bonfim,False,130.0,68.33,50.83,70.42,2420.2,1292.01,3549.78,5108,False,False,46,27,19,0,4.8,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Maia,False,115.0,58.33,40.83,65.42,1774.36,833.68,2458.18,5156,False,False,41,24,17,0,6.4,0,0,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Aldoar,True,110.0,27.5,50.19,71.15,994.22,1312.74,1508.93,5426,False,False,39,36,3,0,10.9,21,36,0,0
+radial,42,VeloGridStatic,,,0.5,,,proportional,False,False,,,10,Rio Tinto,True,102.16,25.83,41.64,65.59,790.26,857.25,1138.05,5275,False,False,37,34,2,1,10.0,20,31,0,1
