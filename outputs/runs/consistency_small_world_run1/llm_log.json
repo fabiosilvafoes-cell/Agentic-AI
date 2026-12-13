@@ -1,0 +1,306 @@
+[
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1275,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit rule outperformed by 13 EUR and 0.02 PAER; 12 residents switched to MetroMove.\",\n  \"lesson\": \"Align fleet allocation strictly with profit rule to maximize efficiency and prevent customer churn to competitors.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1105,
+      "completion": 78,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1512,
+    "waited_s": 0.0,
+    "seconds": 2.1,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,597 EUR with PAER 0.92, complying with the Managing Partner's instruction to maintain the profit-optimal split without shifting priority zones.\",\n  \"expected_risk\": \"MetroMove might increase fleet, triggering city cap and proportional cuts.\"\n}",
+    "tokens": {
+      "prompt": 1485,
+      "completion": 97,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1271,
+    "waited_s": 2.4,
+    "seconds": 0.6,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"MetroMove increased fleet to 571, causing the 153 EUR gap; counterfactual confirms plan matched profit rule exactly.\",\n  \"lesson\": \"Monitor competitor fleet changes closely to adjust expectations, as external shifts impact realized profit despite optimal planning.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1094,
+      "completion": 81,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1565,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,444 EUR while maintaining a safe PAER of 0.92, avoiding the protection rule trigger and ensuring stable customer retention.\",\n  \"expected_risk\": \"MetroMove may increase fleet further, potentially eroding market share or causing minor demand shifts in central zones.\"\n}",
+    "tokens": {
+      "prompt": 1525,
+      "completion": 101,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1274,
+    "waited_s": 55.7,
+    "seconds": 0.7,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"MetroMove increased fleet to 573, causing the 80 EUR gap; counterfactual confirms same outcome, so choice did not cause it.\",\n  \"lesson\": \"Monitor competitor fleet changes closely to adjust expectations; current strategy maintained high retention and profit despite minor external shifts.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1101,
+      "completion": 86,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1736,
+    "waited_s": 2.5,
+    "seconds": 0.7,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,364 EUR with 0.92 PAER, avoiding the protection rule trigger. Maintaining current fleet and allocation ensures stability against MetroMove's slight increase.\",\n  \"expected_risk\": \"MetroMove may increase fleet further, causing minor profit erosion.\"\n}",
+    "tokens": {
+      "prompt": 1666,
+      "completion": 98,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1295,
+    "waited_s": 0.0,
+    "seconds": 0.5,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"MetroMove increased fleet to 574, causing a 39 EUR loss versus expectation; no strategic error.\",\n  \"lesson\": \"Monitor competitor fleet changes closely to refine profit expectations and avoid misattributing market shifts to strategy.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1091,
+      "completion": 76,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1738,
+    "waited_s": 58.9,
+    "seconds": 1.5,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 1 maximizes profit at 30,325 EUR with PAER 0.92, safely above the 0.90 protection threshold. Maintaining the current fleet avoids the significant profit drop from the 15% discount triggered by exceeding 750 scooters.\",\n  \"expected_risk\": \"MetroMove fleet growth may slightly reduce realized profit, as seen in previous rounds, but no strategic error is expected.\"\n}",
+    "tokens": {
+      "prompt": 1661,
+      "completion": 126,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1328,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"assessment\": \"good\",\n  \"cause\": \"Profit matched the counterfactual profit rule exactly; the minor variance was due to MetroMove's fleet remaining static, not a strategic error.\",\n  \"lesson\": \"Maintain the 750 fleet size and 0% shift to maximize profit while keeping PAER safely above the 0.90 protection threshold.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1135,
+      "completion": 93,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1744,
+    "waited_s": 57.9,
+    "seconds": 0.9,
+    "raw": "{\n  \"total_fleet\": 800,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Option 6 maximizes expected profit at 32,504 EUR with safe PAER 0.93. Maintains 0% shift to avoid equity penalties and retains customer trust.\",\n  \"expected_risk\": \"Slight capacity mismatch (763 used of 800) but minimal impact on profit or retention.\"\n}",
+    "tokens": {
+      "prompt": 1672,
+      "completion": 105,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1303,
+    "waited_s": 0.0,
+    "seconds": 0.8,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"MetroMove increased fleet to 690, causing -2,447 EUR loss; 38 residents switched operators, reducing future demand.\",\n  \"lesson\": \"Monitor competitor fleet changes closely; maintain high PAER to retain riders despite competitive pressure.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1138,
+      "completion": 81,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1726,
+    "waited_s": 58.5,
+    "seconds": 1.4,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Maintain 750 fleet and 0% shift to maximize profit (26,259 EUR) while keeping PAER at 0.93, safely above the 0.90 protection threshold.\",\n  \"expected_risk\": \"MetroMove fleet increase may erode demand and profit in subsequent rounds.\"\n}",
+    "tokens": {
+      "prompt": 1664,
+      "completion": 101,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1296,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"MetroMove fleet increase to 729 reduced profit; 21 residents switched operators, lowering future demand.\",\n  \"lesson\": \"Monitor competitor fleet growth closely; adjust priority shifts to retain residents before they switch to MetroMove.\",\n  \"adjust_next\": \"more_priority\"\n}",
+    "tokens": {
+      "prompt": 1109,
+      "completion": 76,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1733,
+    "waited_s": 58.1,
+    "seconds": 0.9,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 20,\n  \"rationale\": \"Option 3 maximises profit among safe choices. PAER 1.12 avoids the 0.90 guardrail penalty. +20% shift retains riders in priority zones against MetroMove's aggressive 729 fleet expansion.\",\n  \"expected_risk\": \"MetroMove may increase fleet further, causing demand erosion in central zones.\"\n}",
+    "tokens": {
+      "prompt": 1669,
+      "completion": 106,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1348,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"MetroMove expansion to 750 scooters caused the profit shortfall, not strategy error.\",\n  \"lesson\": \"Maintain high priority shift to retain riders despite minor profit loss from competitor expansion.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1178,
+      "completion": 68,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1701,
+    "waited_s": 58.7,
+    "seconds": 0.9,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 20,\n  \"rationale\": \"Maximizes profit while maintaining high PAER to retain riders against MetroMove's aggressive expansion in the final round.\",\n  \"expected_risk\": \"MetroMove may further expand, causing minor profit loss, but rider retention is secured.\"\n}",
+    "tokens": {
+      "prompt": 1643,
+      "completion": 82,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1324,
+    "waited_s": 0.0,
+    "seconds": 0.6,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"Profit was 264 EUR lower than the profit rule, but customer retention was significantly better.\",\n  \"lesson\": \"Accept small profit dips to prevent customer churn, as lost riders permanently reduce future demand.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1144,
+      "completion": 70,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "FleetDecision",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1692,
+    "waited_s": 58.7,
+    "seconds": 0.8,
+    "raw": "{\n  \"total_fleet\": 750,\n  \"priority_shift_pct\": 0,\n  \"rationale\": \"Maximise profit in final round. Option 1 yields highest expected profit (27,411 EUR) with safe PAER (0.86) and minimal bad rides, avoiding unnecessary equity shifts.\",\n  \"expected_risk\": \"MetroMove expansion may reduce demand, but final round limits long-term impact.\"\n}",
+    "tokens": {
+      "prompt": 1635,
+      "completion": 100,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "Reflection",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1331,
+    "waited_s": 0.0,
+    "seconds": 1.8,
+    "raw": "{\n  \"assessment\": \"mixed\",\n  \"cause\": \"MetroMove fleet change and equity guardrail caused profit loss; plan reduced switching but increased bad rides.\",\n  \"lesson\": \"Accept guardrail costs and monitor competitor fleet shifts to refine profit expectations and minimize unnecessary bad rides.\",\n  \"adjust_next\": \"keep\"\n}",
+    "tokens": {
+      "prompt": 1159,
+      "completion": 72,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

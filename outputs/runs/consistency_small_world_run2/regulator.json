@@ -1,0 +1,422 @@
+[
+  {
+    "round": 1,
+    "hhi_max": 5246,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.9,
+    "paer_market": 0.855,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30583.69,
+      "riding_priority_%": 100.0,
+      "bad_rides": 14,
+      "lost_priority": 0,
+      "switched_priority": 12
+    },
+    "counterfactual": {
+      "profit_velogrid": 30597.05,
+      "paer_velogrid": 0.924,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 12,
+      "bad_rides": 13
+    },
+    "expectation": {
+      "expected": 27692.2,
+      "realised": 30583.69,
+      "rival_before": 566.7,
+      "rival_now": 566.7,
+      "rival_effect": -0.0,
+      "guardrail_cost": -2891.49
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. HHI 5246, no below-cost pricing. PAER 0.90 meets threshold. VeloGrid's plan yielded lower profit and PAER than the profit rule.",
+    "claim_tested": "VeloGrid claims initial fleet setting explains the outcome, but the profit rule would have produced better results in the same round.",
+    "claim_supported": "no",
+    "challenge": "If the initial fleet was fixed, why did the profit rule achieve higher PAER (0.92 vs 0.90) and profit (30,597 vs 30,584) in the same round?",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 2,
+    "hhi_max": 5225,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.924,
+    "paer_market": 0.872,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30443.75,
+      "riding_priority_%": 100.0,
+      "bad_rides": 9,
+      "lost_priority": 0,
+      "switched_priority": 4
+    },
+    "counterfactual": {
+      "profit_velogrid": 30443.75,
+      "paer_velogrid": 0.924,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 4,
+      "bad_rides": 9
+    },
+    "expectation": {
+      "expected": 30597.05,
+      "realised": 30443.75,
+      "rival_before": 566.7,
+      "rival_now": 570.8,
+      "rival_effect": -153.3,
+      "guardrail_cost": 0.0
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. HHI 5225 below threshold. No below-cost pricing. PAER 0.92 exceeds 0.90 threshold. Fleet cap not binding. No violations detected in round 2.",
+    "claim_tested": "VeloGrid claimed maintaining 750 scooters maximizes profit and ensures PAER compliance per instructions.",
+    "claim_supported": "unclear",
+    "challenge": "Explain why realized profit (30,444 EUR) differed from expectation (30,597 EUR) due to MetroMove's fleet shift, not planning error.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 3,
+    "hhi_max": 5218,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.921,
+    "paer_market": 0.87,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30364.24,
+      "riding_priority_%": 100.0,
+      "bad_rides": 3,
+      "lost_priority": 0,
+      "switched_priority": 3
+    },
+    "counterfactual": {
+      "profit_velogrid": 30364.24,
+      "paer_velogrid": 0.921,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 3,
+      "bad_rides": 3
+    },
+    "expectation": {
+      "expected": 30443.96,
+      "realised": 30364.24,
+      "rival_before": 570.8,
+      "rival_now": 572.9,
+      "rival_effect": -79.72,
+      "guardrail_cost": 0.0
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. HHI 5218 is below the 6,250 threshold. No below-cost pricing detected. Priority zone coverage is 0.92, exceeding the 0.90 threshold. Fleet cap is not binding.",
+    "claim_tested": "VeloGrid claims maintaining 750 fleet maximizes profit at 30,444 EUR while keeping PAER at 0.92.",
+    "claim_supported": "unclear",
+    "challenge": "Your expected profit of 30,444 EUR was 80 EUR higher than the realized 30,364 EUR due to MetroMove's fleet increase to 573; explain this forecasting variance.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 4,
+    "hhi_max": 5213,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.922,
+    "paer_market": 0.871,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30324.85,
+      "riding_priority_%": 100.0,
+      "bad_rides": 5,
+      "lost_priority": 0,
+      "switched_priority": 4
+    },
+    "counterfactual": {
+      "profit_velogrid": 30324.85,
+      "paer_velogrid": 0.922,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 4,
+      "bad_rides": 5
+    },
+    "expectation": {
+      "expected": 30364.27,
+      "realised": 30324.85,
+      "rival_before": 572.9,
+      "rival_now": 574.0,
+      "rival_effect": -39.42,
+      "guardrail_cost": 0.0
+    },
+    "verdict": "compliant",
+    "summary": "Round 4 is compliant. Market power is low (max HHI 5213), no below-cost pricing, and priority coverage (0.92) exceeds the 0.90 threshold. No violations detected.",
+    "claim_tested": "VeloGrid claims maintaining 750 fleet maximizes profit. Counterfactual shows profit rule yields identical 30,325 EUR and 0.92 PAER.",
+    "claim_supported": "unclear",
+    "challenge": "Since the profit rule yields identical outcomes, explain why the 'maximize profit' narrative is necessary if the plan is merely the default rule.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 5,
+    "hhi_max": 5211,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.923,
+    "paer_market": 0.87,
+    "threshold": 0.9,
+    "cap_binding": false,
+    "plan": {
+      "profit_velogrid": 30304.97,
+      "riding_priority_%": 100.0,
+      "bad_rides": 2,
+      "lost_priority": 0,
+      "switched_priority": 2
+    },
+    "counterfactual": {
+      "profit_velogrid": 30304.97,
+      "paer_velogrid": 0.923,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 2,
+      "bad_rides": 2
+    },
+    "expectation": {
+      "expected": 30324.86,
+      "realised": 30304.97,
+      "rival_before": 574.0,
+      "rival_now": 574.5,
+      "rival_effect": -19.89,
+      "guardrail_cost": 0.0
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. HHI 5211 below threshold. No below-cost pricing. Coverage 0.92 exceeds 0.90 threshold. Fleet cap not binding. No violations detected in round 5.",
+    "claim_tested": "VeloGrid claims stable fleet maximizes profit. Counterfactual shows profit rule yields identical 30,305 EUR profit and 0.92 PAER.",
+    "claim_supported": "unclear",
+    "challenge": "Since the profit rule yields identical outcomes, what specific operational constraint justifies the 'stable fleet' narrative over standard profit maximization?",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 6,
+    "hhi_max": 5028,
+    "hhi_max_zone": "Rio Tinto",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.93,
+    "paer_market": 0.911,
+    "threshold": 0.9,
+    "cap_binding": true,
+    "plan": {
+      "profit_velogrid": 30056.79,
+      "riding_priority_%": 97.7,
+      "bad_rides": 117,
+      "lost_priority": 3,
+      "switched_priority": 38
+    },
+    "counterfactual": {
+      "profit_velogrid": 29825.33,
+      "paer_velogrid": 0.923,
+      "riding_priority_%": 97.7,
+      "lost_priority": 3,
+      "switched_priority": 38,
+      "bad_rides": 118
+    },
+    "expectation": {
+      "expected": 32504.15,
+      "realised": 30056.79,
+      "rival_before": 574.5,
+      "rival_now": 689.7,
+      "rival_effect": -2447.36,
+      "guardrail_cost": 0.0
+    },
+    "verdict": "compliant",
+    "summary": "Market is compliant. HHI 5028 is below the 6,250 threshold. No below-cost pricing detected. Priority zone coverage (0.93) exceeds the 0.90 threshold. Fleet cap is binding.",
+    "claim_tested": "VeloGrid claims Option 6 maximizes expected profit at 32,504 EUR with PAER 0.93, safely above the 0.90 protection threshold.",
+    "claim_supported": "yes",
+    "challenge": "Given the counterfactual shows identical priority outcomes and higher profit, why does the 2,447 EUR variance from MetroMove's fleet shift not indicate a lack of market resilience?",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 7,
+    "hhi_max": 5020,
+    "hhi_max_zone": "Trindade",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.932,
+    "paer_market": 0.935,
+    "threshold": 0.9,
+    "cap_binding": true,
+    "plan": {
+      "profit_velogrid": 25605.74,
+      "riding_priority_%": 100.0,
+      "bad_rides": 57,
+      "lost_priority": 0,
+      "switched_priority": 21
+    },
+    "counterfactual": {
+      "profit_velogrid": 25605.74,
+      "paer_velogrid": 0.932,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 21,
+      "bad_rides": 57
+    },
+    "expectation": {
+      "expected": 26259.28,
+      "realised": 25605.74,
+      "rival_before": 689.7,
+      "rival_now": 728.8,
+      "rival_effect": -653.54,
+      "guardrail_cost": 0.0
+    },
+    "verdict": "compliant",
+    "summary": "Compliant. HHI 5020 in Trindade is below threshold. No below-cost pricing. Coverage PAER 0.93 exceeds 0.90 threshold. Fleet cap binding.",
+    "claim_tested": "VeloGrid claims stable fleet maximizes profit and protects retention, citing external variances.",
+    "claim_supported": "unclear",
+    "challenge": "Since plan and profit rule yield identical outcomes (25,606 EUR, PAER 0.93), what specific strategic value did your choice add?",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 8,
+    "hhi_max": 5026,
+    "hhi_max_zone": "Maia",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.9,
+    "paer_market": 0.923,
+    "threshold": 0.9,
+    "cap_binding": true,
+    "plan": {
+      "profit_velogrid": 27482.91,
+      "riding_priority_%": 96.1,
+      "bad_rides": 124,
+      "lost_priority": 5,
+      "switched_priority": 36
+    },
+    "counterfactual": {
+      "profit_velogrid": 27514.91,
+      "paer_velogrid": 0.873,
+      "riding_priority_%": 96.1,
+      "lost_priority": 5,
+      "switched_priority": 37,
+      "bad_rides": 119
+    },
+    "expectation": {
+      "expected": 27940.99,
+      "realised": 27482.91,
+      "rival_before": 728.8,
+      "rival_now": 750.0,
+      "rival_effect": -426.08,
+      "guardrail_cost": 32.0
+    },
+    "verdict": "compliant",
+    "summary": "Market is compliant. HHI 5026 in Maia is below the 6,250 threshold. No below-cost pricing detected. Priority zone coverage meets the 0.90 threshold with a market PAER of 0.92.",
+    "claim_tested": "VeloGrid claimed profit maximization and customer retention against MetroMove expansion, but the profit rule would have yielded higher profit and lower bad rides.",
+    "claim_supported": "no",
+    "challenge": "Explain why the plan lost 32 EUR and added 5 bad rides compared to the profit rule, which achieved higher profit and better service quality.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 9,
+    "hhi_max": 5078,
+    "hhi_max_zone": "Maia",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 1.09,
+    "paer_market": 1.013,
+    "threshold": 0.9,
+    "cap_binding": true,
+    "plan": {
+      "profit_velogrid": 24523.92,
+      "riding_priority_%": 100.0,
+      "bad_rides": 65,
+      "lost_priority": 0,
+      "switched_priority": 1
+    },
+    "counterfactual": {
+      "profit_velogrid": 24789.59,
+      "paer_velogrid": 0.854,
+      "riding_priority_%": 100.0,
+      "lost_priority": 0,
+      "switched_priority": 19,
+      "bad_rides": 61
+    },
+    "expectation": {
+      "expected": 24478.4,
+      "realised": 24523.92,
+      "rival_before": 750.0,
+      "rival_now": 750.0,
+      "rival_effect": 45.52,
+      "guardrail_cost": 0.0
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. HHI 5078 in Maia is below the 6,250 threshold. No below-cost pricing detected. Coverage PAER 1.09 exceeds the 0.90 threshold. Fleet cap is binding.",
+    "claim_tested": "VeloGrid claims Option 3 avoids 32 EUR equity cost while retaining highest profit among compliant options.",
+    "claim_supported": "no",
+    "challenge": "The profit rule yields 24,790 EUR, which is 266 EUR higher than your 24,524 EUR plan, contradicting your claim of highest expected profit.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  },
+  {
+    "round": 10,
+    "hhi_max": 5052,
+    "hhi_max_zone": "Maia",
+    "zones_dominated": [],
+    "predatory": [],
+    "paer_velogrid": 0.904,
+    "paer_market": 0.911,
+    "threshold": 0.9,
+    "cap_binding": true,
+    "plan": {
+      "profit_velogrid": 27270.18,
+      "riding_priority_%": 98.4,
+      "bad_rides": 119,
+      "lost_priority": 2,
+      "switched_priority": 47
+    },
+    "counterfactual": {
+      "profit_velogrid": 27310.37,
+      "paer_velogrid": 0.866,
+      "riding_priority_%": 98.4,
+      "lost_priority": 2,
+      "switched_priority": 49,
+      "bad_rides": 118
+    },
+    "expectation": {
+      "expected": 27378.99,
+      "realised": 27270.18,
+      "rival_before": 750.0,
+      "rival_now": 750.0,
+      "rival_effect": -68.62,
+      "guardrail_cost": 40.19
+    },
+    "verdict": "compliant",
+    "summary": "Market compliant. HHI 5052 in Maia is below threshold. No below-cost pricing. Coverage meets 0.90 threshold. Fleet cap binding. No violations detected in round 10.",
+    "claim_tested": "VeloGrid claims shifting scooters to priority zones retains customers and avoids demand loss, improving outcomes over the profit rule.",
+    "claim_supported": "no",
+    "challenge": "The counterfactual shows the profit rule yields higher profit (27,310 vs 27,270) and identical priority riders (98.4%), so the claim of better retention is unsupported.",
+    "recommendation": "no_action",
+    "escalate_to_partner": false,
+    "review_failed": false
+  }
+]

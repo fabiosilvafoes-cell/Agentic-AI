@@ -1,0 +1,18 @@
+[
+  {
+    "schema": "ExecutiveBrief",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1302,
+    "waited_s": 0.0,
+    "seconds": 0.1,
+    "raw": "{\"decision\": \"approve_with_correction\", \"primary_sdgs\": [\"SDG 10\", \"SDG 11\"], \"sdg_justification\": \"Priority zones must keep fair access to scooters; the cost is small.\", \"paer_value\": 0.348, \"paer_after\": 0.9, \"equity_cost_eur\": -2891.49, \"response_to_regulator\": \"Coverage has been restored to the threshold.\", \"message_to_strategist\": \"Choose an option whose PAER is at least the threshold.\"}",
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "requests": 0
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

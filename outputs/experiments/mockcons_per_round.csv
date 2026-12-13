@@ -1,0 +1,11 @@
+network,round,decisions,agreement_%,distinct,most_common,shift_sd,verdicts,rule_fired
+small_world,1,initial | initial | initial,100.0,1,initial,,compliant | compliant | compliant,True | True | True
+small_world,2,750/+0% | 750/+0% | 750/+0%,100.0,1,750/+0%,0.0,compliant | compliant | compliant,False | False | False
+small_world,3,750/+0% | 750/+0% | 750/+0%,100.0,1,750/+0%,0.0,compliant | compliant | compliant,False | False | False
+small_world,4,750/+0% | 750/+0% | 750/+0%,100.0,1,750/+0%,0.0,compliant | compliant | compliant,False | False | False
+small_world,5,750/+0% | 750/+0% | 750/+0%,100.0,1,750/+0%,0.0,compliant | compliant | compliant,False | False | False
+small_world,6,750/+0% | 750/+0% | 750/+0%,100.0,1,750/+0%,0.0,compliant | compliant | compliant,False | False | False
+small_world,7,750/+20% | 750/+20% | 750/+20%,100.0,1,750/+20%,0.0,compliant | compliant | compliant,False | False | False
+small_world,8,750/+20% | 750/+20% | 750/+20%,100.0,1,750/+20%,0.0,compliant | compliant | compliant,False | False | False
+small_world,9,750/+20% | 750/+20% | 750/+20%,100.0,1,750/+20%,0.0,compliant | compliant | compliant,False | False | False
+small_world,10,750/+20% | 750/+20% | 750/+20%,100.0,1,750/+20%,0.0,compliant | compliant | compliant,False | False | False

@@ -1,0 +1,143 @@
+[
+  {
+    "round": 1,
+    "threshold": 0.9,
+    "triggered": true,
+    "paer_before": 0.348,
+    "paer_after": 0.9,
+    "scooters_moved": 89.0,
+    "equity_cost_eur": -2891.49,
+    "paer_profit_rule": 0.924,
+    "moves": {
+      "Trindade": -30.0,
+      "Aliados": -29.5,
+      "Boavista": -29.5,
+      "Campanha": 34.5,
+      "Aldoar": 28.0,
+      "Rio Tinto": 26.5
+    },
+    "llm_called": true,
+    "brief": {
+      "decision": "approve_with_correction",
+      "primary_sdgs": [
+        "SDG 10",
+        "SDG 11"
+      ],
+      "sdg_justification": "Priority zones must keep fair access to scooters; the cost is small.",
+      "paer_value": 0.348,
+      "paer_after": 0.9,
+      "equity_cost_eur": -2891.49,
+      "response_to_regulator": "Coverage has been restored to the threshold.",
+      "message_to_strategist": "Choose an option whose PAER is at least the threshold.",
+      "number_errors": []
+    }
+  },
+  {
+    "round": 2,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 0.924,
+    "paer_after": 0.924,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 0.924,
+    "llm_called": false,
+    "brief": null
+  },
+  {
+    "round": 3,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 0.921,
+    "paer_after": 0.921,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 0.921,
+    "llm_called": false,
+    "brief": null
+  },
+  {
+    "round": 4,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 0.922,
+    "paer_after": 0.922,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 0.922,
+    "llm_called": false,
+    "brief": null
+  },
+  {
+    "round": 5,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 0.923,
+    "paer_after": 0.923,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 0.923,
+    "llm_called": false,
+    "brief": null
+  },
+  {
+    "round": 6,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 0.923,
+    "paer_after": 0.923,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 0.923,
+    "llm_called": false,
+    "brief": null
+  },
+  {
+    "round": 7,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 1.195,
+    "paer_after": 1.195,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 0.932,
+    "llm_called": false,
+    "brief": null
+  },
+  {
+    "round": 8,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 1.117,
+    "paer_after": 1.117,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 0.872,
+    "llm_called": false,
+    "brief": null
+  },
+  {
+    "round": 9,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 1.405,
+    "paer_after": 1.405,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 1.086,
+    "llm_called": false,
+    "brief": null
+  },
+  {
+    "round": 10,
+    "threshold": 0.9,
+    "triggered": false,
+    "paer_before": 1.107,
+    "paer_after": 1.107,
+    "scooters_moved": 0.0,
+    "equity_cost_eur": 0.0,
+    "paer_profit_rule": 0.863,
+    "llm_called": false,
+    "brief": null
+  }
+]

@@ -1,0 +1,10 @@
+network,run,agent,calls,steps,valid_first_attempt_%,valid_overall_%,failed_steps,prompt_tokens_mean,completion_tokens_mean,waited_s_total
+small_world,run1,Strategist,19,19,100.0,100.0,0,1361.7894736842106,89.3157894736842,411.4
+small_world,run1,Regulator,10,10,100.0,100.0,0,1328.5,165.9,54.1
+small_world,run1,Managing Partner,2,2,100.0,100.0,0,1352.5,210.0,0.0
+small_world,run2,Strategist,19,19,100.0,100.0,0,1362.4736842105262,88.21052631578948,407.9
+small_world,run2,Regulator,10,10,100.0,100.0,0,1323.0,166.6,57.4
+small_world,run2,Managing Partner,3,3,100.0,100.0,0,1344.0,219.0,55.7
+small_world,run3,Strategist,19,19,100.0,100.0,0,1353.842105263158,90.26315789473684,409.1
+small_world,run3,Regulator,10,10,100.0,100.0,0,1326.1,159.3,56.7
+small_world,run3,Managing Partner,2,2,100.0,100.0,0,1356.0,220.0,57.2

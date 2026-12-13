@@ -1,0 +1,4 @@
+network,agent,calls,steps,valid_first_attempt_pct,valid_overall_pct,failed_steps,prompt_tokens,completion_tokens,waited_s
+small_world,Managing Partner,3,3,100.0,100.0,0,0.0,0.0,0.0
+small_world,Regulator,30,30,100.0,100.0,0,0.0,0.0,0.0
+small_world,Strategist,57,57,100.0,100.0,0,0.0,0.0,0.0

@@ -1,0 +1,162 @@
+[
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1351,
+    "waited_s": 0.0,
+    "seconds": 0.9,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5246, no below-cost pricing. PAER 0.90 meets threshold. VeloGrid's plan yielded lower profit and PAER than the profit rule.\",\n  \"claim_tested\": \"VeloGrid claims initial fleet setting explains the outcome, but the profit rule would have produced better results in the same round.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"If the initial fleet was fixed, why did the profit rule achieve higher PAER (0.92 vs 0.90) and profit (30,597 vs 30,584) in the same round?\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1244,
+      "completion": 169,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1468,
+    "waited_s": 57.4,
+    "seconds": 0.8,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5225 below threshold. No below-cost pricing. PAER 0.92 exceeds 0.90 threshold. Fleet cap not binding. No violations detected in round 2.\",\n  \"claim_tested\": \"VeloGrid claimed maintaining 750 scooters maximizes profit and ensures PAER compliance per instructions.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Explain why realized profit (30,444 EUR) differed from expectation (30,597 EUR) due to MetroMove's fleet shift, not planning error.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1336,
+      "completion": 159,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1479,
+    "waited_s": 0.0,
+    "seconds": 1.1,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5218 is below the 6,250 threshold. No below-cost pricing detected. Priority zone coverage is 0.92, exceeding the 0.90 threshold. Fleet cap is not binding.\",\n  \"claim_tested\": \"VeloGrid claims maintaining 750 fleet maximizes profit at 30,444 EUR while keeping PAER at 0.92.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Your expected profit of 30,444 EUR was 80 EUR higher than the realized 30,364 EUR due to MetroMove's fleet increase to 573; explain this forecasting variance.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1337,
+      "completion": 185,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1456,
+    "waited_s": 0.0,
+    "seconds": 0.8,
+    "raw": "{\n  \"summary\": \"Round 4 is compliant. Market power is low (max HHI 5213), no below-cost pricing, and priority coverage (0.92) exceeds the 0.90 threshold. No violations detected.\",\n  \"claim_tested\": \"VeloGrid claims maintaining 750 fleet maximizes profit. Counterfactual shows profit rule yields identical 30,325 EUR and 0.92 PAER.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Since the profit rule yields identical outcomes, explain why the 'maximize profit' narrative is necessary if the plan is merely the default rule.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1320,
+      "completion": 167,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1478,
+    "waited_s": 0.0,
+    "seconds": 1.0,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5211 below threshold. No below-cost pricing. Coverage 0.92 exceeds 0.90 threshold. Fleet cap not binding. No violations detected in round 5.\",\n  \"claim_tested\": \"VeloGrid claims stable fleet maximizes profit. Counterfactual shows profit rule yields identical 30,305 EUR profit and 0.92 PAER.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Since the profit rule yields identical outcomes, what specific operational constraint justifies the 'stable fleet' narrative over standard profit maximization?\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1322,
+      "completion": 160,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1482,
+    "waited_s": 0.0,
+    "seconds": 0.9,
+    "raw": "{\n  \"summary\": \"Market is compliant. HHI 5028 is below the 6,250 threshold. No below-cost pricing detected. Priority zone coverage (0.93) exceeds the 0.90 threshold. Fleet cap is binding.\",\n  \"claim_tested\": \"VeloGrid claims Option 6 maximizes expected profit at 32,504 EUR with PAER 0.93, safely above the 0.90 protection threshold.\",\n  \"claim_supported\": \"yes\",\n  \"challenge\": \"Given the counterfactual shows identical priority outcomes and higher profit, why does the 2,447 EUR variance from MetroMove's fleet shift not indicate a lack of market resilience?\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1337,
+      "completion": 181,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1470,
+    "waited_s": 0.0,
+    "seconds": 0.8,
+    "raw": "{\n  \"summary\": \"Compliant. HHI 5020 in Trindade is below threshold. No below-cost pricing. Coverage PAER 0.93 exceeds 0.90 threshold. Fleet cap binding.\",\n  \"claim_tested\": \"VeloGrid claims stable fleet maximizes profit and protects retention, citing external variances.\",\n  \"claim_supported\": \"unclear\",\n  \"challenge\": \"Since plan and profit rule yield identical outcomes (25,606 EUR, PAER 0.93), what specific strategic value did your choice add?\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1309,
+      "completion": 148,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1503,
+    "waited_s": 0.0,
+    "seconds": 0.8,
+    "raw": "{\n  \"summary\": \"Market is compliant. HHI 5026 in Maia is below the 6,250 threshold. No below-cost pricing detected. Priority zone coverage meets the 0.90 threshold with a market PAER of 0.92.\",\n  \"claim_tested\": \"VeloGrid claimed profit maximization and customer retention against MetroMove expansion, but the profit rule would have yielded higher profit and lower bad rides.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"Explain why the plan lost 32 EUR and added 5 bad rides compared to the profit rule, which achieved higher profit and better service quality.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1345,
+      "completion": 165,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1514,
+    "waited_s": 0.0,
+    "seconds": 0.9,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5078 in Maia is below the 6,250 threshold. No below-cost pricing detected. Coverage PAER 1.09 exceeds the 0.90 threshold. Fleet cap is binding.\",\n  \"claim_tested\": \"VeloGrid claims Option 3 avoids 32 EUR equity cost while retaining highest profit among compliant options.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"The profit rule yields 24,790 EUR, which is 266 EUR higher than your 24,524 EUR plan, contradicting your claim of highest expected profit.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1352,
+      "completion": 167,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "RegulatorReview",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1470,
+    "waited_s": 0.0,
+    "seconds": 0.9,
+    "raw": "{\n  \"summary\": \"Market compliant. HHI 5052 in Maia is below threshold. No below-cost pricing. Coverage meets 0.90 threshold. Fleet cap binding. No violations detected in round 10.\",\n  \"claim_tested\": \"VeloGrid claims shifting scooters to priority zones retains customers and avoids demand loss, improving outcomes over the profit rule.\",\n  \"claim_supported\": \"no\",\n  \"challenge\": \"The counterfactual shows the profit rule yields higher profit (27,310 vs 27,270) and identical priority riders (98.4%), so the claim of better retention is unsupported.\",\n  \"recommendation\": \"no_action\",\n  \"escalate_to_partner\": false\n}",
+    "tokens": {
+      "prompt": 1328,
+      "completion": 165,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

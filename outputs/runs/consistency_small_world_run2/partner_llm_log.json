@@ -1,0 +1,50 @@
+[
+  {
+    "schema": "ExecutiveBrief",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1302,
+    "waited_s": 55.7,
+    "seconds": 1.2,
+    "raw": "{\n  \"decision\": \"approve_with_correction\",\n  \"primary_sdgs\": [\n    \"SDG 10\",\n    \"SDG 11\"\n  ],\n  \"sdg_justification\": \"Correction restores PAER to 0.90, meeting SDG 10/11.2. Equity cost is negative (-2891.49 EUR), meaning the correction increased profit. This aligns equity with profitability, making the cost acceptable and beneficial.\",\n  \"paer_value\": 0.348,\n  \"paer_after\": 0.9,\n  \"equity_cost_eur\": -2891.49,\n  \"response_to_regulator\": \"No regulator review received; plan approved with automatic equity correction to ensure SDG compliance and profitability.\",\n  \"message_to_strategist\": \"Maintain total_fleet. Set priority_shift_pct to 0. Do not cut priority zones; the profit-optimal split already complies with PAER thresholds.\"\n}",
+    "tokens": {
+      "prompt": 1352,
+      "completion": 225,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "ExecutiveBrief",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1299,
+    "waited_s": 0.0,
+    "seconds": 0.9,
+    "raw": "{\n  \"decision\": \"approve_with_correction\",\n  \"primary_sdgs\": [\n    \"SDG 10\",\n    \"SDG 11\"\n  ],\n  \"sdg_justification\": \"Correction ensures PAER meets the 0.90 threshold, fulfilling SDG 10 equity commitments. The 32.00 EUR cost is acceptable to maintain accessibility in priority zones against competitor expansion.\",\n  \"paer_value\": 0.873,\n  \"paer_after\": 0.9,\n  \"equity_cost_eur\": 32.0,\n  \"response_to_regulator\": \"No regulator review was submitted; the plan complies with SDG equity thresholds after automatic correction.\",\n  \"message_to_strategist\": \"Increase priority_shift_pct to ensure PAER exceeds 0.90 natively, avoiding the 32 EUR equity cost and meeting SDG 10 requirements directly.\"\n}",
+    "tokens": {
+      "prompt": 1341,
+      "completion": 210,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  },
+  {
+    "schema": "ExecutiveBrief",
+    "backend": "crewai",
+    "attempt": 1,
+    "input_tokens_est": 1292,
+    "waited_s": 0.0,
+    "seconds": 1.0,
+    "raw": "{\n  \"decision\": \"approve_with_correction\",\n  \"primary_sdgs\": [\n    \"SDG 10\",\n    \"SDG 11\"\n  ],\n  \"sdg_justification\": \"Correction ensures PAER meets the 0.90 threshold, fulfilling SDG 10 and 11.2 equity commitments. The 40.19 EUR cost is an acceptable investment in social inclusion and regulatory compliance.\",\n  \"paer_value\": 0.866,\n  \"paer_after\": 0.904,\n  \"equity_cost_eur\": 40.19,\n  \"response_to_regulator\": \"No regulator review was issued; the plan is approved with mandatory equity corrections to meet SDG standards.\",\n  \"message_to_strategist\": \"Increase priority_shift_pct to 1.0% next month. The profit-optimal 0% shift fails the PAER threshold, so a positive shift is required to avoid correction costs.\"\n}",
+    "tokens": {
+      "prompt": 1339,
+      "completion": 222,
+      "requests": 1
+    },
+    "parsed_by": "crewai",
+    "valid": true
+  }
+]

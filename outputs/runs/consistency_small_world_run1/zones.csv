@@ -1,0 +1,101 @@
+network,seed,velogrid,agent_info,llm_backend,cut_fraction,shock_round,paer_threshold,cap_rule,regulator,partner,round,zone,priority,demand_a,q1,q2,market_price,profit1,profit2,consumer_surplus,hhi,dominance,predatory,residents,riders_velogrid,riders_metromove,not_riding,avg_wait_min,bad_rides,switched,dropped,rejoined
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Trindade,False,175.0,99.17,80.0,85.42,4999.65,3233.32,8025.47,5057,False,False,63,42,21,0,3.8,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Aliados,False,170.0,96.33,76.67,83.5,4672.01,2951.72,7482.25,5065,False,False,61,37,24,0,4.1,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Boavista,False,160.0,89.67,70.0,80.17,4049.94,2461.66,6373.63,5076,False,False,57,40,17,0,4.0,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Asprela,False,150.0,81.67,63.33,77.5,3470.97,2058.27,5256.25,5080,False,False,54,26,28,0,4.5,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Campanha,True,145.0,73.67,60.0,78.17,3179.94,1990.0,4466.92,5052,False,False,52,21,31,0,4.6,7,7,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Matosinhos,False,140.0,75.0,56.67,74.17,2937.37,1652.82,4334.25,5097,False,False,50,26,24,0,4.8,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Bonfim,False,130.0,68.33,50.0,70.83,2448.61,1291.66,3500.5,5120,False,False,46,27,19,0,5.0,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Maia,False,115.0,58.33,40.0,65.83,1798.61,833.33,2417.2,5174,False,False,41,27,14,0,5.3,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Aldoar,True,110.0,55.5,36.67,63.92,1604.78,693.63,2123.83,5209,False,False,39,16,23,0,5.4,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,1,Rio Tinto,True,105.0,52.33,33.33,62.17,1421.81,572.21,1834.41,5246,False,False,37,19,18,0,5.9,3,4,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Trindade,False,175.0,98.33,80.21,85.73,4988.37,3266.81,7969.13,5052,False,False,63,42,21,0,3.9,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Aliados,False,170.0,95.0,76.75,84.12,4666.78,3002.9,7374.52,5056,False,False,61,36,25,0,3.9,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Boavista,False,160.0,88.33,70.08,80.79,4044.93,2508.39,6273.43,5066,False,False,57,40,17,0,3.9,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Asprela,False,150.0,81.67,63.75,77.29,3453.91,2058.53,5286.74,5076,False,False,54,26,28,0,4.2,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Campanha,True,145.0,78.33,61.58,75.04,3136.6,1850.06,4893.7,5072,False,False,52,22,30,0,4.0,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Matosinhos,False,140.0,75.0,57.09,73.96,2921.8,1653.08,4361.94,5092,False,False,50,27,23,0,4.7,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Bonfim,False,130.0,68.33,50.42,70.62,2434.38,1291.92,3525.39,5114,False,False,46,26,20,0,5.2,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Maia,False,115.0,58.33,40.42,65.62,1786.46,833.59,2437.89,5164,False,False,41,25,16,0,5.3,2,2,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Aldoar,True,110.0,55.0,36.96,64.02,1596.09,703.01,2114.16,5192,False,False,39,18,21,0,5.3,2,2,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,2,Rio Tinto,True,105.0,51.67,33.58,62.38,1414.43,583.48,1816.89,5225,False,False,37,20,17,0,4.8,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Trindade,False,175.0,98.44,80.52,85.52,4973.15,3262.77,8006.67,5050,False,False,63,42,21,0,4.0,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Aliados,False,170.0,95.17,77.13,83.85,4649.22,2996.66,7421.82,5055,False,False,61,36,25,0,3.8,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Boavista,False,160.0,88.5,70.46,80.52,4028.6,2502.73,6317.07,5064,False,False,57,40,17,0,3.9,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Asprela,False,150.0,81.67,63.96,77.19,3445.38,2058.62,5302.02,5074,False,False,54,26,28,0,4.5,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Campanha,True,145.0,77.75,61.21,75.52,3150.5,1868.13,4827.47,5071,False,False,52,23,29,0,4.4,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Matosinhos,False,140.0,75.0,57.29,73.85,2914.01,1653.13,4375.16,5090,False,False,50,27,23,0,4.7,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Bonfim,False,130.0,68.33,50.62,70.52,2427.26,1291.99,3537.28,5111,False,False,46,26,20,0,4.9,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Maia,False,115.0,58.33,40.62,65.52,1780.38,833.66,2447.78,5160,False,False,41,25,16,0,5.3,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Aldoar,True,110.0,55.06,37.23,63.85,1588.75,701.94,2129.36,5187,False,False,39,19,20,0,4.9,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,3,Rio Tinto,True,105.0,51.75,33.87,62.19,1406.99,582.21,1832.7,5218,False,False,37,21,16,0,5.0,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Trindade,False,175.0,98.39,80.65,85.48,4966.67,3264.89,8013.83,5049,False,False,63,42,21,0,4.0,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Aliados,False,170.0,95.08,77.27,83.82,4642.2,2999.9,7426.13,5053,False,False,61,36,25,0,3.9,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Boavista,False,160.0,88.42,70.6,80.49,4022.04,2505.71,6321.84,5063,False,False,57,39,18,0,4.1,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Asprela,False,150.0,81.67,64.06,77.14,3441.1,2058.65,5309.31,5073,False,False,54,26,28,0,4.4,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Campanha,True,145.0,78.04,61.17,75.4,3152.56,1859.21,4844.86,5073,False,False,52,22,30,0,4.2,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Matosinhos,False,140.0,75.0,57.4,73.8,2910.12,1653.14,4382.44,5088,False,False,50,27,23,0,4.7,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Bonfim,False,130.0,68.33,50.73,70.47,2423.7,1292.01,3543.82,5109,False,False,46,26,20,0,4.8,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Maia,False,115.0,58.33,40.73,65.47,1777.35,833.67,2453.22,5158,False,False,41,25,16,0,4.9,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Aldoar,True,110.0,55.03,37.35,63.81,1585.42,702.54,2133.52,5183,False,False,39,21,18,0,4.7,2,2,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,4,Rio Tinto,True,105.0,51.71,34.0,62.15,1403.69,582.95,1836.55,5213,False,False,37,22,15,0,5.0,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Trindade,False,175.0,98.37,80.73,85.45,4962.81,3265.43,8019.2,5049,False,False,63,42,21,0,3.7,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Aliados,False,170.0,95.06,77.37,83.79,4637.73,3000.72,7433.03,5053,False,False,61,36,25,0,4.1,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Boavista,False,160.0,88.4,70.7,80.45,4017.87,2506.46,6328.2,5062,False,False,57,39,18,0,3.8,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Asprela,False,150.0,81.67,64.11,77.11,3438.96,2058.66,5312.95,5073,False,False,54,26,28,0,4.4,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Campanha,True,145.0,78.11,61.07,75.41,3156.32,1857.0,4842.77,5075,False,False,52,23,29,0,4.1,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Matosinhos,False,140.0,75.0,57.45,73.78,2908.18,1653.14,4385.75,5088,False,False,50,27,23,0,4.7,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Bonfim,False,130.0,68.33,50.78,70.44,2421.92,1292.01,3546.8,5109,False,False,46,26,20,0,4.7,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Maia,False,115.0,58.33,40.78,65.44,1775.83,833.68,2455.7,5157,False,False,41,25,16,0,5.2,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Aldoar,True,110.0,55.02,37.42,63.78,1583.56,702.69,2136.29,5181,False,False,39,21,18,0,4.6,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,5,Rio Tinto,True,105.0,51.7,34.07,62.11,1401.79,583.14,1839.12,5211,False,False,37,21,16,0,4.6,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Trindade,False,161.11,78.89,73.05,99.03,5051.02,5627.41,5771.44,5007,False,False,63,30,28,5,4.6,21,21,5,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Aliados,False,164.43,76.26,70.4,96.67,4702.95,5256.8,5377.29,5008,False,False,61,25,34,2,4.9,17,22,2,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Boavista,False,157.19,70.98,65.12,91.95,4042.3,4555.15,4630.8,5009,False,False,57,18,38,1,4.9,19,26,1,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Asprela,False,150.0,65.67,59.89,87.22,3429.36,3905.95,3941.33,5011,False,False,54,28,26,0,5.1,10,16,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Campanha,True,139.42,62.91,57.41,84.84,3135.6,3607.42,3619.23,5010,False,False,52,30,20,2,5.0,20,28,2,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Matosinhos,False,140.0,60.39,54.61,82.5,2868.54,3303.88,3306.25,5013,False,False,50,20,30,0,5.6,11,13,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Bonfim,False,130.0,55.11,49.33,77.78,2357.61,2751.6,2726.93,5015,False,False,46,25,21,0,5.3,5,5,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Maia,False,115.0,47.2,41.41,70.7,1684.66,2016.66,1962.93,5021,False,False,41,23,18,0,6.0,4,6,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Aldoar,True,110.0,44.57,38.76,68.34,1485.77,1795.92,1735.97,5024,False,False,39,21,18,0,5.0,2,2,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,6,Rio Tinto,True,102.16,41.93,36.11,65.98,1298.98,1588.12,1522.56,5028,False,False,37,19,17,1,5.2,8,8,1,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Trindade,False,175.0,65.54,74.4,91.14,3679.6,5143.98,4895.8,5020,False,False,63,37,26,0,4.2,5,5,0,5
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Aliados,False,170.0,69.63,75.06,92.08,3974.58,5260.25,5233.8,5007,False,False,61,25,36,0,4.7,7,10,0,2
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Boavista,False,160.0,66.44,70.73,88.61,3561.61,4711.35,4703.9,5005,False,False,57,25,32,0,4.7,8,10,0,1
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Asprela,False,150.0,63.25,66.45,85.15,3172.01,4196.31,4205.52,5003,False,False,54,31,23,0,5.1,7,13,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Campanha,True,145.0,55.87,61.54,80.72,2554.05,3613.79,3446.28,5012,False,False,52,29,23,0,4.4,11,14,0,2
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Matosinhos,False,140.0,57.79,60.99,80.61,2635.84,3574.65,3527.17,5004,False,False,50,31,19,0,5.4,8,11,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Bonfim,False,130.0,52.32,55.52,76.08,2149.27,3002.52,2907.37,5004,False,False,46,27,19,0,5.0,4,4,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Maia,False,115.0,44.13,47.33,69.27,1512.36,2237.29,2091.23,5006,False,False,41,20,21,0,5.9,1,3,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Aldoar,True,110.0,41.4,44.58,67.01,1325.18,2006.54,1848.14,5007,False,False,39,20,19,0,5.4,3,3,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,7,Rio Tinto,True,105.0,36.35,40.69,63.64,1041.24,1694.31,1483.79,5016,False,False,37,24,13,0,5.3,3,4,0,1
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Trindade,False,161.11,70.97,77.91,100.56,4652.82,6120.6,5541.31,5011,False,False,63,26,32,5,4.4,24,26,5,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Aliados,False,158.85,66.91,75.35,98.87,4273.6,5792.08,5059.48,5018,False,False,61,33,24,4,4.9,21,28,4,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Boavista,False,145.96,61.39,70.25,94.18,3633.04,5070.66,4332.27,5023,False,False,57,31,21,5,4.3,25,28,5,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Asprela,False,144.44,55.85,65.18,89.49,3043.12,4398.51,3662.07,5030,False,False,54,29,23,2,5.4,16,24,2,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Campanha,True,145.0,69.65,62.7,78.83,3052.36,3563.08,4379.13,5014,False,False,52,29,23,0,4.3,8,10,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Matosinhos,False,137.2,50.85,60.08,84.53,2518.87,3757.08,3076.37,5035,False,False,50,12,37,1,6.3,18,23,1,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Bonfim,False,130.0,45.85,54.98,79.58,2044.16,3166.11,2541.67,5041,False,False,46,20,26,0,6.2,12,13,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Maia,False,115.0,38.35,47.34,72.16,1424.93,2374.29,1835.69,5055,False,False,41,22,19,0,6.3,7,10,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Aldoar,True,110.0,45.95,44.78,64.64,1361.68,1909.28,2057.98,5001,False,False,39,21,18,0,5.0,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,8,Rio Tinto,True,105.0,43.43,42.23,62.17,1179.98,1696.42,1834.41,5001,False,False,37,22,15,0,5.4,1,2,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Trindade,False,175.0,60.2,78.1,91.96,3429.07,5463.96,4781.72,5084,False,False,63,33,30,0,4.2,4,4,0,5
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Aliados,False,170.0,59.68,76.91,90.55,3315.71,5272.67,4664.21,5080,False,False,61,32,29,0,5.0,6,7,0,4
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Boavista,False,160.0,52.14,70.49,84.65,2588.94,4415.96,3759.53,5112,False,False,57,35,22,0,4.9,3,3,0,5
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Asprela,False,150.0,53.42,68.7,83.38,2584.87,4216.89,3728.32,5078,False,False,54,35,19,0,5.1,6,8,0,2
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Campanha,True,145.0,70.99,64.16,77.42,3011.6,3556.18,4566.38,5013,False,False,52,29,23,0,4.2,6,6,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Matosinhos,False,140.0,50.27,64.43,79.85,2254.48,3727.45,3289.02,5076,False,False,50,18,32,0,5.6,5,5,0,1
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Bonfim,False,130.0,47.14,60.19,76.33,1948.69,3270.21,2879.93,5074,False,False,46,22,24,0,5.1,4,4,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Maia,False,115.0,39.2,52.11,69.35,1346.29,2467.2,2084.38,5100,False,False,41,21,20,0,5.8,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Aldoar,True,110.0,47.13,46.85,63.01,1320.08,1921.3,2208.06,5000,False,False,39,21,18,0,4.6,0,0,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,9,Rio Tinto,True,105.0,43.72,44.16,61.06,1139.27,1724.97,1930.72,5000,False,False,37,19,18,0,5.1,2,3,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Trindade,False,169.44,73.22,78.83,98.98,4684.11,6068.14,5779.8,5007,False,False,63,33,28,2,4.1,21,25,2,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Aliados,False,164.43,70.56,76.54,96.45,4335.9,5698.41,5409.6,5008,False,False,61,24,35,2,5.0,17,22,2,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Boavista,False,160.0,66.0,71.6,91.2,3709.07,4954.84,4733.44,5008,False,False,57,29,28,0,4.9,15,20,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Asprela,False,150.0,59.6,66.77,86.81,3088.23,4327.62,3992.34,5016,False,False,54,27,27,0,5.7,10,14,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Campanha,True,136.63,57.76,58.92,86.66,2983.71,3809.98,3403.56,5000,False,False,52,23,26,3,4.9,24,29,3,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Matosinhos,False,137.2,53.59,61.82,82.29,2534.59,3727.36,3329.87,5025,False,False,50,22,27,1,5.2,10,11,1,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Bonfim,False,130.0,47.57,56.87,77.78,2035.12,3172.1,2726.93,5040,False,False,46,21,25,0,5.7,5,5,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Maia,False,115.0,39.37,49.41,70.61,1401.97,2401.8,1970.47,5064,False,False,41,20,21,0,5.6,1,1,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Aldoar,True,110.0,39.49,43.4,68.55,1325.11,2020.43,1717.69,5011,False,False,39,19,20,0,4.8,2,2,0,0
+small_world,42,VeloGridAgentic,v2,crewai,0.5,6,0.9,proportional,True,True,10,Rio Tinto,True,105.0,37.57,41.09,65.67,1152.25,1794.45,1546.85,5010,False,False,37,12,25,0,5.5,9,11,0,0
