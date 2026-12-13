@@ -53,7 +53,8 @@ class CityModel(Model):
                  cap_rule: str = "proportional", velogrid_kwargs: dict | None = None,
                  total_rounds: int = 10, regulator: bool = False,
                  regulator_kwargs: dict | None = None, partner: bool = False,
-                 partner_kwargs: dict | None = None):
+                 partner_kwargs: dict | None = None,
+                 shock_c2: float = SHOCK_C2, shock_cap: float | None = SHOCK_CAP):
         super().__init__(rng=seed)
         self.base_zones = ZONES
         self.total_rounds = total_rounds
@@ -64,12 +65,18 @@ class CityModel(Model):
                            if velogrid_cls.__name__ == "VeloGridAgentic" else None,
                            cut_fraction=cut_fraction, shock_round=shock_round,
                            paer_threshold=paer_threshold, cap_rule=cap_rule,
-                           regulator=regulator, partner=partner)
+                           regulator=regulator, partner=partner,
+                           shock_c2=shock_c2 if shock_round else None,
+                           shock_cap=shock_cap if shock_round else None)
         self.transit = build_networks()[network]
         self.residents = residents_by_zone()
         self.active_share = {z: 1.0 for z in ZONES}
         self.cap, self.cap_rule = FLEET_CAP, cap_rule
         self.shock_round, self.paer_threshold = shock_round, paer_threshold
+        # Phase 7.3: the shock can be split into its two parts
+        #   shock_c2  = MetroMove's subsidised cost (45 = no subsidy)
+        #   shock_cap = new city cap (None = cap unchanged)
+        self.shock_c2, self.shock_cap = shock_c2, shock_cap
 
         # Starting fleets: MetroMove at equilibrium, VeloGrid at its best 750 split,
         # optionally with a share of priority-zone scooters moved to the centre
@@ -143,7 +150,9 @@ class CityModel(Model):
     def step(self) -> None:
         # 0. shock
         if self.shock_round and self.steps == self.shock_round:
-            self.metromove.cost, self.cap = SHOCK_C2, SHOCK_CAP
+            self.metromove.cost = self.shock_c2
+            if self.shock_cap is not None:
+                self.cap = self.shock_cap
 
         # 1. firms decide at the same time (from round 2 on)
         if self.steps > 1:
