@@ -1,55 +1,53 @@
-# VeloGrid vs MetroMove — Agentic AI with ABM, LLMs and Social Networks
+# VeloGrid vs MetroMove: Agentic AI with ABM, LLMs and Social Networks
 
-**Course:** Agentic AI — Project 2 (FEP, University of Porto)
-**Deliverables:** code repository (this README + pytest suite), written report (6–12 pages), presentation (18 Dec 2026) and the notebook `AI_Usage_Reflection.ipynb`.
+Agentic AI, Project 2 (FEP, University of Porto)
 
-This repository extends the class baseline *Project Aura* (a Cournot duopoly between the e-scooter operators **VeloGrid** and **MetroMove**, solved by a crew of 4 CrewAI agents) into a **city-scale agent-based model of Porto**. In this model:
+Team: Doris Vila, Fábio Silva, Inês Mota Costa, Maura Soares, Nguyen Thu and Soraia Alves
 
-- the market is solved **zone by zone** over a transit network of 10 heterogeneous hubs (NetworkX);
-- **500 commuters** ride, switch operator or stop riding, influenced by their friends (Mesa + a Watts–Strogatz social network);
-- VeloGrid's fleet strategy is decided by an **LLM agent** with memory and an Observe → Recall → Plan → Act → Reflect → Update loop (CrewAI + Pydantic, Groq);
-- a **governance layer** audits and corrects that agent: an independent **Regulator** (HHI, predatory pricing, coverage, counterfactual) and a **Managing Partner** who enforces an **SDG protection rule** (SDG 10 and SDG 11.2, measured by our indicator **PAER**).
+This repository contains the code for our project, together with the test suite and the notebook `AI_Usage_Reflection.ipynb`. The written report and the presentation slides were submitted separately.
 
-> **The golden rule of the design:** *the LLMs decide, the tools compute.* Every number (prices, profits, PAER, HHI, counterfactuals) comes from deterministic Python tools. The LLMs only choose strategy parameters, write rationales and judge evidence. Where an LLM contradicts a tool, the tool wins and the override is logged.
+## What the project is about
 
----
+In class we worked with Project Aura, a Cournot duopoly between two e-scooter operators, VeloGrid and MetroMove, solved by a crew of four CrewAI agents. We took that baseline and turned it into an agent-based model of Porto.
+
+Instead of one market for the whole city, the market is solved separately in each of 10 zones, which are connected by a transit network built with NetworkX. On top of that we added 500 commuters (Mesa agents) who ride, switch operator or give up riding, partly because of what their friends experience. VeloGrid is our company, and its fleet strategy is decided each round by an LLM agent that has a memory and follows an Observe, Recall, Plan, Act, Reflect, Update loop. Finally, a governance layer keeps an eye on that agent. A Regulator checks market concentration, predatory pricing and coverage, and a Managing Partner enforces a protection rule linked to SDG 10 and SDG 11.2, which we measure with our own indicator, PAER.
+
+One principle guided the whole design: the LLMs make decisions, but the numbers always come from Python. Prices, profits, PAER, HHI and counterfactuals are all computed by deterministic tools. The LLMs choose strategy parameters, explain their reasoning and judge evidence. When an LLM states something that contradicts a tool, the tool's value is used and the correction is logged.
 
 ## Contents
 
-1. [Quick start](#1-quick-start)
-2. [Repository structure](#2-repository-structure)
-3. [The model in one page](#3-the-model-in-one-page)
-4. [How to reproduce everything](#4-how-to-reproduce-everything-phase-by-phase)
-5. [Key results](#5-key-results)
-6. [Requirements checklist](#6-requirements-checklist-project-brief)
+1. [Getting started](#1-getting-started)
+2. [How the repository is organised](#2-how-the-repository-is-organised)
+3. [The model](#3-the-model)
+4. [Reproducing the results](#4-reproducing-the-results)
+5. [Main results](#5-main-results)
+6. [Project requirements](#6-project-requirements)
 7. [Tests](#7-tests)
-8. [Use of AI and reflection](#8-use-of-ai-and-reflection)
+8. [Use of AI](#8-use-of-ai)
 9. [Limitations](#9-limitations)
 
----
+## 1. Getting started
 
-## 1. Quick start
-
-**Requirements:** Python 3.12, [uv](https://docs.astral.sh/uv/), and a free [Groq](https://console.groq.com) API key. The key is only needed for the LLM runs; everything else runs offline.
+You need Python 3.12, [uv](https://docs.astral.sh/uv/) and a free API key from [Groq](https://console.groq.com). The key is only used for the runs with an LLM. Everything else works offline.
 
 ```powershell
-# 1. Install uv (Windows PowerShell; on Mac/Linux: curl -LsSf https://astral.sh/uv/install.sh | sh)
+# Install uv (Windows PowerShell). On Mac/Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-# 2. Clone and install the dependencies (CrewAI, Mesa, NetworkX, pandas, matplotlib, pytest)
+# Clone the repository and install the dependencies
 git clone https://github.com/fabiosilvafoes-cell/Agentic-AI.git
 cd Agentic-AI
 uv sync
 
-# 3. Configure the LLM: copy .env.example to .env and paste your Groq key into LLM_API_KEY
+# Create your .env from the template and paste your Groq key into LLM_API_KEY
 copy .env.example .env
 
-# 4. Check the connection (one short call) and run the test suite (offline, ~20 s)
+# Check the LLM connection, then run the tests (offline, about 20 seconds)
 uv run python check_groq.py
 uv run pytest
 ```
 
-`.env` contains:
+The `.env` file should look like this:
 
 ```
 LLM_BASE_URL=https://api.groq.com/openai/v1
@@ -57,222 +55,186 @@ LLM_API_KEY=<your key>
 LLM_MODEL=qwen/qwen3.8-27b
 ```
 
-- The `.env` file is in `.gitignore` and must **never** be committed. Each team member uses their own key.
-- If CrewAI asks *"Share this execution trace with CrewAI?"*, answer **N**. Our code also disables tracing.
-- **No key?** Every LLM command accepts `--llm mock`. This is a deterministic offline LLM used for testing; it shows how the pipeline works but not how a real model behaves.
+A few practical notes. The `.env` file is listed in `.gitignore` and should never be committed, and each of us used our own key. If CrewAI asks whether you want to share the execution trace, answer N (our code also turns tracing off). If you don't have a key, every LLM command accepts `--llm mock`, a deterministic fake LLM we wrote for testing. It shows how the pipeline works, but not how a real model behaves.
 
----
-
-## 2. Repository structure
+## 2. How the repository is organised
 
 ```
 Agentic-AI/
-├── README.md                     this file
-├── AI_Usage_Reflection.ipynb     AI usage log: prompts, failures F1–F24, observation O1, corrective actions
-├── check_groq.py                 one-call test of the LLM connection in .env
-├── .env.example                  template for .env (Groq endpoint, key, model)
-├── pyproject.toml / uv.lock      dependencies (uv)
-├── pytest.ini                    test configuration
+├── README.md
+├── AI_Usage_Reflection.ipynb     our AI usage log: prompts, failures F1-F24, observation O1
+├── check_groq.py                 quick test of the LLM connection
+├── .env.example                  template for .env
+├── pyproject.toml, uv.lock       dependencies
+├── pytest.ini                    test settings
 │
-├── 4 LLM Pipeline/               PHASE 0 - the class baseline "Project Aura", reproduced on Groq
-│   ├── crew_pipeline.py          4-agent CrewAI crew (sequential / --hierarchical / --shock)
+├── 4 LLM Pipeline/               the class baseline (Project Aura), reproduced on Groq
+│   ├── crew_pipeline.py          4-agent crew (sequential, --hierarchical, --shock)
 │   ├── llm_config.py, schemas.py, tools.py
-│   └── outputs/                  board memos and run statistics of the 3 baseline runs
+│   └── outputs/                  memos and statistics of the 3 baseline runs
 │
-├── velogrid/                     OUR MODEL (one module per phase)
-│   ├── config.py                 every parameter in one place (zones, costs, rules, thresholds, seeds)
-│   ├── network.py                Phase 2  - radial and small-world transit networks + SNA metrics
-│   ├── market.py                 Phase 3  - Cournot equilibrium zone by zone
-│   ├── rules.py                  Phase 3  - city rules: fleet cap, 15% discount, best split of 750 scooters
-│   ├── regulator.py              Phase 3  - Regulator tools: HHI, predatory pricing, PAER, equity rebalance
-│   ├── commuters.py              Phase 4  - Commuter agents (Mesa) + Watts-Strogatz social network
-│   ├── firms.py                  Phase 4  - firm agents: MetroMove (best response), VeloGrid rule-based variants
-│   ├── model.py                  Phase 4  - CityModel: the round loop, shock, guardrail, counterfactual, logging
-│   ├── run.py                    Phase 4+ - command-line entry point for one simulation
-│   ├── memory.py                 Phase 5.1 - the agent's memory (plan, expected vs realised, lessons)
-│   ├── llm.py                    Phase 5.2 - Groq connection, rate limiter, JSON extraction, retries, MockLLM
-│   ├── agentic.py                Phase 5.2 - the LLM Strategist and its Observe-...-Update loop
-│   ├── crew.py                   Phase 5.3 - CrewAI Agent/Task/Crew with Pydantic output (output_pydantic)
-│   ├── regulator_agent.py        Phase 6.1 - the Regulator agent (audit + counterfactual + LLM critic)
-│   ├── partner.py                Phase 6.2 - the Managing Partner and the SDG protection rule
-│   ├── exp_topology.py           Phase 7.1 - radial vs small-world experiment (30 paired seeds)
-│   ├── exp_consistency.py        Phase 7.2 - N = 3 identical LLM pipeline runs: decision stability
-│   ├── exp_shock.py              Phase 7.3 - external shock: subsidy to MetroMove
-│   ├── make_figures.py           Phase 7.4 - PAER threshold sweep, overview figure, final figure pack
-│   └── plot_*.py                 figures of Phases 2-6
+├── velogrid/                     our model
+│   ├── config.py                 all parameters in one place
+│   ├── network.py                radial and small-world transit networks, SNA metrics
+│   ├── market.py                 Cournot equilibrium zone by zone
+│   ├── rules.py                  fleet cap, 15% discount, best split of 750 scooters
+│   ├── regulator.py              Regulator tools: HHI, predatory pricing, PAER, rebalancing
+│   ├── commuters.py              commuter agents and their social network
+│   ├── firms.py                  MetroMove and the rule-based versions of VeloGrid
+│   ├── model.py                  the simulation loop, shock, guardrail, counterfactual
+│   ├── run.py                    command line for a single simulation
+│   ├── memory.py                 the agent's memory
+│   ├── llm.py                    Groq connection, rate limiter, retries, MockLLM
+│   ├── agentic.py                the LLM Strategist and its loop
+│   ├── crew.py                   the same loop through CrewAI with Pydantic outputs
+│   ├── regulator_agent.py        the Regulator agent
+│   ├── partner.py                the Managing Partner and the protection rule
+│   ├── exp_topology.py           experiment: radial vs small-world
+│   ├── exp_consistency.py        experiment: 3 identical LLM runs
+│   ├── exp_shock.py              experiment: subsidy to MetroMove
+│   ├── make_figures.py           threshold sweep and the final figure pack
+│   └── plot_*.py                 figures for the earlier phases
 │
-├── tests/                        PHASE 8 - 49 pytest tests (offline, no API calls)
+├── tests/                        49 pytest tests, no API calls
 │
 └── outputs/
-    ├── network_metrics.csv, zone_metrics_*.csv    Phase 2 metrics
-    ├── runs/                     one folder per simulation (city.csv, zones.csv, memory, LLM logs ...)
-    ├── experiments/              tables of the Phase 7 experiments (runs, summaries, 95% CIs)
-    └── figures/
-        └── final/                the 21 figures of the report, numbered, with INDEX.md
+    ├── network_metrics.csv, zone_metrics_*.csv
+    ├── runs/                     one folder per simulation
+    ├── experiments/              tables from the experiments
+    └── figures/final/            the 21 report figures, with INDEX.md
 ```
 
-**What is inside a run folder** (`outputs/runs/<name>/`):
+Each simulation writes a folder in `outputs/runs/<name>/` with these files:
 
-| File | Content |
+| File | What it contains |
 |---|---|
-| `city.csv` | one row per round: fleets, profits, consumer surplus, PAER, riders, bad rides, switches, guardrail, regulator verdict, counterfactual |
+| `city.csv` | one row per round: fleets, profits, consumer surplus, PAER, riders, bad rides, switches, regulator verdict, counterfactual |
 | `zones.csv` | one row per zone and round: scooters, prices, HHI, riders, waiting time |
-| `memory.json` | the Strategist's memory: plan, expected vs realised profit, rationale, lesson |
-| `llm_log.json`, `regulator_llm_log.json`, `partner_llm_log.json` | every LLM call: raw answer, validity, attempt, tokens, waiting time |
-| `regulator.json`, `partner.json` | the Regulator's audits and reviews; the Managing Partner's corrections and executive briefs |
-| `params.json` | the exact settings of the run |
+| `memory.json` | the Strategist's plans, expected vs actual profit, reasoning and lessons |
+| `llm_log.json`, `regulator_llm_log.json`, `partner_llm_log.json` | every LLM call with the raw answer, whether it was valid, tokens and waiting time |
+| `regulator.json`, `partner.json` | the Regulator's audits and the Managing Partner's corrections and briefs |
+| `params.json` | the settings used in the run |
 
-**The LLM runs kept as evidence** (all on Groq `qwen/qwen3.8-27b`, small-world network, seed 42):
+We kept the following Groq runs as evidence. All of them use `qwen/qwen3.8-27b`, the small-world network and seed 42.
 
-| Folder | Phase | What it shows |
-|---|---|---|
-| `groq_test` | 5.2 | first agentic run (no disruption): 5/5 valid decisions |
-| `groq_cut` | 5.2 | Strategist v1 after a 50% periphery cut |
-| `groq_cut_v2` | 5.2 | v2 with a faulty service-risk tool (AI log F14) |
-| `groq_cut_v2b` | 5.2 | v2 with the tool fixed: confirmation bias in reflection (F16) |
-| `groq_crewai` | 5.3 | the same loop through CrewAI + Pydantic: inverted cause in reflection (F18) |
-| `groq_regulator` | 6.1 | first version of the Regulator (F20–F22) |
-| `groq_regulator_v2` | 6.1 | Regulator with tool-judged differences: correct lessons |
-| `groq_partner` | 6.2 | full system: Strategist + Regulator + Managing Partner |
-| `consistency_small_world_run1-3` | 7.2 | three identical runs of the full system, 10 rounds |
-
----
-
-## 3. The model in one page
-
-### 3.1 City and market
-- **10 zones of Porto**, each with a type (central, intermediate, peripheral), a demand intercept `a_v` and geographic coordinates: Trindade, Aliados, Boavista, Asprela, Campanha, Matosinhos, Bonfim, Maia, Aldoar, Rio Tinto.
-- **Equity-priority zones:** Campanha, Aldoar and Rio Tinto. **Central reference zones:** Trindade, Aliados and Boavista.
-- **Two transit networks** (`network.py`):
-  - **radial:** a star around the Trindade hub, 9 links;
-  - **small-world:** a geographic mesh with rewiring, 22 links, clustering 0.37, average trip 23.4 min instead of 28.8 min.
-- **Market:** zone-level Cournot competition, with price `P_v = a_v − 0.5·(q1 + q2)` and marginal costs of 35 € (VeloGrid) and 45 € (MetroMove). Summed over the zones, the equilibrium reproduces the class totals (766.67 / 566.67 scooters).
-- **City rules** (`rules.py`):
-  - a fleet cap of 1,400 scooters, cut **proportionally** when exceeded;
-  - a 15% price discount for any operator with **more than 750** scooters on the street.
-
-  VeloGrid's best response under these rules is the profit-maximising split of **750** scooters (Lagrange allocation).
-
-### 3.2 Commuters and the second layer (social contagion)
-- **500 commuters** (Mesa agents) live in the zones in proportion to demand. Every round each one rides with an operator, may have a **bad ride** (waiting more than 10 minutes, or a price above their limit), and then:
-  - **switches** operator if enough of their friends complain;
-  - **stops riding** if both operators fail them;
-  - **rejoins** if happy friends ride again.
-- **Friendships:** a Watts–Strogatz network (k = 6, p = 0.1) over a geographic ring of zones; each commuter has an individual tolerance between 20% and 50%.
-- **Feedback into the market:** zone demand falls with the share of residents who stopped riding. Scooters in neighbouring zones count partly as reachable (10% spill-over, weighted by travel time), which is how the **transit topology** affects service.
-
-### 3.3 The agents
-
-| Agent | Type | Role |
-|---|---|---|
-| **Strategist** (VeloGrid) | LLM — CrewAI Agent | Each round it chooses `total_fleet` (0–800) and `priority_shift_pct` (−50% to +50%) from a menu of options whose profit, PAER, discount and expected bad rides are computed by tools; it then reflects on the outcome and writes a lesson |
-| **MetroMove** | rule-based | moves halfway towards its best response to VeloGrid's last fleet |
-| **Regulator** | tools + LLM critic | audits HHI (dominance above 6,250), below-cost pricing in hub zones and PAER. It **replays the same round with the profit rule** (counterfactual), tests the Strategist's stated reason, challenges it and escalates to the Partner |
-| **Managing Partner** | tools + LLM | **protection rule:** if the plan's PAER is below the threshold (default 0.90), scooters are moved from central to priority zones (no LLM can veto this). Writes an `ExecutiveBrief` (SDGs, cost of equity) and gives one instruction to the Strategist |
-| **Commuters** (500) | rule-based (Mesa) | ride, complain, switch, drop out, rejoin |
-
-Each round runs in this order:
-1. the Strategist plans (Observe → Recall → Plan → Act);
-2. the protection rule checks and corrects the plan;
-3. the market clears;
-4. the commuters react;
-5. the Regulator audits the round and replays it with the profit rule;
-6. the Strategist reflects, answering the Regulator, and updates its memory.
-
-All LLM outputs are **Pydantic contracts** (`FleetDecision`, `Reflection`, `RegulatorReview`, `ExecutiveBrief`). An invalid answer is retried with a correction message; after the retries VeloGrid falls back to the profit rule, so a simulation never stops.
-
-### 3.4 SDGs and the indicator
-- **SDG 10** (reduced inequalities) and **SDG 11.2** (accessible transport for all).
-- **PAER (Peripheral Access Equity Ratio)** = scooters per resident in the priority zones ÷ scooters per resident in the central zones. A value of 1 means equal access.
-- PAER is divided by **residents**, not by active riders, so that the indicator cannot "improve" because people in poor zones give up.
-- Thresholds tested: 0.80, 0.85, **0.90 (default)**, 0.95 and 1.00.
-
----
-
-## 4. How to reproduce everything (phase by phase)
-
-All commands run from the repository root. Runs without an LLM take seconds; each 10-round Groq run of the full system takes about 10–12 minutes, because the rate limiter respects the free tier (about 1,000 output tokens per minute and about 200,000 tokens per day).
-
-| Phase | Command | Output |
-|---|---|---|
-| 0 — class baseline | `cd "4 LLM Pipeline"` then `uv run python crew_pipeline.py` (add `--hierarchical` or `--shock`) | `4 LLM Pipeline/outputs/` |
-| 2 — networks | `uv run python -m velogrid.network` then `uv run python -m velogrid.plot_network` | metrics CSVs, network figures |
-| 3 — market & rules | `uv run python -m velogrid.market`, `velogrid.rules`, `velogrid.regulator`, `velogrid.plot_market` | printed tables, market figures |
-| 4 — simulation | `uv run python -m velogrid.run --cut 0.5` (options: `--network radial`, `--velogrid static`, `--guardrail 0.9`, `--shock-round 6`) then `uv run python -m velogrid.plot_simulation` | `outputs/runs/`, simulation figures |
-| 5 — LLM Strategist | `uv run python -m velogrid.run --velogrid agentic --cut 0.5 --rounds 5` (`--llm mock` offline; `--backend direct` skips CrewAI; `--agent-info v1` for the first prompt version) | run folder with `memory.json`, `llm_log.json` |
-| 6 — governance | add `--regulator --partner`, then `uv run python -m velogrid.plot_regulator --run <name>` and `uv run python -m velogrid.plot_partner --run <name>` | `regulator.json`, `partner.json`, figures |
-| 7.1 — topology | `uv run python -m velogrid.exp_topology` | `outputs/experiments/topology_*` |
-| 7.2 — consistency | `uv run python -m velogrid.exp_consistency run` then `uv run python -m velogrid.exp_consistency analyse` | `consistency_*` tables and figures |
-| 7.3 — shock | `uv run python -m velogrid.exp_shock` | `shock_*` tables and figures |
-| 7.4 — figures | `uv run python -m velogrid.make_figures` | `threshold_*`, `outputs/figures/final/` |
-| 8 — tests | `uv run pytest` | 49 passed |
-
-**Reproducibility:**
-- All stochastic parts use seeds (default seed 42; experiments use seeds 42–71).
-- With fixed decisions the simulation is **deterministic**, so any Groq run can be replayed exactly from its logged decisions. We used this to verify every LLM result and to diagnose failures.
-- LLM answers themselves are not deterministic; their variability is measured in Phase 7.2.
-
----
-
-## 5. Key results
-
-![Key results](outputs/figures/final/fig21_results_overview.png)
-
-**1. The topology matters for service quality, not for prices** (Phase 7.1; 5 scenarios × 2 networks × 30 paired seeds, 95% CIs).
-- In normal operation the small-world network has **half the bad rides** of the radial one (42 vs 81 per season), with identical profits.
-- After a 50% cut of VeloGrid's peripheral fleet, priority residents are all riding again by **round 2.7 vs round 4.4**, with less than half the operator switches.
-- With the protection rule active, the topology effect on profit, PAER and ridership **disappears**: governance substitutes for network redundancy.
-
-**2. An LLM Strategist alone rationalises its own decisions** (Phase 5).
-- It quoted tool numbers correctly, so there were no arithmetic errors.
-- But its reflections attributed outcomes to its own actions when the commuter network explained them (confirmation bias, F16), and invented an inverted cause when information was missing (F18).
-- Four runs of the same scenario chose four different round-2 strategies (−30% to +40%). None beat the profit rule (−0.1% to −0.9% profit).
-
-**3. An independent critic with a counterfactual fixes the learning** (Phase 6.1).
-- Replaying each round with the profit rule let the Regulator test the Strategist's claims. After the challenges the Strategist **changed its strategy because of external evidence**, and its lessons became factually correct.
-- Every remaining failure (F20–F24) disappeared when Python supplied the missing fact: a judged difference, a decomposed profit gap, a benchmark PAER. *The LLMs judge well when the facts are explicit, and invent explanations when they are not.*
-
-**4. The SDG protection rule guarantees the outcome, and here it pays** (Phases 6.2 and 7.4).
-- After the cut, the rule moved 89 scooters to the periphery in round 1. The lowest share of priority residents riding went from **67.6% to 99.9%**, and VeloGrid's profit **rose** by 2–4% (the cut was an inefficient allocation).
-- Without a disruption the rule has a real but small cost: **386 € over 10 rounds (≈ 0.1% of profit) at a threshold of 0.90**, and 1,835 € at 1.00, where it fires in almost every round. **0.90 is a good balance.**
-
-**5. The governed LLM pipeline is consistent** (Phase 7.2; 3 identical 10-round runs).
-- **92.6%** agreement with the modal decision; all 3 runs agree in 7 of 9 rounds.
-- **100% valid JSON** at the first attempt (94 agent steps), 0 fallbacks, 0 number errors.
-- Profit coefficient of variation: 0.4%.
-- Runs only diverged near the PAER threshold after the shock: comply proactively, or let the protection rule correct?
-- **Observation O1:** under the shock's tighter, proportionally rationed cap, all three runs **requested 800 scooters to obtain a larger share of the cap** (604 on the street, no discount, +231 €). This is strategic behaviour that the Regulator did not detect, because no tool measures it.
-
-**6. A subsidy to the rival** (Phase 7.3; 30 seeds).
-- The subsidy alone helps consumers (+11% consumer surplus) and costs VeloGrid 17.5% of its profit.
-- The tighter cap alone **hurts consumers (−24%)** and raises both firms' profits.
-- Combined, the cap cancels the consumer gain.
-- About **12 € per scooter** of subsidy is enough to make MetroMove the more profitable firm. Beyond ~15 € the extra subsidy mostly becomes MetroMove profit.
-- The class "entrant-only" cap rule would cut VeloGrid's profit by a further 25%.
-- No scenario produced dominance (HHI > 6,250) or predatory pricing.
-
-All figures, numbered in report order: [`outputs/figures/final/INDEX.md`](outputs/figures/final/INDEX.md).
-
----
-
-## 6. Requirements checklist (project brief)
-
-| Requirement | Where |
+| Folder | What it shows |
 |---|---|
-| Mesa + NetworkX city graph with ≥ 8 heterogeneous hubs | 10 zones, 3 types — `config.py`, `network.py`, `model.py` |
-| A second network layer | commuter social contagion (Watts–Strogatz) — `commuters.py` |
-| T ≥ 10 rounds | 10-round runs in Phases 4 and 7 — `model.py`, `exp_*.py` |
-| Regulator with HHI, predatory-pricing and coverage checks | `regulator.py` (tools), `regulator_agent.py` (agent) |
-| Topology sweep (radial vs small-world) | `exp_topology.py` (Phase 7.1) |
-| N ≥ 3 runs for agentic consistency | `exp_consistency.py` (Phase 7.2) |
-| SDG audit: 2 SDGs, 1 metric in Python, guardrail via the Managing Partner | SDG 10 + SDG 11.2, PAER (`regulator.paer`), protection rule (`partner.py`) |
-| Agentic loop Observe → Recall → Plan → Act → Reflect → Update | `agentic.py` + `memory.py` |
-| CrewAI with Pydantic schemas | `crew.py` (`output_pydantic`) |
-| External shock (subsidy for MetroMove) | `model.py` (`--shock-round`), `exp_shock.py` |
-| pytest suite and README | `tests/` (49 tests), this file |
-| AI Usage & Reflection notebook | `AI_Usage_Reflection.ipynb` |
+| `groq_test` | first run of the LLM agent, no disruption: 5 out of 5 valid decisions |
+| `groq_cut` | first version of the Strategist after a 50% cut in the periphery |
+| `groq_cut_v2` | second version, with a bug in our service-risk tool (F14 in the AI log) |
+| `groq_cut_v2b` | same version with the bug fixed, showing confirmation bias in its reflections (F16) |
+| `groq_crewai` | the loop running through CrewAI, where the agent got a cause backwards (F18) |
+| `groq_regulator` | first version of the Regulator (F20 to F22) |
+| `groq_regulator_v2` | improved Regulator, after which the lessons were correct |
+| `groq_partner` | the full system: Strategist, Regulator and Managing Partner |
+| `consistency_small_world_run1-3` | three identical 10-round runs of the full system |
 
----
+## 3. The model
+
+### City and market
+
+The city has 10 zones of Porto: Trindade, Aliados, Boavista, Asprela, Campanhã, Matosinhos, Bonfim, Maia, Aldoar and Rio Tinto. Each one is classified as central, intermediate or peripheral, and has its own demand level and coordinates. We treat Campanhã, Aldoar and Rio Tinto as the equity-priority zones, and Trindade, Aliados and Boavista as the central reference.
+
+We built two transit networks. The radial one is a star centred on Trindade with 9 links. The small-world one is a geographic mesh with some rewiring, 22 links and a clustering coefficient of 0.37, and it brings the average trip down from 28.8 to 23.4 minutes.
+
+In each zone the two firms compete à la Cournot, with price P = a − 0.5(q1 + q2) and marginal costs of 35 € for VeloGrid and 45 € for MetroMove. Adding up the zones gives the same totals as the class model (766.67 and 566.67 scooters).
+
+The city also has two rules. The total fleet is capped at 1,400 scooters, and if the firms ask for more, both are cut proportionally. Any operator with more than 750 scooters on the street has to give a 15% price discount. Under these rules, VeloGrid's best choice is to put exactly 750 scooters on the street, split across zones in the way that maximises profit (we solved this with Lagrange multipliers).
+
+### Commuters and the social network
+
+There are 500 commuters, spread across zones in proportion to demand. In every round each commuter rides with one of the operators and can have a bad ride, which means waiting more than 10 minutes or facing a price above what they are willing to pay. After that they may switch operator if enough of their friends complain, stop riding if both operators let them down, or come back if their friends are happy again.
+
+Friendships follow a Watts–Strogatz network (k = 6, p = 0.1), and each commuter has their own tolerance, between 20% and 50%. When people stop riding, demand in their zone goes down. Scooters in nearby zones partly count as available (a 10% spill-over weighted by travel time), and this is how the shape of the transit network ends up affecting service quality.
+
+### The agents
+
+| Agent | How it works | What it does |
+|---|---|---|
+| Strategist (VeloGrid) | LLM, as a CrewAI agent | Each round it picks the total fleet (0 to 800) and how much to shift towards the periphery (−50% to +50%), from a menu of options whose profit, PAER, discount and expected bad rides are computed by tools. Afterwards it reflects on what happened and writes a lesson. |
+| MetroMove | fixed rule | moves halfway towards its best response to VeloGrid's previous fleet |
+| Regulator | tools plus an LLM critic | checks HHI (dominance above 6,250), pricing below cost in hub zones, and PAER. It also replays the round as if VeloGrid had used the profit rule, tests the reason the Strategist gave, challenges it and can escalate to the Partner. |
+| Managing Partner | tools plus an LLM | applies the protection rule: if the plan's PAER is below the threshold (0.90 by default), scooters are moved from central to priority zones, and no LLM can block this. It also writes an executive brief and gives the Strategist one instruction. |
+| Commuters (500) | fixed rules in Mesa | ride, complain, switch, drop out and come back |
+
+A round goes like this. The Strategist plans, the protection rule checks the plan and corrects it if needed, the market clears, and the commuters react. Then the Regulator audits the round and replays it with the profit rule, and finally the Strategist reflects on the result, answers the Regulator and updates its memory.
+
+Every LLM answer has to match a Pydantic schema (`FleetDecision`, `Reflection`, `RegulatorReview`, `ExecutiveBrief`). If an answer is invalid, the agent is asked again with a note explaining what was wrong. If it keeps failing, VeloGrid falls back to the profit rule, so a simulation never crashes because of the LLM.
+
+### SDGs and the PAER indicator
+
+We chose SDG 10 (reduced inequalities) and SDG 11.2 (accessible transport for all). To measure them we defined PAER, the Peripheral Access Equity Ratio: scooters per resident in the priority zones divided by scooters per resident in the central zones. A value of 1 means equal access.
+
+We divide by residents rather than by active riders on purpose. Otherwise the indicator could look better simply because people in poorer zones gave up on scooters. We tested thresholds of 0.80, 0.85, 0.90, 0.95 and 1.00, and kept 0.90 as the default.
+
+## 4. Reproducing the results
+
+All commands are run from the root of the repository. Simulations without an LLM take a few seconds. A 10-round run of the full system on Groq takes 10 to 12 minutes, because the rate limiter keeps us within the free tier (roughly 1,000 output tokens per minute and 200,000 tokens per day).
+
+| Step | Command | Output |
+|---|---|---|
+| Class baseline | `cd "4 LLM Pipeline"` and then `uv run python crew_pipeline.py` (optionally `--hierarchical` or `--shock`) | `4 LLM Pipeline/outputs/` |
+| Networks | `uv run python -m velogrid.network`, then `uv run python -m velogrid.plot_network` | metrics and network figures |
+| Market and rules | `uv run python -m velogrid.market`, `velogrid.rules`, `velogrid.regulator`, `velogrid.plot_market` | tables and market figures |
+| Simulation | `uv run python -m velogrid.run --cut 0.5` (other options: `--network radial`, `--velogrid static`, `--guardrail 0.9`, `--shock-round 6`), then `uv run python -m velogrid.plot_simulation` | run folder and figures |
+| LLM Strategist | `uv run python -m velogrid.run --velogrid agentic --cut 0.5 --rounds 5` (`--llm mock` to run offline, `--backend direct` to skip CrewAI, `--agent-info v1` for the first prompt) | run folder with memory and LLM log |
+| Governance | add `--regulator --partner`, then `uv run python -m velogrid.plot_regulator --run <name>` and `uv run python -m velogrid.plot_partner --run <name>` | audits, corrections and figures |
+| Topology experiment | `uv run python -m velogrid.exp_topology` | `outputs/experiments/topology_*` |
+| Consistency experiment | `uv run python -m velogrid.exp_consistency run`, then `... analyse` | `consistency_*` tables and figures |
+| Shock experiment | `uv run python -m velogrid.exp_shock` | `shock_*` tables and figures |
+| Final figures | `uv run python -m velogrid.make_figures` | `outputs/figures/final/` |
+| Tests | `uv run pytest` | 49 passed |
+
+Everything random uses a seed (42 by default, and 42 to 71 in the experiments). Once the decisions are fixed, the simulation is fully deterministic, so any Groq run can be replayed exactly from its logged decisions. We relied on this a lot to check the LLM results and to find out why things went wrong. The LLM answers themselves are not deterministic, which is what the consistency experiment measures.
+
+## 5. Main results
+
+![Overview of the main results](outputs/figures/final/fig21_results_overview.png)
+
+### The network shape affects service, not prices
+
+We compared the two networks in 5 scenarios, with 30 paired seeds each. In normal operation the small-world network had about half the bad rides of the radial one (42 against 81 per season), and profits were the same. After a 50% cut in VeloGrid's peripheral fleet, all priority residents were riding again by round 2.7 on the small-world network and by round 4.4 on the radial one, with less than half the operator switches. Once the protection rule was switched on, the difference between networks in profit, PAER and ridership disappeared. In other words, good governance can make up for a less connected network.
+
+### On its own, the LLM Strategist rationalises its choices
+
+The Strategist always quoted the tool numbers correctly, so we saw no arithmetic mistakes. Its reflections were a different story. It credited its own actions for outcomes that were really caused by the commuter network (confirmation bias, F16), and when information was missing it made up a cause that was the opposite of the real one (F18). Four runs of the same scenario chose four different strategies in round 2, from −30% to +40%, and none of them did better than the profit rule (they were 0.1% to 0.9% worse).
+
+### A critic with a counterfactual fixes the learning
+
+Because the Regulator replays every round with the profit rule, it can actually test what the Strategist claims. After being challenged, the Strategist changed its strategy based on outside evidence, and its lessons became correct. The failures that remained (F20 to F24) all went away once Python gave the LLMs the missing fact, whether that was which option was better, how a profit gap breaks down, or a benchmark PAER. Our takeaway is that the LLMs judge well when the facts are spelled out for them, and invent explanations when they are not.
+
+### The protection rule guarantees the outcome, and here it even pays
+
+After the cut, the rule moved 89 scooters to the periphery in round 1. The lowest share of priority residents still riding went from 67.6% to 99.9%, and VeloGrid's profit went up by 2 to 4%, because the allocation after the cut was simply inefficient. Without a disruption the rule does have a cost, but a small one: 386 € over 10 rounds (about 0.1% of profit) at a threshold of 0.90, and 1,835 € at 1.00, where it fires almost every round. That is why we kept 0.90.
+
+### The governed pipeline is consistent
+
+We ran the full system three times with exactly the same inputs, for 10 rounds each. The runs agreed with the most common decision 92.6% of the time, and all three agreed in 7 of the 9 rounds. All 94 agent steps produced valid JSON at the first attempt, with no fallbacks and no wrong numbers, and the profit varied by only 0.4% (coefficient of variation). The runs only split near the PAER threshold after the shock, where some chose to comply on their own and others let the protection rule correct them.
+
+We also noticed something we had not designed for (observation O1). With the tighter cap after the shock, which is shared out in proportion to what each firm asks for, all three runs asked for 800 scooters. Asking for more got VeloGrid a bigger share of the cap: it ended up with 604 scooters on the street, below the discount threshold, and earned 231 € more. The Regulator did not notice, because none of its tools measures this kind of behaviour.
+
+### A subsidy for the rival
+
+With 30 seeds, the subsidy on its own helps consumers (consumer surplus up 11%) and costs VeloGrid 17.5% of its profit. The tighter cap on its own hurts consumers (down 24%) and raises both firms' profits, and when the two come together, the cap cancels out the gain for consumers. A subsidy of about 12 € per scooter is enough to make MetroMove the more profitable firm, and above roughly 15 € most of the extra subsidy just becomes MetroMove's profit. With the class rule that cuts only the entrant, VeloGrid would lose another 25% of profit. None of the scenarios produced dominance (HHI above 6,250) or predatory pricing.
+
+The full list of figures, in the same order as in the report, is in [`outputs/figures/final/INDEX.md`](outputs/figures/final/INDEX.md).
+
+## 6. Project requirements
+
+| Requirement | Where it is |
+|---|---|
+| Mesa and NetworkX city with at least 8 different hubs | 10 zones of 3 types: `config.py`, `network.py`, `model.py` |
+| A second network layer | commuter social contagion: `commuters.py` |
+| At least 10 rounds | 10-round runs in the simulation and experiments: `model.py`, `exp_*.py` |
+| Regulator checking HHI, predatory pricing and coverage | `regulator.py` (tools) and `regulator_agent.py` (agent) |
+| Radial vs small-world comparison | `exp_topology.py` |
+| At least 3 runs to test consistency | `exp_consistency.py` |
+| SDG audit with 2 SDGs, 1 metric in Python and a guardrail through the Managing Partner | SDG 10 and SDG 11.2, PAER in `regulator.paer`, protection rule in `partner.py` |
+| Observe, Recall, Plan, Act, Reflect, Update loop | `agentic.py` and `memory.py` |
+| CrewAI with Pydantic schemas | `crew.py` (`output_pydantic`) |
+| External shock (subsidy for MetroMove) | `model.py` (`--shock-round`) and `exp_shock.py` |
+| pytest tests and README | `tests/` (49 tests) and this file |
+| AI Usage and Reflection notebook | `AI_Usage_Reflection.ipynb` |
 
 ## 7. Tests
 
@@ -280,44 +242,28 @@ All figures, numbered in report order: [`outputs/figures/final/INDEX.md`](output
 uv run pytest
 ```
 
-There are **49 tests** in 6 files. They run fully offline (MockLLM and small fake LLMs; the rate limiter is switched off) and cover:
-- **network:** 10 connected hubs of 3 types; radial vs small-world properties; reproducibility;
-- **market and rules:** the Cournot best response; the class totals; the discount applies strictly above 750; both cap rules; the best split (30,597.05 €);
-- **Regulator tools:** the HHI formula; PAER = 1 for equal access; the protection rule reaches the threshold without changing the fleet;
-- **memory and LLM safety net:** JSON extraction with `<think>` tags and code fences; Pydantic bounds; retry and give-up behaviour;
-- **agents:** the shift keeps the total fleet; the Regulator labels "better/worse" correctly (the case the LLM read backwards); the expected-profit gap decomposition; CrewAI returns Pydantic objects and **a bad answer costs one call, not four** (F17);
-- **simulation:** same seed gives the same result; MetroMove converges to 575; the guardrail keeps PAER ≥ 0.90; **the counterfactual does not change the real round**; the full offline pipeline reproduces 152,021.50 €; **the Partner replaces wrong numbers written by the LLM**.
+There are 49 tests spread over 6 files. They run completely offline, using the MockLLM and a few small fake LLMs, with the rate limiter turned off.
 
-We checked that the tests detect real errors. Changing the discount to "750 or more" makes 5 tests fail; removing the state restore after the counterfactual makes 2 tests fail.
+They check that the network has 10 connected hubs of 3 types and that the two topologies have the expected properties. On the market side, they check the Cournot best response, the class totals, that the discount only applies above 750 (not at exactly 750), both cap rules and the value of the best split (30,597.05 €). For the Regulator tools they test the HHI formula, that PAER equals 1 when access is equal, and that the protection rule reaches the threshold without changing the total fleet. They also cover the LLM safety net (reading JSON even when it comes wrapped in `<think>` tags or code fences, Pydantic limits, retries) and the agents themselves: for example, that the Regulator labels better and worse correctly in the case the LLM had read backwards, and that a bad CrewAI answer costs one call instead of four (F17). Finally, at the simulation level they check that the same seed gives the same result, that MetroMove converges to 575, that the guardrail keeps PAER at or above 0.90, that the counterfactual does not change the real round, that the full offline pipeline gives 152,021.50 €, and that the Partner replaces wrong numbers written by the LLM.
 
----
+To make sure the tests really catch mistakes, we broke the code on purpose. Changing the discount to "750 or more" makes 5 tests fail, and removing the state restore after the counterfactual makes 2 tests fail.
 
-## 8. Use of AI and reflection
+## 8. Use of AI
 
-This project was developed **with the help of an AI assistant (Claude)** for code, explanations and drafting, and uses an LLM (Groq `qwen/qwen3.8-27b`) **inside** the system. Both uses are documented in [`AI_Usage_Reflection.ipynb`](AI_Usage_Reflection.ipynb):
-- the main prompts;
-- every **failure or hallucination** we found (F1–F24) and its corrective action;
-- the strategic behaviour observed in Phase 7.2 (O1).
+We used an AI assistant (Claude) while developing the project, for code, explanations and drafting text. Separately, the system itself uses an LLM (`qwen/qwen3.8-27b` on Groq) as part of the model. Both are documented in [`AI_Usage_Reflection.ipynb`](AI_Usage_Reflection.ipynb), which lists the main prompts, every failure or hallucination we found (F1 to F24) with what we did about it, and the strategic behaviour from the consistency experiment (O1).
 
-A few examples:
-- **F2:** a hallucinated tool name;
-- **F7:** hallucinated arithmetic in the class baseline;
-- **F14:** a bug in our own risk tool that the LLM trusted blindly;
-- **F16:** confirmation bias;
-- **F17:** hidden repair calls made by CrewAI;
-- **F22:** a comparison read backwards.
+Some examples from the log: a tool name the LLM made up (F2), wrong arithmetic in the class baseline (F7), a bug in our own risk tool that the LLM trusted without question (F14), confirmation bias (F16), hidden repair calls made by CrewAI (F17), and a comparison read the wrong way round (F22).
 
-Team rules:
-- every member must understand every line;
-- "the AI generated it" is not an explanation;
-- all AI-generated results were verified against deterministic tools or by replaying runs.
-
----
+As a team we agreed that everyone should understand every line of the code, that "the AI wrote it" is never an explanation, and that every result produced with AI had to be checked against the deterministic tools or by replaying the runs.
 
 ## 9. Limitations
 
-- **Calibration:** demand intercepts, costs and behavioural parameters are illustrative, not estimated from Porto data. The results are about mechanisms, not forecasts.
-- **One model, few LLM runs:** the LLM results use one open model and N = 3 runs on one network, a sample sized to fit the Groq free tier (~200k tokens/day). Topology, shock and threshold effects were measured with deterministic firms over 30 seeds instead.
-- **Rule-based rival:** MetroMove and the commuters follow fixed rules, and VeloGrid controls fleet size and distribution, not prices.
-- **Consumer surplus:** our formula counts scooters on the street, not where they are. It can rise when the periphery is under-served, so PAER, ridership and waiting times are the right measures of equity.
-- **What the Regulator cannot see:** the Regulator only sees what its tools measure. The cap-request inflation (O1) went undetected. A policy fix would allocate the cap by historical fleet instead of requests.
+The parameters (demand levels, costs, behaviour of the commuters) are illustrative and were not estimated from real Porto data, so the results say something about mechanisms, not about what would actually happen in the city.
+
+The LLM results come from one open model and three runs on one network. That is what fit in the Groq free tier, which allows about 200,000 tokens per day. For the topology, shock and threshold experiments we used deterministic firms and 30 seeds instead.
+
+MetroMove and the commuters follow fixed rules, and VeloGrid only controls the size and distribution of its fleet, not its prices.
+
+Our consumer surplus formula counts scooters on the street without looking at where they are, so it can go up even when the periphery is badly served. For equity, PAER, ridership and waiting times are the better measures.
+
+Finally, the Regulator only sees what its tools measure. It missed the inflated cap requests (O1). One way to fix this would be to share the cap according to each firm's past fleet rather than what it asks for.
